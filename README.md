@@ -1,29 +1,19 @@
-# Hi there, I'm Raj 👋 
+# Raj Sindhav
 
-### 🔎 ISTQB-FL Certified QA Professional & Systems Engineer
-I bring over 6+ years of experience specializing in manual and AI-enhanced testing, bug hunting, and test strategy. Beyond quality assurance, I build local offline-first AI systems, self-hosted productivity dashboards, and explore hardware innovation.
+**Senior QA Engineer | AI Engineer | Founder, ShivBit Infotech**
 
----
+I test healthcare software and build local AI tools. At ShivBit Infotech, I connect engineering work with quality checks, human approvals and delivery reviews.
 
-### 🚀 What I'm Focused On
-*   **AI-Enhanced QA:** Integrating intelligent tooling to optimize test coverage and efficiency.
-*   **Offline AI & Automation:** Developing Python-based local AI assistants focused on hardware sovereignty.
-*   **Workflow Architecture:** Building lightweight, self-hosted dashboards using tools like Docker and Budibase.
+## What I work on
 
----
+- **Quality assurance** - I work as a QA Software Tester at eClinicalWorks, Ahmedabad (WFH). My work spans manual testing, API validation and regression testing. I hold the ISTQB Foundation Level certification and previously led a QA team at SpryBit.
+- **AI engineering** - I use Python and local language models to explore test scenarios, compare outputs and identify gaps in coverage.
+- **Entrepreneurship** - I founded ShivBit Infotech to build software and manage digital projects for Sindhav Group. My interests also include local infrastructure and hardware design.
 
-### 💻 Technical Stack
-*   **Quality Assurance:** Manual Testing, API Validation, Regression Testing
-*   **Development & Infrastructure:** Python, Docker, Budibase, Git
-*   **Hardware & Design:** PCB Design principles, VLSI concepts
+## Portfolio
 
----
+[Interactive resume source](docs/index.html) | [Preview instructions](docs/README.md) | [Resume data](docs/src/data/resume.json)
 
-### 📈 GitHub Stats
-<p align="left">
-  <img src="https://github-readme-stats.vercel.app/api?username=RajSindhav&show_icons=true&theme=radical&hide_border=true" alt="Raj's GitHub Stats" />
-</p>
+## Contact
 
-### 📫 Let's Connect
-*   **LinkedIn:** [https://www.linkedin.com/in/rajsindhav/]
-*   **Twitter:** [@Raj_Sindhav7](https://twitter.com/Raj_Sindhav7)
+[LinkedIn](https://www.linkedin.com/in/rajsindhav) | [rajsindhav77@gmail.com](mailto:rajsindhav77@gmail.com) | +91 9825253982

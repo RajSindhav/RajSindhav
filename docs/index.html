@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raj Sindhav | Senior QA Engineer | AI Engineer | Founder, ShivBit Infotech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #09090b;
+            --zinc-bg: #18181b;
+            --zinc-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --primary: #2dd4bf; /* Teal */
+            --secondary: #a855f7; /* Purple */
+            --accent-gradient: linear-gradient(135deg, #2dd4bf 0%, #3b82f6 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 15px; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle Background Static Grain Effect */
+        body::before {
+            content: '';
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+PGZpbHRlciBpZD0iaSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iMiIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNpKSIgb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==');
+            opacity: 0.2; pointer-events: none; z-index: -1;
+        }
+
+        /* Fixed Navigation */
+        nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: rgba(9, 9, 11, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--zinc-border); padding: 10px 25px; border-radius: 50px; z-index: 1000;
+            display: flex; gap: 20px; opacity: 0; animation: slideDown 0.8s ease-out forwards 0.2s;
+        }
+
+        nav a { color: var(--text-main); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s ease; }
+        nav a:hover { color: var(--primary); }
+
+        @keyframes slideDown { from { transform: translate(-50%, -20px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        /* Hero Section */
+        header { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 80px; }
+        h1 { font-size: clamp(3.5rem, 9vw, 6rem); font-weight: 700; line-height: 1.05; margin-bottom: 25px; text-transform: uppercase; }
+        .gradient-text { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { font-size: 1.6rem; color: var(--text-muted); margin-bottom: 40px; max-width: 750px; font-weight: 300; }
+        
+        .contact-links { display: flex; gap: 15px; flex-wrap: wrap; }
+        .contact-links a { padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: 500; border: 1px solid var(--zinc-border); color: var(--text-main); background: var(--zinc-bg); transition: all 0.3s ease; }
+        .contact-links a:hover { background: var(--primary); color: #000; border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(45, 212, 191, 0.3); }
+        .contact-links a.primary-btn { background: var(--primary); color: #000; border-color: var(--primary); }
+        .contact-links a.primary-btn:hover { background: #fff; border-color: #fff; box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2); }
+
+        /* Sections General */
+        section { padding: 100px 0; border-top: 1px solid var(--zinc-border); position: relative; }
+        .section-title { font-size: 2.8rem; margin-bottom: 60px; font-weight: 700; text-transform: uppercase; }
+
+        /* Bento Summary Card */
+        .summary-card { background: var(--zinc-bg); border: 1px solid var(--zinc-border); border-radius: 24px; padding: 45px; font-size: 1.15rem; color: var(--text-muted); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .summary-card strong { color: var(--text-main); font-weight: 600; }
+        .summary-card p { margin-bottom: 20px; }
+        .summary-card ul { padding-left: 20px; margin-bottom: 25px; list-style-type: '⚡'; }
+        .summary-card li { margin-bottom: 12px; padding-left: 10px; }
+
+        /* Timeline (Experience) */
+        .timeline { position: relative; padding-left: 35px; border-left: 2px solid var(--zinc-border); }
+        .timeline-item { position: relative; margin-bottom: 60px; opacity: 0; }
+        .timeline-item::before { content: ''; position: absolute; left: -43px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent-gradient); box-shadow: 0 0 15px var(--primary); transition: all 0.3s ease; }
+        .timeline-item:hover::before { transform: scale(1.3); box-shadow: 0 0 25px var(--primary); }
+
+        .timeline-date { font-size: 0.95rem; color: var(--primary); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .timeline-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 5px; }
+        .timeline-company { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 20px; font-weight: 400; font-style: italic; }
+        
+        .timeline-content ul { padding-left: 20px; color: var(--text-muted); list-style-type: '>'; }
+        .timeline-content li { margin-bottom: 10px; padding-left: 8px; }
+
+        /* Bento Grid (Projects & Extras) */
+        .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .bento-card { background: var(--zinc-bg); border: 1px solid var(--zinc-border); border-radius: 24px; padding: 35px; transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease; opacity: 0; }
+        
+        .bento-card:hover { transform: translateY(-8px); background: rgba(255, 255, 255, 0.05); border-color: rgba(45, 212, 191, 0.3); }
+
+        .bento-card h3 { font-size: 1.4rem; margin-bottom: 18px; color: var(--text-main); font-weight: 600; text-transform: uppercase; }
+        .bento-card p { color: var(--text-muted); margin-bottom: 25px; font-size: 1rem; font-weight: 300; }
+
+        /* Tech Tags */
+        .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+        .tags span { background: rgba(45, 212, 191, 0.05); padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; color: var(--primary); border: 1px solid rgba(45, 212, 191, 0.2); transition: all 0.3s ease; cursor: default; }
+        .tags span:hover { background: var(--primary); color: #000; box-shadow: 0 0 10px rgba(45, 212, 191, 0.5); transform: scale(1.05); }
+
+        /* Staggered Scroll Reveal Classes */
+        .reveal { opacity: 0; transform: translateY(50px) scale(0.95) blur(5px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); will-change: transform, opacity, filter; }
+        .reveal.active { opacity: 1; transform: translateY(0) scale(1) blur(0); }
+
+        /* Specific Staggering Delays via JS, handled in CSS */
+        .reveal-item { opacity: 0; transform: translateY(20px); transition: all 0.5s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active .reveal-item { opacity: 1; transform: translateY(0); }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            html { font-size: 14px; }
+            h1 { font-size: 2.8rem; }
+            nav { width: 95%; justify-content: center; padding: 10px 15px; gap: 10px; }
+            nav a { font-size: 0.8rem; }
+            section { padding: 70px 0; }
+            .section-title { font-size: 2.2rem; margin-bottom: 40px; }
+            .timeline { padding-left: 20px; }
+            .timeline-item::before { left: -28px; }
+            .summary-card { padding: 30px; }
+        }
+    </style>
+<style>
+nav a:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section,header{scroll-margin-top:100px}
+.contact-links{flex-wrap:wrap}
+@media(max-width:650px){nav{flex-wrap:wrap;max-width:94vw;box-sizing:border-box}nav a{white-space:nowrap}h1{font-size:clamp(2.8rem,14vw,5rem)!important}.bento-grid{grid-template-columns:minmax(0,1fr)!important}body{overflow-wrap:anywhere}}
+@media print,(prefers-reduced-motion:reduce){.reveal,.reveal-item{opacity:1!important;transform:none!important}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{nav{display:none}body{color:black;background:white}.gradient-text{-webkit-text-fill-color:black}}
+</style></head>
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">Technical Edge</a>
+        <a href="#experience">Career Archive</a>
+        <a href="#projects">Systems & Innovations</a>
+    </nav>
+
+    <div class="container">
+        
+        <header id="home" class="reveal">
+            <h1 class="reveal-item">RAJ <br><span class="gradient-text">SINDHAV</span></h1>
+            <div class="subtitle reveal-item">Senior QA Engineer | AI Engineer | Founder, ShivBit Infotech</div>
+            <div class="contact-links reveal-item">
+                <a href="#projects" class="primary-btn">Explore Engineering ↓</a>
+                <a href="mailto:rajsindhav77@gmail.com">rajsindhav77@gmail.com</a>
+                <a href="https://www.linkedin.com/in/rajsindhav" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="tel:+919825253982">+91 9825253982</a>
+            </div>
+        </header>
+
+        <section id="about" class="reveal">
+            <h2 class="section-title reveal-item">Technical Edge</h2>
+            <div class="summary-card reveal-item">
+                <p>I test healthcare software and build local AI tools. At ShivBit Infotech, I connect engineering work with quality checks, human approvals and delivery reviews.</p>
+                
+                <p><strong>How I Deliver Value:</strong></p>
+                <ul>
+                    <li><strong>AI-Assisted Testing:</strong> Leveraging Large Language Models (LLMs) and tools like <strong>Copilot Agent Builder</strong> to rapidly generate robust test scenarios, edge cases, and representative sample data, reducing manual test design time significantly.</li>
+                    <li><strong>End-to-End Core QA:</strong> Strong expertise in Detailed manual validation, basic automation framework development (<strong>TestComplete/Node.js/Jira</strong>), regression testing, and <strong>UI/UX verification</strong>.</li>
+                    <li><strong>Leadership & Mentorship:</strong> Proven track record as a Team Lead (<strong>SpryBit</strong>), guiding and mentoring QA teams on adopting modern tools, efficient defect management processes, and Agile methodologies.</li>
+                    <li><strong>Domain Knowledge:</strong> Specialized validation experience within complex Healthcare IT (<strong>EMR</strong> Systems) and Fintech environments.</li>
+                </ul>
+                <p><em>"AI isn't replacing testers; it's empowering those who use it to deliver higher quality software, faster."</em></p>
+                
+                <div class="tags">
+                    <span>Generative AI Testing</span> <span>Prompt Engineering</span> <span>Copilot Agent Builder</span> <span>Jira</span> <span>Node.js</span> <span>UI/UX</span> <span>TestComplete</span> <span>Playwright Codex</span> <span>Healthcare IT (EMR)</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="reveal">
+            <h2 class="section-title reveal-item">Career Archive</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item reveal">
+                    <div class="timeline-date reveal-item">April 2023 - Present</div>
+                    <div class="timeline-title reveal-item">QA Software Tester</div>
+                    <div class="timeline-company reveal-item">eClinicalWorks | Ahmedabad (WFH)</div>
+                    <div class="timeline-content reveal-item">
+                        <ul>
+                            <li>Specialized in Healthcare IT, validating complex Electronic Medical Record (EMR) systems.</li>
+                            <li>Integrated modern QA workflows to ensure high reliability and compliance in sensitive healthcare application environments.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-date reveal-item">January 2022 - March 2023</div>
+                    <div class="timeline-title reveal-item">Software QA Team Lead (Manual)</div>
+                    <div class="timeline-company reveal-item">SpryBit | Ahmedabad, India</div>
+                    <div class="timeline-content reveal-item">
+                        <ul>
+                            <li>Promoted rapidly from Software Test Engineer to Sr. Quality Analyst, and ultimately Team Lead.</li>
+                            <li>Led dedicated QA teams and mentored members on adopting modern tools (like Jira/TestComplete) and efficient Agile testing processes for enhanced defect mitigation.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-date reveal-item">September 2020 - January 2022</div>
+                    <div class="timeline-title reveal-item">Software Test Engineer</div>
+                    <div class="timeline-company reveal-item">StayinFront | Gandhinagar, India</div>
+                    <div class="timeline-content reveal-item">
+                        <ul>
+                            <li>Transitioned from Trainee to full Test Engineer, driving comprehensive functional, blackbox, and usability testing across Android, iOS, and web platforms.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="projects" class="reveal">
+            <h2 class="section-title reveal-item">Systems & Innovations</h2>
+            <div class="bento-grid">
+                <div class="bento-card reveal">
+                    <div class="reveal-item">
+                        <h3>ShivBit Infotech</h3>
+                        <p>As founder, I design tools for managing software delivery. Our internal Command Center lets me review a proposed task, sign an approval and inspect the result before accepting it.</p>
+                        <div class="tags"><span>Entrepreneurship</span><span>Product design</span></div>
+                    </div>
+                </div>
+                <div class="bento-card reveal">
+                    <div class="reveal-item">
+                        <h3>Testing local AI systems</h3>
+                        <p>I compare models on the same tasks and check their answers against independent tests. I track failures alongside response time and memory use so a faster model has to prove its accuracy too.</p>
+                        <div class="tags"><span>AI engineering</span><span>QA</span></div>
+                    </div>
+                </div>
+                
+                <div class="bento-card reveal">
+                    <div class="reveal-item">
+                        <h3>VEDA - Local-First AI Agent</h3>
+                        <p>Architected a hardware-sovereign AI assistant operating entirely offline. Built using Python and locally deployed Large Language Models (LLMs) (e.g., Llama-3-8B). Focused on advanced local speech-to-text (Whisper), real-time task automation, and locally indexed knowledge bases for sovereign productivity.</p>
+                        <div class="tags"><span>Python</span> <span>Local LLMs (Llama-3)</span> <span>Local AI Architecture</span> <span>Automation</span></div>
+                    </div>
+                </div>
+
+                <div class="bento-card reveal">
+                    <div class="reveal-item">
+                        <h3>MANTRA Dashboard</h3>
+                        <p>Developed a full-stack, self-hosted productivity and task management dashboard. Architected utilizing Docker for containerized deployment and Budibase for rapid application development. Implements custom workflows, API integrations, and secure self-hosted data persistence.</p>
+                        <div class="tags"><span>Docker</span> <span>Budibase</span> <span>Self-Hosted</span> <span>Productivity Architect</span></div>
+                    </div>
+                </div>
+
+                <div class="bento-card reveal">
+                    <div class="reveal-item">
+                        <h3>Dragon Fruit Farm App</h3>
+                        <p>A custom-built Javascript web application to manage the daily operations of an active 8-bigha, 1100-pole commercial dragon fruit farm enterprise. Tracks harvest yields per pole, manages operational logs, monitors inventory, and facilitates direct-to-consumer sales, blending agriculture and scalable tech.</p>
+                        <div class="tags"><span>JavaScript</span> <span>Agri-Tech</span> <span>Business Operations</span> <span>Data Visualisation</span></div>
+                    </div>
+                </div>
+
+                <div class="bento-card reveal">
+                    <div class="reveal-item">
+                        <h3>NanoVolt Technologies (Startup)</h3>
+                        <p>Actively bridging QA methodologies with hardware innovation. Transitioning 6+ years of software quality assurance methodologies into hardware verification engineering logs, PCB design prototyping, and Verilog simulation frameworks.</p>
+                        <div class="tags"><span>Verilog</span> <span>PCB Design (KiCad)</span> <span>Hardware Verification</span> <span>Systems Engineering</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="education" class="reveal">
+            <h2 class="section-title reveal-item">Education & Credentials</h2>
+            <div class="summary-card reveal-item">
+                <p><strong>ISTQB® Foundation Level Certified Professional (ISTQB-FL)</strong></p>
+                <div style="margin-top: 15px;">
+                    <p><strong>Bachelor of Technology (B.Tech), Electronics and Communication Engineering</strong></p>
+                    <p style="color: var(--text-muted); font-size: 1rem; font-style: italic;">Birla Vishvakarma Mahavidyalaya | January 2015 - January 2020</p>
+                </div>
+                <div style="margin-top: 15px;">
+                    <p><strong>Higher Secondary Education (11th & 12th, Science Stream)</strong></p>
+                    <p style="color: var(--text-muted); font-size: 1rem; font-style: italic;">GNSE | 2013 - 2015</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Staggered Scroll Reveal Logic
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+
+        // Observer for whole sections (triggers primary reveal)
+        const sectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Manually trigger staggered child animations if needed for fine control
+                    const children = entry.target.querySelectorAll('.reveal-item');
+                    children.forEach((child, index) => {
+                        child.style.transitionDelay = `${index * 120}ms`; // Adjust stagger speed (120ms)
+                    });
+
+                    //observer.unobserve(entry.target); // Optional: Stop observing after first reveal
+                } else {
+                    entry.target.classList.remove('active'); // Re-trigger entry on scroll-up
+                }
+            });
+        }, observerOptions);
+
+        // Observer for individual items (e.g., timeline points or tags)
+        const itemObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Stagger items based on their absolute index within the page/section
+                    // This is more complex but more precise
+                    // For simplicity here, we rely on CSS delay handled above or CSS animation delay
+                    entry.target.style.transitionDelay = `${index * 100}ms`; // Example stagger
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { ...observerOptions, threshold: 0.1 });
+
+        // Trigger reveal on elements
+        document.querySelectorAll('.reveal').forEach((el) => {
+            sectionObserver.observe(el);
+        });
+
+        // Trigger reveal on specific children that need individual staggering (like cards)
+        document.querySelectorAll('.bento-card, .timeline-item').forEach((el) => {
+            // If they are inside a reveal section, they are handled above, 
+            // but if they are observed individually:
+            //sectionObserver.observe(el); 
+        });
+    </script>
+</body>
+</html>
