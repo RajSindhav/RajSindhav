@@ -57,7 +57,7 @@
         h1 { font-size: clamp(3.5rem, 9vw, 6rem); font-weight: 700; line-height: 1.05; margin-bottom: 25px; text-transform: uppercase; }
         .gradient-text { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .subtitle { font-size: 1.6rem; color: var(--text-muted); margin-bottom: 40px; max-width: 750px; font-weight: 300; }
-        
+
         .contact-links { display: flex; gap: 15px; flex-wrap: wrap; }
         .contact-links a { padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: 500; border: 1px solid var(--zinc-border); color: var(--text-main); background: var(--zinc-bg); transition: all 0.3s ease; }
         .contact-links a:hover { background: var(--primary); color: #000; border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(45, 212, 191, 0.3); }
@@ -84,14 +84,14 @@
         .timeline-date { font-size: 0.95rem; color: var(--primary); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
         .timeline-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 5px; }
         .timeline-company { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 20px; font-weight: 400; font-style: italic; }
-        
+
         .timeline-content ul { padding-left: 20px; color: var(--text-muted); list-style-type: '>'; }
         .timeline-content li { margin-bottom: 10px; padding-left: 8px; }
 
         /* Bento Grid (Projects & Extras) */
         .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
         .bento-card { background: var(--zinc-bg); border: 1px solid var(--zinc-border); border-radius: 24px; padding: 35px; transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease; opacity: 0; }
-        
+
         .bento-card:hover { transform: translateY(-8px); background: rgba(255, 255, 255, 0.05); border-color: rgba(45, 212, 191, 0.3); }
 
         .bento-card h3 { font-size: 1.4rem; margin-bottom: 18px; color: var(--text-main); font-weight: 600; text-transform: uppercase; }
@@ -141,7 +141,7 @@ section,header{scroll-margin-top:100px}
     </nav>
 
     <div class="container">
-        
+
         <header id="home" class="reveal">
             <h1 class="reveal-item">RAJ <br><span class="gradient-text">SINDHAV</span></h1>
             <div class="subtitle reveal-item">Senior QA Engineer | AI Engineer | Founder, ShivBit Infotech</div>
@@ -157,7 +157,7 @@ section,header{scroll-margin-top:100px}
             <h2 class="section-title reveal-item">Technical Edge</h2>
             <div class="summary-card reveal-item">
                 <p>I test healthcare software and build local AI tools. At ShivBit Infotech, I connect engineering work with quality checks, human approvals and delivery reviews.</p>
-                
+
                 <p><strong>How I Deliver Value:</strong></p>
                 <ul>
                     <li><strong>AI-Assisted Testing:</strong> Leveraging Large Language Models (LLMs) and tools like <strong>Copilot Agent Builder</strong> to rapidly generate robust test scenarios, edge cases, and representative sample data, reducing manual test design time significantly.</li>
@@ -166,7 +166,7 @@ section,header{scroll-margin-top:100px}
                     <li><strong>Domain Knowledge:</strong> Specialized validation experience within complex Healthcare IT (<strong>EMR</strong> Systems) and Fintech environments.</li>
                 </ul>
                 <p><em>"AI isn't replacing testers; it's empowering those who use it to deliver higher quality software, faster."</em></p>
-                
+
                 <div class="tags">
                     <span>Generative AI Testing</span> <span>Prompt Engineering</span> <span>Copilot Agent Builder</span> <span>Jira</span> <span>Node.js</span> <span>UI/UX</span> <span>TestComplete</span> <span>Playwright Codex</span> <span>Healthcare IT (EMR)</span>
                 </div>
@@ -176,7 +176,7 @@ section,header{scroll-margin-top:100px}
         <section id="experience" class="reveal">
             <h2 class="section-title reveal-item">Career Archive</h2>
             <div class="timeline">
-                
+
                 <div class="timeline-item reveal">
                     <div class="timeline-date reveal-item">April 2023 - Present</div>
                     <div class="timeline-title reveal-item">QA Software Tester</div>
@@ -232,7 +232,7 @@ section,header{scroll-margin-top:100px}
                         <div class="tags"><span>AI engineering</span><span>QA</span></div>
                     </div>
                 </div>
-                
+
                 <div class="bento-card reveal">
                     <div class="reveal-item">
                         <h3>VEDA - Local-First AI Agent</h3>
@@ -294,7 +294,7 @@ section,header{scroll-margin-top:100px}
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
-                    
+
                     // Manually trigger staggered child animations if needed for fine control
                     const children = entry.target.querySelectorAll('.reveal-item');
                     children.forEach((child, index) => {
@@ -328,9 +328,9 @@ section,header{scroll-margin-top:100px}
 
         // Trigger reveal on specific children that need individual staggering (like cards)
         document.querySelectorAll('.bento-card, .timeline-item').forEach((el) => {
-            // If they are inside a reveal section, they are handled above, 
+            // If they are inside a reveal section, they are handled above,
             // but if they are observed individually:
-            //sectionObserver.observe(el); 
+            //sectionObserver.observe(el);
         });
     </script>
 </body>
