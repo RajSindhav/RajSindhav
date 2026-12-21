@@ -2,17 +2,17 @@
 
 **Senior QA Engineer | AI Engineer | Founder, ShivBit Infotech**
 
-I test healthcare software and build local AI tools. At ShivBit Infotech, I connect engineering work with quality checks, human approvals and delivery reviews.
+I test software with 6+ years of QA experience and build local AI tools, using LLMs to speed up test design and checking every model's answers against independent tests. At ShivBit Infotech, I connect engineering work with quality checks, human approvals and delivery reviews.
 
 ## What I work on
 
-- **Quality assurance** - I work as a QA Software Tester at eClinicalWorks, Ahmedabad (WFH). My work spans manual testing, API validation and regression testing. I hold the ISTQB Foundation Level certification and previously led a QA team at SpryBit.
-- **AI engineering** - I use Python and local language models to explore test scenarios, compare outputs and identify gaps in coverage.
-- **Entrepreneurship** - I founded ShivBit Infotech to build software and manage digital projects for Sindhav Group. My interests also include local infrastructure and hardware design.
+- **AI engineering** - Python and local language models: AI-assisted test design, model comparisons and offline AI agents.
+- **Quality assurance** - QA Software Tester at eClinicalWorks, Ahmedabad (WFH). My work spans manual testing, API validation and regression testing of EMR software. ISTQB Foundation Level certified; previously led a QA team at SpryBit.
+- **Entrepreneurship** - Founder of ShivBit Infotech, building software and managing digital projects for Sindhav Group. Also interested in local infrastructure and hardware design.
 
 ## Portfolio
 
-[Interactive resume source](docs/index.html) | [Preview instructions](docs/README.md) | [Resume data](docs/src/data/resume.json)
+[Live site](https://rajsindhav.github.io/RajSindhav/) | [Interactive resume source](docs/index.html) | [Preview and editing notes](docs/README.md) | [Resume data](docs/src/data/resume.json)
 
 ## Contact
 

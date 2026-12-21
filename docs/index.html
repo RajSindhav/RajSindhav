@@ -1,337 +1,459 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raj Sindhav | Senior QA Engineer | AI Engineer | Founder, ShivBit Infotech</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #09090b;
-            --zinc-bg: #18181b;
-            --zinc-border: rgba(255, 255, 255, 0.08);
-            --text-main: #f4f4f5;
-            --text-muted: #a1a1aa;
-            --primary: #2dd4bf; /* Teal */
-            --secondary: #a855f7; /* Purple */
-            --accent-gradient: linear-gradient(135deg, #2dd4bf 0%, #3b82f6 100%);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; font-size: 15px; }
-
-        body {
-            font-family: 'Outfit', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Subtle Background Static Grain Effect */
-        body::before {
-            content: '';
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+PGZpbHRlciBpZD0iaSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iMiIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNpKSIgb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==');
-            opacity: 0.2; pointer-events: none; z-index: -1;
-        }
-
-        /* Fixed Navigation */
-        nav {
-            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-            background: rgba(9, 9, 11, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--zinc-border); padding: 10px 25px; border-radius: 50px; z-index: 1000;
-            display: flex; gap: 20px; opacity: 0; animation: slideDown 0.8s ease-out forwards 0.2s;
-        }
-
-        nav a { color: var(--text-main); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s ease; }
-        nav a:hover { color: var(--primary); }
-
-        @keyframes slideDown { from { transform: translate(-50%, -20px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
-
-        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
-
-        /* Hero Section */
-        header { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 80px; }
-        h1 { font-size: clamp(3.5rem, 9vw, 6rem); font-weight: 700; line-height: 1.05; margin-bottom: 25px; text-transform: uppercase; }
-        .gradient-text { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .subtitle { font-size: 1.6rem; color: var(--text-muted); margin-bottom: 40px; max-width: 750px; font-weight: 300; }
-
-        .contact-links { display: flex; gap: 15px; flex-wrap: wrap; }
-        .contact-links a { padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: 500; border: 1px solid var(--zinc-border); color: var(--text-main); background: var(--zinc-bg); transition: all 0.3s ease; }
-        .contact-links a:hover { background: var(--primary); color: #000; border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(45, 212, 191, 0.3); }
-        .contact-links a.primary-btn { background: var(--primary); color: #000; border-color: var(--primary); }
-        .contact-links a.primary-btn:hover { background: #fff; border-color: #fff; box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2); }
-
-        /* Sections General */
-        section { padding: 100px 0; border-top: 1px solid var(--zinc-border); position: relative; }
-        .section-title { font-size: 2.8rem; margin-bottom: 60px; font-weight: 700; text-transform: uppercase; }
-
-        /* Bento Summary Card */
-        .summary-card { background: var(--zinc-bg); border: 1px solid var(--zinc-border); border-radius: 24px; padding: 45px; font-size: 1.15rem; color: var(--text-muted); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
-        .summary-card strong { color: var(--text-main); font-weight: 600; }
-        .summary-card p { margin-bottom: 20px; }
-        .summary-card ul { padding-left: 20px; margin-bottom: 25px; list-style-type: '⚡'; }
-        .summary-card li { margin-bottom: 12px; padding-left: 10px; }
-
-        /* Timeline (Experience) */
-        .timeline { position: relative; padding-left: 35px; border-left: 2px solid var(--zinc-border); }
-        .timeline-item { position: relative; margin-bottom: 60px; opacity: 0; }
-        .timeline-item::before { content: ''; position: absolute; left: -43px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent-gradient); box-shadow: 0 0 15px var(--primary); transition: all 0.3s ease; }
-        .timeline-item:hover::before { transform: scale(1.3); box-shadow: 0 0 25px var(--primary); }
-
-        .timeline-date { font-size: 0.95rem; color: var(--primary); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-        .timeline-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 5px; }
-        .timeline-company { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 20px; font-weight: 400; font-style: italic; }
-
-        .timeline-content ul { padding-left: 20px; color: var(--text-muted); list-style-type: '>'; }
-        .timeline-content li { margin-bottom: 10px; padding-left: 8px; }
-
-        /* Bento Grid (Projects & Extras) */
-        .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
-        .bento-card { background: var(--zinc-bg); border: 1px solid var(--zinc-border); border-radius: 24px; padding: 35px; transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease; opacity: 0; }
-
-        .bento-card:hover { transform: translateY(-8px); background: rgba(255, 255, 255, 0.05); border-color: rgba(45, 212, 191, 0.3); }
-
-        .bento-card h3 { font-size: 1.4rem; margin-bottom: 18px; color: var(--text-main); font-weight: 600; text-transform: uppercase; }
-        .bento-card p { color: var(--text-muted); margin-bottom: 25px; font-size: 1rem; font-weight: 300; }
-
-        /* Tech Tags */
-        .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
-        .tags span { background: rgba(45, 212, 191, 0.05); padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; color: var(--primary); border: 1px solid rgba(45, 212, 191, 0.2); transition: all 0.3s ease; cursor: default; }
-        .tags span:hover { background: var(--primary); color: #000; box-shadow: 0 0 10px rgba(45, 212, 191, 0.5); transform: scale(1.05); }
-
-        /* Staggered Scroll Reveal Classes */
-        .reveal { opacity: 0; transform: translateY(50px) scale(0.95) blur(5px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); will-change: transform, opacity, filter; }
-        .reveal.active { opacity: 1; transform: translateY(0) scale(1) blur(0); }
-
-        /* Specific Staggering Delays via JS, handled in CSS */
-        .reveal-item { opacity: 0; transform: translateY(20px); transition: all 0.5s cubic-bezier(0.5, 0, 0, 1); }
-        .reveal.active .reveal-item { opacity: 1; transform: translateY(0); }
-
-        /* Responsive Fixes */
-        @media (max-width: 768px) {
-            html { font-size: 14px; }
-            h1 { font-size: 2.8rem; }
-            nav { width: 95%; justify-content: center; padding: 10px 15px; gap: 10px; }
-            nav a { font-size: 0.8rem; }
-            section { padding: 70px 0; }
-            .section-title { font-size: 2.2rem; margin-bottom: 40px; }
-            .timeline { padding-left: 20px; }
-            .timeline-item::before { left: -28px; }
-            .summary-card { padding: 30px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raj Sindhav | Senior QA Engineer | AI Engineer | Founder, ShivBit Infotech</title>
+<meta name="description" content="Raj Sindhav: Senior QA Engineer and AI Engineer. AI-assisted testing, local LLM tools and model evaluation. Founder of ShivBit Infotech.">
+<meta name="author" content="Raj Sindhav">
+<meta name="theme-color" content="#05060b">
+<link rel="canonical" href="https://rajsindhav.github.io/RajSindhav/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rajsindhav.github.io/RajSindhav/">
+<meta property="og:title" content="Raj Sindhav | Senior QA Engineer & AI Engineer">
+<meta property="og:description" content="AI-assisted testing, local LLM tools and model evaluation. Founder of ShivBit Infotech.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Raj Sindhav | Senior QA Engineer & AI Engineer">
+<meta name="twitter:description" content="AI-assisted testing, local LLM tools and model evaluation. Founder of ShivBit Infotech.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-size='46' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3ERS%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-nav a:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-section,header{scroll-margin-top:100px}
-.contact-links{flex-wrap:wrap}
-@media(max-width:650px){nav{flex-wrap:wrap;max-width:94vw;box-sizing:border-box}nav a{white-space:nowrap}h1{font-size:clamp(2.8rem,14vw,5rem)!important}.bento-grid{grid-template-columns:minmax(0,1fr)!important}body{overflow-wrap:anywhere}}
-@media print,(prefers-reduced-motion:reduce){.reveal,.reveal-item{opacity:1!important;transform:none!important}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media print{nav{display:none}body{color:black;background:white}.gradient-text{-webkit-text-fill-color:black}}
-</style></head>
+:root{--bg:#05060b;--panel:#0b0d16;--line:rgba(255,255,255,.09);--txt:#eef0f8;--mut:#9aa3b8;--v:#8b5cf6;--b:#4f7cff;--c:#22d3ee;--ok:#34d399;
+--f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--m:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--pad:clamp(20px,5vw,48px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{font-family:var(--f);background:var(--bg);color:var(--txt);line-height:1.65;font-size:clamp(.98rem,.95rem + .15vw,1.07rem);overflow-x:hidden;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+section{padding:clamp(60px,9vw,120px) 0;position:relative}
+.grad{background:linear-gradient(135deg,#fff 15%,#c4b5fd 55%,#67e8f9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff}
+
+/* Atmosphere */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:-8vw;top:-10vw;background:#5b3df5}
+.aurora i:nth-child(2){width:40vw;height:40vw;right:-10vw;top:8vh;background:#0891b2;animation-delay:-7s}
+.aurora i:nth-child(3){width:36vw;height:36vw;left:30vw;bottom:-14vw;background:#7c3aed;opacity:.32;animation-delay:-13s}
+@keyframes drift{to{transform:translate3d(6vw,5vh,0) scale(1.12)}}
+.grid{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 25%,transparent 75%)}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--v),var(--b),var(--c));transform:scaleX(0);transform-origin:0 50%}
+
+/* Nav */
+.nav{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:50;width:min(94vw,940px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(14,16,28,.65);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.brand{font-weight:700;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.nav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{color:var(--mut);text-decoration:none;font-size:.9rem;font-weight:500;padding:8px 12px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+.nav nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav .hire{flex:none;background:#fff;color:#05060b;text-decoration:none;font-weight:600;font-size:.9rem;padding:9px 18px;border-radius:999px}
+.nav .hire:hover{background:#e3e7ff}
+
+/* Hero */
+.hero{padding-top:clamp(120px,16vw,190px);padding-bottom:clamp(50px,7vw,90px)}
+.hero .wrap{display:grid;gap:clamp(36px,5vw,72px);align-items:center}
+.hero .wrap.st{display:block;padding-top:0}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:.88rem;font-weight:500;color:#d5dbef}
+.pill::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1{margin-top:22px;font-size:clamp(3.2rem,16vw,7rem);font-weight:800;line-height:.95;letter-spacing:-.05em}
+h1 span{display:block}
+.title{margin-top:20px;font-size:clamp(1.1rem,2.2vw,1.4rem);font-weight:600;color:#dfe4f5;line-height:1.35}
+.lede{margin-top:14px;color:var(--mut);max-width:52ch;font-size:1.06rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3vw,36px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:600 .96rem var(--f);text-decoration:none;color:#fff;background:rgba(255,255,255,.06);border:1px solid var(--line);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.12)}
+.btn.main{background:linear-gradient(135deg,var(--v),var(--b));border-color:transparent;box-shadow:0 10px 30px -8px rgba(99,102,241,.7)}
+.btn.main:hover{box-shadow:0 14px 38px -6px rgba(99,102,241,.9);background:linear-gradient(135deg,#9d74ff,#6b93ff)}
+
+/* Glass card base with cursor spotlight */
+.gl{position:relative;border-radius:20px;border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 40%,rgba(139,92,246,.4)) border-box;overflow:hidden}
+.gl::after{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.2),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.gl:hover::after{opacity:1}
+
+/* Quality loop (hero visual) */
+.loop{padding:clamp(22px,3vw,34px);box-shadow:0 30px 80px -30px rgba(91,61,245,.55)}
+.loop h3{font-size:.8rem;font:500 .78rem var(--m);color:var(--c);margin-bottom:20px}
+.steps{list-style:none;position:relative;display:grid;gap:22px}
+.steps::before{content:'';position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:linear-gradient(var(--v),var(--c));opacity:.5}
+.steps::after{content:'';position:absolute;left:17px;top:0;width:6px;height:46px;border-radius:6px;background:linear-gradient(transparent,#fff,transparent);filter:blur(2px);animation:flow 3.6s ease-in-out infinite}
+@keyframes flow{0%{top:0;opacity:0}15%{opacity:.9}85%{opacity:.9}100%{top:calc(100% - 46px);opacity:0}}
+.steps li{position:relative;display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#12152a;border:1px solid rgba(139,92,246,.6);font:500 .85rem var(--m);color:#c4b5fd;position:relative;z-index:1}
+.steps h4{font-size:1.05rem;font-weight:600;line-height:1.3;margin-top:2px}
+.steps p{color:var(--mut);font-size:.92rem;line-height:1.45}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(36px,5vw,64px)}
+.stat{padding:22px 22px 20px}
+.stat b{display:block;font-size:clamp(2rem,4.4vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+.stat span{display:block;margin-top:8px;color:var(--mut);font-size:.88rem}
+
+/* Marquee */
+.strip{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.strip div{display:inline-flex;animation:slide 40s linear infinite}
+.strip:hover div{animation-play-state:paused}
+.strip span{margin:0 8px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfd5ea;font-size:.92rem;font-weight:500}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Headings */
+.kick{font:500 .8rem var(--m);color:var(--c);margin-bottom:12px}
+h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;max-width:20ch}
+.head{margin-bottom:clamp(30px,5vw,56px)}
+.sub{margin-top:14px;color:var(--mut);max-width:58ch}
+
+/* About bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.bc{padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column}
+.bc h3{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.bc p{color:var(--mut);font-size:.96rem}
+.bc .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;font:500 .9rem var(--m);color:#fff;background:linear-gradient(135deg,var(--v),var(--b))}
+.bc:nth-child(2) .ico{background:linear-gradient(135deg,var(--b),var(--c))}
+.bc:nth-child(3) .ico{background:linear-gradient(135deg,#ec4899,var(--v))}
+.bc:nth-child(4) .ico{background:linear-gradient(135deg,#10b981,var(--c))}
+.bc:nth-child(1),.bc:nth-child(2){grid-column:span 3}
+.bc:nth-child(3),.bc:nth-child(4){grid-column:span 3}
+.facts{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.fact{padding:20px 24px}
+.fact small{display:block;font:500 .74rem var(--m);color:var(--c);margin-bottom:6px}
+.quote{margin-top:clamp(28px,4vw,44px);font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:500;line-height:1.4;letter-spacing:-.015em;color:#cfd5ea;max-width:44ch;padding-left:20px;border-left:3px solid;border-image:linear-gradient(var(--v),var(--c)) 1}
+
+/* Timeline: one card per company */
+.tl{position:relative;padding-left:34px;max-width:920px;display:grid;gap:18px}
+.tl::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--v),var(--c) 60%,transparent)}
+.cw{position:relative}
+.cw::before{content:'';position:absolute;left:-31px;top:38px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--c);z-index:2}
+.cw.cur::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 14px var(--ok)}
+.co{padding:24px clamp(18px,3vw,30px) 10px}
+.ch{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.logo{position:relative;flex:none;width:58px;height:58px;border-radius:15px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--v),var(--b));box-shadow:0 8px 22px -10px rgba(99,102,241,.8)}
+.logo b{font:700 1.05rem var(--f);letter-spacing:-.03em;color:#fff}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;background:#fff;opacity:0}
+.logo.has img{opacity:1}
+.cn h3{font-size:clamp(1.3rem,2.6vw,1.65rem);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.cn p{color:var(--mut);font-size:.88rem;margin-top:3px}
+.cd{margin-left:auto;text-align:right;font:500 .78rem var(--m);color:var(--mut);display:grid;gap:6px;justify-items:end}
+.tag{font:500 .68rem var(--m);color:#052e1f;background:var(--ok);padding:2px 9px;border-radius:999px}
+.up{font:500 .66rem var(--m);color:#a7f3d0;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.35);padding:2px 9px;border-radius:999px}
+.roles{position:relative}
+.roles.m::before{content:'';position:absolute;left:5px;top:30px;bottom:30px;width:2px;background:linear-gradient(var(--v),var(--c));opacity:.5}
+.role{position:relative;padding:16px 0 16px 28px;border-top:1px dashed var(--line)}
+.role:first-child{border-top:0}
+.role::before{content:'';position:absolute;left:0;top:25px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--c)}
+.role:first-child::before{background:var(--c)}
+.rh{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.rh h4{font-size:1.08rem;font-weight:600;letter-spacing:-.015em}
+.rh time{font:500 .76rem var(--m);color:var(--mut)}
+.role ul{margin:10px 0 0 18px;color:var(--mut);font-size:.95rem;max-width:66ch}
+.cs{color:#b9c1d8;font-size:.88rem;margin-top:2px}
+.rd{color:#c3cadf;margin-top:8px;font-size:.97rem;max-width:66ch}
+.role li::marker{color:var(--c)}
+.rt{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.rt span{font:500 .7rem var(--m);color:#c4cbe0;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+
+.role li{margin-bottom:3px}
+
+/* Projects */
+.pj{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.p{grid-column:span 2;display:flex;flex-direction:column}
+.p.w2{grid-column:span 3}
+.viz{position:relative;height:196px;display:flex;align-items:center;justify-content:center;padding:50px 20px 20px;overflow:hidden;background:radial-gradient(circle at 18% 22%,hsl(var(--h) 90% 60%/.42),transparent 60%),radial-gradient(circle at 88% 92%,hsl(calc(var(--h) + 55) 90% 60%/.3),transparent 55%),#0e1020;border-bottom:1px solid var(--line)}
+.viz::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+.viz>*{position:relative;z-index:1}
+.viz>em{position:absolute;left:16px;top:14px;font:500 .72rem var(--m);font-style:normal;color:#fff;background:rgba(5,6,11,.55);padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.vc{position:absolute!important;right:14px;top:12px;display:flex;gap:6px}
+.vc span{font:500 .66rem var(--m);color:#dfe4f5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px}
+.cap{position:absolute!important;left:16px;bottom:8px;font:500 .62rem var(--m);color:#8f99b3}
+/* VEDA */
+.vd{display:flex;align-items:center;gap:22px;width:100%;max-width:440px;justify-content:center}
+.wave{display:flex;align-items:center;gap:4px;height:84px}
+.wave i{width:5px;height:var(--s);border-radius:3px;background:linear-gradient(var(--c),var(--v));animation:eq 1.4s ease-in-out infinite alternate}
+.wave i:nth-child(3n){animation-delay:-.4s}.wave i:nth-child(3n+1){animation-delay:-.9s}
+@keyframes eq{to{transform:scaleY(.45)}}
+.chat{display:grid;gap:8px;flex:1;min-width:0;max-width:190px}
+.bub{display:grid;gap:6px;padding:10px 12px;border-radius:12px 12px 12px 3px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12)}
+.bub.r{border-radius:12px 12px 3px 12px;background:linear-gradient(135deg,rgba(139,92,246,.55),rgba(79,124,255,.45));justify-self:end;width:86%}
+.bub s{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.4)}
+/* Evaluation */
+.mt{display:grid;gap:12px;width:100%;max-width:340px}
+.mr{display:grid;grid-template-columns:70px 1fr 18px;gap:10px;align-items:center;font:500 .68rem var(--m);color:#c9d0e4}
+.mr div{display:grid;gap:4px}
+.mr u{display:block;height:6px;border-radius:3px;width:var(--w);background:linear-gradient(90deg,var(--v),var(--c))}
+.mr u.o{background:rgba(255,255,255,.4)}
+.mr b{color:var(--ok);font-size:.85rem}
+/* Approval flow */
+.fl{display:flex;align-items:center;gap:6px;width:100%;max-width:360px}
+.nd{flex:1;min-width:0;text-align:center;padding:10px 6px;border-radius:12px;background:rgba(5,6,11,.55);border:1px solid rgba(255,255,255,.18);font-size:.7rem;font-weight:600;line-height:1.25;color:#e8ebf7}
+.nd i{display:grid;place-items:center;width:22px;height:22px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--c));font-style:normal;font-size:.7rem;color:#fff}
+.ar{color:#9aa3b8;font-size:.9rem}
+/* Kanban */
+.kb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:340px}
+.kc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px;display:grid;gap:6px;align-content:start;height:108px}
+.kc small{font:500 .6rem var(--m);color:#aeb7cf}
+.kc s{display:block;height:22px;border-radius:6px;background:rgba(255,255,255,.16);border-left:3px solid var(--k,var(--c))}
+.kc s.t{height:30px}
+/* PCB */
+.pcb{width:100%;max-width:330px;height:auto}
+/* Farm */
+.fm{display:flex;align-items:flex-end;gap:22px;width:100%;max-width:400px;justify-content:center}
+.poles{width:200px;height:86px;background-image:radial-gradient(circle,#6ee7b7 2.2px,transparent 2.8px);background-size:14px 17px;-webkit-mask-image:linear-gradient(90deg,#000 60%,rgba(0,0,0,.35));mask-image:linear-gradient(90deg,#000 60%,rgba(0,0,0,.35))}
+.yb{display:flex;align-items:flex-end;gap:5px;height:86px}
+.yb i{width:9px;height:var(--s);border-radius:3px 3px 0 0;background:linear-gradient(#34d399,#22d3ee)}
+.pb{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.pb h3{font-size:1.3rem;font-weight:700;letter-spacing:-.025em;line-height:1.2;margin-bottom:8px}
+.pb p{color:var(--mut);font-size:.95rem}
+.pt{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.pt span{font:500 .72rem var(--m);color:#c4cbe0;background:rgba(255,255,255,.06);border-radius:6px;padding:3px 9px}
+@media(min-width:900px){.p.row{flex-direction:row;grid-column:1/-1}.p.row .viz{width:42%;height:auto;min-height:220px;border-bottom:0;border-right:1px solid var(--line)}.p.row .pb{justify-content:center}}
+
+/* Skills + education */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.panel{padding:clamp(24px,3vw,36px)}
+.panel h3{font-size:1.3rem;font-weight:700;letter-spacing:-.02em;margin-bottom:18px}
+.grp{padding:14px 0;border-top:1px solid var(--line)}
+.grp:first-of-type{border-top:0;padding-top:0}
+.grp small{display:block;font:500 .74rem var(--m);color:var(--c);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:.88rem;color:#d5dbef;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:4px 13px}
+.note{margin-top:14px;color:var(--mut);font-size:.9rem}
+.note b{color:#dfe4f5}
+.cert{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(34,211,238,.12));border:1px solid rgba(139,92,246,.4);font-weight:600;margin-bottom:6px}
+.cert::before{content:'✓';display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--c));font-size:.85rem}
+.e{padding:14px 0;border-top:1px solid var(--line)}
+.e:first-of-type{margin-top:8px}
+.e .s{color:var(--mut);font-size:.92rem}
+
+/* Contact */
+.cb{padding:clamp(34px,6vw,76px);text-align:center;background:radial-gradient(70% 90% at 50% 0%,rgba(99,102,241,.35),transparent 70%),var(--panel)}
+.cb h2{margin:0 auto;max-width:16ch}
+.cb .sub{margin:16px auto 0}
+.mail{display:inline-block;margin-top:26px;font-size:clamp(1.15rem,3.6vw,2.2rem);font-weight:700;letter-spacing:-.03em;text-decoration:none;overflow-wrap:anywhere}
+.cb .cta{justify-content:center}
+footer{border-top:1px solid var(--line);color:var(--mut);padding:26px 0 calc(26px + env(safe-area-inset-bottom));font-size:.88rem}
+
+/* Reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(min-width:1000px){.hero .wrap{grid-template-columns:1.1fr .9fr}h1{font-size:clamp(3.6rem,7.4vw,6.6rem)}}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.bc:nth-child(n),.p,.p.w2{grid-column:span 6}}
+@media(min-width:640px) and (max-width:900px){.p,.p.w2{grid-column:span 3}}
+@media(max-width:560px){.cd{margin-left:0;text-align:left;justify-items:start;width:100%}.nav nav{display:none}.nav{padding-left:18px}.btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.strip{white-space:normal}.strip div{flex-wrap:wrap}}
+@media print{
+.aurora,.grid,.progress,.nav,.strip,.cta,.steps::after{display:none}
+body{background:#fff;color:#000;font-size:10.5pt}.grad{background:none;-webkit-text-fill-color:#000;color:#000}
+.gl,.cb{background:#fff!important;border:1px solid #bbb;box-shadow:none}.gl::after{display:none}
+.lede,.sub,.pb p,.bc p,.job ul,.job time,.job .at,.stat span,.e .s,.note,.chips span,.steps p,.quote,.pt span{color:#222}
+section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:none}.logo img{display:none}.pj,.bento{display:block}.gl{margin-bottom:8px;break-inside:avoid}
+.chips span{background:#fff;border-color:#bbb}.pill{border-color:#bbb;color:#000}.js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">Technical Edge</a>
-        <a href="#experience">Career Archive</a>
-        <a href="#projects">Systems & Innovations</a>
-    </nav>
+<div class="nav">
+<a class="brand" href="#top">Raj Sindhav</a>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<a class="hire" href="mailto:rajsindhav77@gmail.com">Hire me</a>
+</div>
 
-    <div class="container">
+<header class="hero" id="top"><div class="wrap">
+<div>
+<span class="pill">Open to AI Engineer and QA roles</span>
+<h1 class="grad"><span>Raj</span><span>Sindhav</span></h1>
+<p class="title">Senior QA Engineer | AI Engineer | Founder, ShivBit Infotech</p>
+<p class="lede">I test software with 6+ years of QA experience and build local AI tools. I use LLMs to speed up test design, and I check every model’s answers against independent tests.</p>
+<div class="cta">
+<a class="btn main" href="mailto:rajsindhav77@gmail.com">Email me →</a>
+<a class="btn" href="https://www.linkedin.com/in/rajsindhav" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a class="btn" href="tel:+919825253982">Call</a>
+<button class="btn" type="button" onclick="window.print()">Save resume as PDF</button>
+</div>
+</div>
 
-        <header id="home" class="reveal">
-            <h1 class="reveal-item">RAJ <br><span class="gradient-text">SINDHAV</span></h1>
-            <div class="subtitle reveal-item">Senior QA Engineer | AI Engineer | Founder, ShivBit Infotech</div>
-            <div class="contact-links reveal-item">
-                <a href="#projects" class="primary-btn">Explore Engineering ↓</a>
-                <a href="mailto:rajsindhav77@gmail.com">rajsindhav77@gmail.com</a>
-                <a href="https://www.linkedin.com/in/rajsindhav" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="tel:+919825253982">+91 9825253982</a>
-            </div>
-        </header>
+<div class="gl loop" id="loop">
+<h3>MY QUALITY LOOP</h3>
+<ol class="steps">
+<li><b>1</b><div><h4>LLM drafts</h4><p>Test scenarios, edge cases and sample data from LLMs and tools like Copilot Agent Builder.</p></div></li>
+<li><b>2</b><div><h4>Human review</h4><p>I review every output by hand before it is used.</p></div></li>
+<li><b>3</b><div><h4>Independent tests</h4><p>Model answers are checked against separate tests, with failures, speed and memory use tracked.</p></div></li>
+<li><b>4</b><div><h4>Approved and delivered</h4><p>Approvals and delivery reviews before anything is accepted.</p></div></li>
+</ol>
+</div>
+</div>
+<div class="wrap st">
+<div class="stats">
+<div class="gl stat rv"><b class="grad" data-n="6" data-s="+">6+</b><span>Years in QA</span></div>
+<div class="gl stat rv"><b class="grad" data-n="8">8</b><span>Roles held</span></div>
+<div class="gl stat rv"><b class="grad" data-n="6">6</b><span>Projects built</span></div>
+<div class="gl stat rv"><b class="grad">ISTQB</b><span>Foundation Level certified</span></div>
+</div>
+</div>
+</header>
 
-        <section id="about" class="reveal">
-            <h2 class="section-title reveal-item">Technical Edge</h2>
-            <div class="summary-card reveal-item">
-                <p>I test healthcare software and build local AI tools. At ShivBit Infotech, I connect engineering work with quality checks, human approvals and delivery reviews.</p>
+<div class="strip" aria-hidden="true"><div>
+<span>AI-assisted testing</span><span>Local LLMs</span><span>Model evaluation</span><span>Prompt engineering</span><span>Python</span><span>API validation</span><span>Regression testing</span><span>Playwright</span><span>TestComplete</span><span>Jira</span>
+<span>AI-assisted testing</span><span>Local LLMs</span><span>Model evaluation</span><span>Prompt engineering</span><span>Python</span><span>API validation</span><span>Regression testing</span><span>Playwright</span><span>TestComplete</span><span>Jira</span>
+</div></div>
 
-                <p><strong>How I Deliver Value:</strong></p>
-                <ul>
-                    <li><strong>AI-Assisted Testing:</strong> Leveraging Large Language Models (LLMs) and tools like <strong>Copilot Agent Builder</strong> to rapidly generate robust test scenarios, edge cases, and representative sample data, reducing manual test design time significantly.</li>
-                    <li><strong>End-to-End Core QA:</strong> Strong expertise in Detailed manual validation, basic automation framework development (<strong>TestComplete/Node.js/Jira</strong>), regression testing, and <strong>UI/UX verification</strong>.</li>
-                    <li><strong>Leadership & Mentorship:</strong> Proven track record as a Team Lead (<strong>SpryBit</strong>), guiding and mentoring QA teams on adopting modern tools, efficient defect management processes, and Agile methodologies.</li>
-                    <li><strong>Domain Knowledge:</strong> Specialized validation experience within complex Healthcare IT (<strong>EMR</strong> Systems) and Fintech environments.</li>
-                </ul>
-                <p><em>"AI isn't replacing testers; it's empowering those who use it to deliver higher quality software, faster."</em></p>
+<main>
+<section id="about"><div class="wrap">
+<div class="head rv"><div class="kick">ABOUT</div><h2>Quality, checked by people and machines.</h2>
+<p class="sub">At ShivBit Infotech, I connect engineering work with quality checks, human approvals and delivery reviews.</p></div>
+<div class="bento">
+<div class="gl bc rv"><div class="ico">AI</div><h3>AI-assisted testing</h3><p>LLMs and tools like Copilot Agent Builder generate test scenarios, edge cases and sample data. I review every output by hand.</p></div>
+<div class="gl bc rv"><div class="ico">ML</div><h3>Local AI and evaluation</h3><p>Python and local LLMs. I compare models on the same tasks and track failures alongside response time and memory use.</p></div>
+<div class="gl bc rv"><div class="ico">QA</div><h3>Core QA</h3><p>Manual validation, API validation and regression testing, with basic automation experience in TestComplete.</p></div>
+<div class="gl bc rv"><div class="ico">TL</div><h3>Leadership</h3><p>Led a QA team at SpryBit and mentored members on Jira, tooling and Agile testing practice.</p></div>
+</div>
+<div class="facts">
+<div class="gl fact rv"><small>DOMAIN</small>Healthcare IT (EMR software), agri-tech and hardware startups</div>
+<div class="gl fact rv"><small>EDUCATION</small>B.Tech, Electronics and Communication Engineering</div>
+<div class="gl fact rv"><small>BASE</small>Ahmedabad, Gujarat, India (currently remote)</div>
+</div>
+<p class="quote rv">“AI isn’t replacing testers; it’s empowering those who use it to deliver higher quality software, faster.”</p>
+</div></section>
 
-                <div class="tags">
-                    <span>Generative AI Testing</span> <span>Prompt Engineering</span> <span>Copilot Agent Builder</span> <span>Jira</span> <span>Node.js</span> <span>UI/UX</span> <span>TestComplete</span> <span>Playwright Codex</span> <span>Healthcare IT (EMR)</span>
-                </div>
-            </div>
-        </section>
+<section id="experience"><div class="wrap">
+<div class="head rv"><div class="kick">EXPERIENCE</div><h2>Five companies, one habit: find it before users do.</h2></div>
+<div class="tl">
 
-        <section id="experience" class="reveal">
-            <h2 class="section-title reveal-item">Career Archive</h2>
-            <div class="timeline">
+<div class="cw cur rv"><article class="gl co">
+<header class="ch"><span class="logo"><b>eC</b><img data-l="ecw" data-d="eclinicalworks.com" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>eClinicalWorks</h3><p>Ahmedabad, India (WFH)</p><p class="cs">Healthcare IT · Electronic health record (EHR) software</p></div><div class="cd">Apr 2023 – Present<span class="tag">CURRENT</span></div></header>
+<div class="roles"><div class="role"><div class="rh"><h4>QA Software Tester</h4></div><p class="rd">Testing Electronic Medical Record (EMR) software that clinicians rely on every day, where a defect can affect real workflows and real people.</p><ul><li>Manual functional testing of EMR features: writing and executing test cases, logging defects and retesting fixes.</li><li>API validation to confirm that requests, responses and data behave correctly across the application.</li><li>Regression testing on each release, so existing features keep working as new changes ship.</li><li>Quality checks on workflows where reliability and compliance matter in a regulated healthcare setting.</li></ul><div class="rt"><span>Manual testing</span><span>API validation</span><span>Regression testing</span><span>EMR</span><span>Healthcare IT</span></div></div></div>
+</article></div>
 
-                <div class="timeline-item reveal">
-                    <div class="timeline-date reveal-item">April 2023 - Present</div>
-                    <div class="timeline-title reveal-item">QA Software Tester</div>
-                    <div class="timeline-company reveal-item">eClinicalWorks | Ahmedabad (WFH)</div>
-                    <div class="timeline-content reveal-item">
-                        <ul>
-                            <li>Specialized in Healthcare IT, validating complex Electronic Medical Record (EMR) systems.</li>
-                            <li>Integrated modern QA workflows to ensure high reliability and compliance in sensitive healthcare application environments.</li>
-                        </ul>
-                    </div>
-                </div>
+<div class="cw rv"><article class="gl co">
+<header class="ch"><span class="logo"><b>SB</b><img data-l="sprybit" data-d="sprybit.com" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>SpryBit</h3><p>Ahmedabad, India</p><p class="cs">Web and mobile software development company</p></div><div class="cd">Jan 2022 – Mar 2023<span class="up">PROMOTED TWICE</span></div></header>
+<div class="roles m"><div class="role"><div class="rh"><h4>Software QA Team Lead (Manual)</h4><time>Jan 2023 – Mar 2023</time></div><p class="rd">Moved from hands-on testing to leading the QA team, after two promotions in about a year.</p><ul><li>Led a QA team: planned and assigned testing work and reviewed results before release.</li><li>Mentored team members on Jira, TestComplete basics and Agile testing practice.</li><li>Promoted efficient defect management processes, so defects were caught, tracked and closed more cleanly.</li></ul><div class="rt"><span>Team leadership</span><span>Mentoring</span><span>Jira</span><span>TestComplete (basics)</span><span>Agile</span><span>Defect management</span></div></div><div class="role"><div class="rh"><h4>Sr. Quality Analyst (Manual)</h4><time>Jul 2022 – Dec 2022</time></div><p class="rd">Promoted from Software Test Engineer after six months, with more ownership of the testing process.</p><ul><li>Planned and ran manual test cycles, and tracked defects through to closure in Jira.</li><li>Took on greater responsibility for test quality and for supporting less experienced testers.</li></ul><div class="rt"><span>Manual testing</span><span>Test design</span><span>Jira</span><span>Defect tracking</span></div></div><div class="role"><div class="rh"><h4>Software Test Engineer</h4><time>Jan 2022 – Jun 2022</time></div><p class="rd">Joined SpryBit as a manual tester, building the habits that led to the first promotion.</p><ul><li>Wrote and executed manual test cases, reported defects clearly and retested fixes.</li></ul><div class="rt"><span>Manual testing</span><span>Test cases</span><span>Defect reporting</span></div></div></div>
+</article></div>
 
-                <div class="timeline-item reveal">
-                    <div class="timeline-date reveal-item">January 2022 - March 2023</div>
-                    <div class="timeline-title reveal-item">Software QA Team Lead (Manual)</div>
-                    <div class="timeline-company reveal-item">SpryBit | Ahmedabad, India</div>
-                    <div class="timeline-content reveal-item">
-                        <ul>
-                            <li>Promoted rapidly from Software Test Engineer to Sr. Quality Analyst, and ultimately Team Lead.</li>
-                            <li>Led dedicated QA teams and mentored members on adopting modern tools (like Jira/TestComplete) and efficient Agile testing processes for enhanced defect mitigation.</li>
-                        </ul>
-                    </div>
-                </div>
+<div class="cw rv"><article class="gl co">
+<header class="ch"><span class="logo"><b>SF</b><img data-l="stayinfront" data-d="stayinfront.com" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>StayinFront</h3><p>Gandhinagar, India</p><p class="cs">Retail execution and field sales software</p></div><div class="cd">Feb 2020 – Jan 2022<span class="up">PROMOTED</span></div></header>
+<div class="roles m"><div class="role"><div class="rh"><h4>Software Test Engineer</h4><time>Sep 2020 – Jan 2022</time></div><p class="rd">Promoted from trainee to full Test Engineer, testing software for sales and retail teams across mobile and web.</p><ul><li>Functional, blackbox and usability testing across Android, iOS and web platforms.</li><li>Checked that features behaved consistently across devices and platforms, to catch platform-specific issues early.</li><li>Reviewed usability from the end user’s point of view, not only against the written requirements.</li></ul><div class="rt"><span>Functional testing</span><span>Blackbox testing</span><span>Usability testing</span><span>Android</span><span>iOS</span><span>Web</span></div></div><div class="role"><div class="rh"><h4>Trainee, Software Test Engineer</h4><time>Feb 2020 – Sep 2020</time></div><p class="rd">The start of my testing career: learning the profession on the job.</p><ul><li>Learned the testing lifecycle, test case writing and defect reporting, then earned the move to a full engineer role.</li></ul><div class="rt"><span>Testing fundamentals</span><span>Test cases</span><span>Defect reporting</span></div></div></div>
+</article></div>
 
-                <div class="timeline-item reveal">
-                    <div class="timeline-date reveal-item">September 2020 - January 2022</div>
-                    <div class="timeline-title reveal-item">Software Test Engineer</div>
-                    <div class="timeline-company reveal-item">StayinFront | Gandhinagar, India</div>
-                    <div class="timeline-content reveal-item">
-                        <ul>
-                            <li>Transitioned from Trainee to full Test Engineer, driving comprehensive functional, blackbox, and usability testing across Android, iOS, and web platforms.</li>
-                        </ul>
-                    </div>
-                </div>
+<div class="cw rv"><article class="gl co">
+<header class="ch"><span class="logo"><b>CR</b><img data-l="crbtech" data-d="crbtech.in" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>CRBtech</h3><p>CRB Tech Solutions Pvt. Ltd · Ahmedabad, India</p><p class="cs">Training and career development company</p></div><div class="cd">Nov 2019 – Feb 2020</div></header>
+<div class="roles"><div class="role"><div class="rh"><h4>Quality Assurance Engineer</h4></div><p class="rd">Corporate training in software quality assurance, taken straight after finishing my engineering degree.</p><ul><li>Built the QA foundation that led into my first testing role at StayinFront.</li></ul><div class="rt"><span>QA fundamentals</span><span>Corporate training</span></div></div></div>
+</article></div>
 
-            </div>
-        </section>
+<div class="cw rv"><article class="gl co">
+<header class="ch"><span class="logo"><b>RS</b><img data-l="ruchisoya" data-d="ruchisoya.com" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>Ruchi Soya</h3><p>Ruchi Soya Industries Ltd · Kachchh, India</p><p class="cs">Large food and agri-business company</p></div><div class="cd">Oct 2017 – Nov 2017</div></header>
+<div class="roles"><div class="role"><div class="rh"><h4>Internship Trainee</h4></div><p class="rd">Industrial training during my B.Tech studies.</p><ul><li>Early exposure to how a large industrial organisation operates day to day.</li></ul><div class="rt"><span>Industrial training</span><span>Internship</span></div></div></div>
+</article></div>
 
-        <section id="projects" class="reveal">
-            <h2 class="section-title reveal-item">Systems & Innovations</h2>
-            <div class="bento-grid">
-                <div class="bento-card reveal">
-                    <div class="reveal-item">
-                        <h3>ShivBit Infotech</h3>
-                        <p>As founder, I design tools for managing software delivery. Our internal Command Center lets me review a proposed task, sign an approval and inspect the result before accepting it.</p>
-                        <div class="tags"><span>Entrepreneurship</span><span>Product design</span></div>
-                    </div>
-                </div>
-                <div class="bento-card reveal">
-                    <div class="reveal-item">
-                        <h3>Testing local AI systems</h3>
-                        <p>I compare models on the same tasks and check their answers against independent tests. I track failures alongside response time and memory use so a faster model has to prove its accuracy too.</p>
-                        <div class="tags"><span>AI engineering</span><span>QA</span></div>
-                    </div>
-                </div>
+</div>
+</div></section>
 
-                <div class="bento-card reveal">
-                    <div class="reveal-item">
-                        <h3>VEDA - Local-First AI Agent</h3>
-                        <p>Architected a hardware-sovereign AI assistant operating entirely offline. Built using Python and locally deployed Large Language Models (LLMs) (e.g., Llama-3-8B). Focused on advanced local speech-to-text (Whisper), real-time task automation, and locally indexed knowledge bases for sovereign productivity.</p>
-                        <div class="tags"><span>Python</span> <span>Local LLMs (Llama-3)</span> <span>Local AI Architecture</span> <span>Automation</span></div>
-                    </div>
-                </div>
+<section id="projects"><div class="wrap">
+<div class="head rv"><div class="kick">PROJECTS</div><h2>Things I’ve built and evaluated.</h2></div>
+<div class="pj">
 
-                <div class="bento-card reveal">
-                    <div class="reveal-item">
-                        <h3>MANTRA Dashboard</h3>
-                        <p>Developed a full-stack, self-hosted productivity and task management dashboard. Architected utilizing Docker for containerized deployment and Budibase for rapid application development. Implements custom workflows, API integrations, and secure self-hosted data persistence.</p>
-                        <div class="tags"><span>Docker</span> <span>Budibase</span> <span>Self-Hosted</span> <span>Productivity Architect</span></div>
-                    </div>
-                </div>
+<article class="gl p w2 rv"><div class="viz" style="--h:265"><em>Offline AI agent</em><div class="vc"><span>Llama-3-8B</span><span>Whisper</span></div>
+<div class="vd"><div class="wave"><i style="--s:22px"></i><i style="--s:46px"></i><i style="--s:70px"></i><i style="--s:34px"></i><i style="--s:84px"></i><i style="--s:52px"></i><i style="--s:28px"></i><i style="--s:64px"></i><i style="--s:78px"></i><i style="--s:40px"></i><i style="--s:24px"></i><i style="--s:58px"></i><i style="--s:72px"></i><i style="--s:36px"></i><i style="--s:50px"></i><i style="--s:26px"></i></div><div class="chat"><div class="bub"><s style="width:92%"></s><s style="width:58%"></s></div><div class="bub r"><s style="width:95%"></s><s style="width:80%"></s><s style="width:46%"></s></div></div></div></div>
+<div class="pb"><h3>VEDA, a local-first AI agent</h3><p>A local-first AI assistant that runs entirely offline, built with Python and locally deployed LLMs (e.g. Llama-3-8B). Features local speech-to-text (Whisper), task automation and locally indexed knowledge bases.</p><div class="pt"><span>Python</span><span>Llama-3</span><span>Whisper</span><span>Automation</span></div></div></article>
 
-                <div class="bento-card reveal">
-                    <div class="reveal-item">
-                        <h3>Dragon Fruit Farm App</h3>
-                        <p>A custom-built Javascript web application to manage the daily operations of an active 8-bigha, 1100-pole commercial dragon fruit farm enterprise. Tracks harvest yields per pole, manages operational logs, monitors inventory, and facilitates direct-to-consumer sales, blending agriculture and scalable tech.</p>
-                        <div class="tags"><span>JavaScript</span> <span>Agri-Tech</span> <span>Business Operations</span> <span>Data Visualisation</span></div>
-                    </div>
-                </div>
+<article class="gl p w2 rv"><div class="viz" style="--h:190"><em>Model evaluation</em><div class="vc"><span>Model A</span><span class="o">Model B</span></div>
+<div class="mt"><div class="mr"><span>accuracy</span><div><u style="--w:46%"></u><u class="o" style="--w:88%"></u></div><b>✓</b></div><div class="mr"><span>latency</span><div><u style="--w:34%"></u><u class="o" style="--w:72%"></u></div><b>✓</b></div><div class="mr"><span>memory</span><div><u style="--w:52%"></u><u class="o" style="--w:68%"></u></div><b>✓</b></div></div><span class="cap">illustrative</span></div>
+<div class="pb"><h3>Testing local AI systems</h3><p>I compare models on the same tasks and check their answers against independent tests. I track failures alongside response time and memory use so a faster model has to prove its accuracy too.</p><div class="pt"><span>AI engineering</span><span>QA</span></div></div></article>
 
-                <div class="bento-card reveal">
-                    <div class="reveal-item">
-                        <h3>NanoVolt Technologies (Startup)</h3>
-                        <p>Actively bridging QA methodologies with hardware innovation. Transitioning 6+ years of software quality assurance methodologies into hardware verification engineering logs, PCB design prototyping, and Verilog simulation frameworks.</p>
-                        <div class="tags"><span>Verilog</span> <span>PCB Design (KiCad)</span> <span>Hardware Verification</span> <span>Systems Engineering</span></div>
-                    </div>
-                </div>
+<article class="gl p rv"><div class="viz" style="--h:320"><em>Delivery tooling</em>
+<div class="fl"><div class="nd"><i>1</i>Task proposed</div><span class="ar">→</span><div class="nd"><i>2</i>Approval signed</div><span class="ar">→</span><div class="nd"><i>✓</i>Result inspected</div></div></div>
+<div class="pb"><h3>ShivBit Infotech</h3><p>As founder, I design tools for managing software delivery. Our internal Command Center lets me review a proposed task, sign an approval and inspect the result before accepting it.</p><div class="pt"><span>Entrepreneurship</span><span>Product design</span></div></div></article>
 
-            </div>
-        </section>
+<article class="gl p rv"><div class="viz" style="--h:160"><em>Self-hosted</em><div class="vc"><span>Docker</span><span>Budibase</span></div>
+<div class="kb"><div class="kc"><small>To do</small><s style="--k:#f472b6"></s><s class="t" style="--k:#f472b6"></s></div><div class="kc"><small>In progress</small><s class="t" style="--k:#fbbf24"></s></div><div class="kc"><small>Done</small><s style="--k:#34d399"></s><s style="--k:#34d399"></s><s style="--k:#34d399"></s></div></div></div>
+<div class="pb"><h3>MANTRA Dashboard</h3><p>A self-hosted productivity and task management dashboard, deployed with Docker and built on Budibase, with custom workflows, API integrations and self-hosted data storage.</p><div class="pt"><span>Docker</span><span>Budibase</span><span>Self-hosted</span></div></div></article>
 
-        <section id="education" class="reveal">
-            <h2 class="section-title reveal-item">Education & Credentials</h2>
-            <div class="summary-card reveal-item">
-                <p><strong>ISTQB® Foundation Level Certified Professional (ISTQB-FL)</strong></p>
-                <div style="margin-top: 15px;">
-                    <p><strong>Bachelor of Technology (B.Tech), Electronics and Communication Engineering</strong></p>
-                    <p style="color: var(--text-muted); font-size: 1rem; font-style: italic;">Birla Vishvakarma Mahavidyalaya | January 2015 - January 2020</p>
-                </div>
-                <div style="margin-top: 15px;">
-                    <p><strong>Higher Secondary Education (11th & 12th, Science Stream)</strong></p>
-                    <p style="color: var(--text-muted); font-size: 1rem; font-style: italic;">GNSE | 2013 - 2015</p>
-                </div>
-            </div>
-        </section>
+<article class="gl p rv"><div class="viz" style="--h:30"><em>Hardware verification</em><div class="vc"><span>KiCad</span></div><svg class="pcb" viewBox="0 0 260 110" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="96" y="24" width="68" height="62" rx="9" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-opacity=".6"/><text x="130" y="60" text-anchor="middle" font-size="11" fill="#fff" font-family="monospace">Verilog</text><path d="M96 40H62V18H20" stroke="#67e8f9" stroke-width="2"/><circle cx="20" cy="18" r="4" fill="#67e8f9"/><path d="M96 56H30" stroke="#fbbf24" stroke-width="2"/><circle cx="30" cy="56" r="4" fill="#fbbf24"/><path d="M96 72H70V94H24" stroke="#67e8f9" stroke-width="2"/><circle cx="24" cy="94" r="4" fill="#67e8f9"/><path d="M164 40H198V18H240" stroke="#fbbf24" stroke-width="2"/><circle cx="240" cy="18" r="4" fill="#fbbf24"/><path d="M164 56H230" stroke="#67e8f9" stroke-width="2"/><circle cx="230" cy="56" r="4" fill="#67e8f9"/><path d="M164 72H190V94H236" stroke="#fbbf24" stroke-width="2"/><circle cx="236" cy="94" r="4" fill="#fbbf24"/></svg></div>
+<div class="pb"><h3>NanoVolt Technologies</h3><p>A startup applying 6+ years of software QA practice to hardware verification: engineering logs, PCB prototyping and Verilog simulation.</p><div class="pt"><span>Verilog</span><span>KiCad</span><span>Hardware verification</span></div></div></article>
 
-    </div>
+<article class="gl p row rv"><div class="viz" style="--h:140"><em>Farm operations</em><div class="vc"><span>1100 poles</span><span>8 bigha</span></div>
+<div class="fm"><div class="poles"></div><div class="yb"><i style="--s:30px"></i><i style="--s:52px"></i><i style="--s:40px"></i><i style="--s:70px"></i><i style="--s:58px"></i><i style="--s:80px"></i><i style="--s:46px"></i><i style="--s:64px"></i></div></div></div>
+<div class="pb"><h3>Dragon Fruit Farm App</h3><p>A JavaScript web app for running an 8-bigha, 1100-pole commercial dragon fruit farm: harvest yield per pole, operational logs, inventory and direct-to-consumer sales.</p><div class="pt"><span>JavaScript</span><span>Operations</span></div></div></article>
 
-    <script>
-        // Staggered Scroll Reveal Logic
-        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+</div>
+</div></section>
 
-        // Observer for whole sections (triggers primary reveal)
-        const sectionObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
+<section id="skills"><div class="wrap">
+<div class="head rv"><div class="kick">SKILLS AND EDUCATION</div><h2>The toolkit, and where it came from.</h2></div>
+<div class="two">
+<div class="gl panel rv">
+<h3>Skills</h3>
+<div class="grp"><small>AI</small><div class="chips"><span>AI-assisted testing</span><span>Prompt engineering</span><span>Generative AI for testing</span><span>Test case generation</span><span>Copilot Agent Builder</span><span>Python</span><span>Local LLMs</span></div></div>
+<div class="grp"><small>QA AND TESTING</small><div class="chips"><span>Functional testing (Android, iOS, Web)</span><span>Blackbox testing</span><span>API validation</span><span>Regression testing</span><span>Jira</span></div></div>
+<div class="grp"><small>AUTOMATION AND TOOLS</small><div class="chips"><span>TestComplete (basics)</span><span>Playwright with Codex (basics)</span><span>Node.js</span><span>Visual Studio</span><span>Sourcetree</span><span>Bitbucket</span></div></div>
+<div class="grp"><small>DOMAIN</small><div class="chips"><span>Electronic Medical Record (EMR)</span></div></div>
+<p class="note"><b>Known limitations.</b> Automation experience is at the basics level. Strongest in manual, API and AI-assisted testing.</p>
+</div>
+<div class="gl panel rv">
+<h3>Education</h3>
+<div class="cert">ISTQB Foundation Level certified</div>
+<div class="e"><p><strong>B.Tech, Electronics and Communication Engineering</strong></p><p class="s">Birla Vishvakarma Mahavidyalaya, Jan 2015 – Jan 2020</p></div>
+<div class="e"><p><strong>Higher Secondary (11th and 12th), Science</strong></p><p class="s">GNSE, 2013 – 2015</p></div>
+<div class="e"><p><strong>10th, Gujarat Board</strong></p><p class="s">Shree Swaminarayan Vidhyalaya, 2011 – 2012</p></div>
+</div>
+</div>
+</div></section>
 
-                    // Manually trigger staggered child animations if needed for fine control
-                    const children = entry.target.querySelectorAll('.reveal-item');
-                    children.forEach((child, index) => {
-                        child.style.transitionDelay = `${index * 120}ms`; // Adjust stagger speed (120ms)
-                    });
+<section id="contact"><div class="wrap">
+<div class="gl cb rv">
+<div class="kick">CONTACT</div>
+<h2>Let’s work together.</h2>
+<p class="sub">Open to AI Engineer and QA roles. I reply to every message.</p>
+<a class="mail grad" href="mailto:rajsindhav77@gmail.com">rajsindhav77@gmail.com</a>
+<div class="cta">
+<a class="btn main" href="tel:+919825253982">+91 9825253982</a>
+<a class="btn" href="https://www.linkedin.com/in/rajsindhav" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a class="btn" href="https://github.com/RajSindhav/RajSindhav" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">© Raj Sindhav · Ahmedabad, Gujarat, India</div></footer>
 
-                    //observer.unobserve(entry.target); // Optional: Stop observing after first reveal
-                } else {
-                    entry.target.classList.remove('active'); // Re-trigger entry on scroll-up
-                }
-            });
-        }, observerOptions);
-
-        // Observer for individual items (e.g., timeline points or tags)
-        const itemObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    // Stagger items based on their absolute index within the page/section
-                    // This is more complex but more precise
-                    // For simplicity here, we rely on CSS delay handled above or CSS animation delay
-                    entry.target.style.transitionDelay = `${index * 100}ms`; // Example stagger
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { ...observerOptions, threshold: 0.1 });
-
-        // Trigger reveal on elements
-        document.querySelectorAll('.reveal').forEach((el) => {
-            sectionObserver.observe(el);
-        });
-
-        // Trigger reveal on specific children that need individual staggering (like cards)
-        document.querySelectorAll('.bento-card, .timeline-item').forEach((el) => {
-            // If they are inside a reveal section, they are handled above,
-            // but if they are observed individually:
-            //sectionObserver.observe(el);
-        });
-    </script>
+<script>
+(function(){
+var d=document.documentElement;d.classList.add('js');
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Company logos: use /assets/logos/<name>.png if present, else the site icon, else the monogram
+document.querySelectorAll('.logo img').forEach(function(im){
+var t=0,l=im.dataset.l,d=im.dataset.d,src=['assets/logos/'+l+'.png','https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&url=https://'+d+'&size=128'];
+im.referrerPolicy='no-referrer';
+function next(){if(t<src.length){im.src=src[t++]}else{im.remove()}}
+im.onerror=next;
+im.onload=function(){if(im.naturalWidth>=40){im.parentNode.classList.add('has')}else{next()}};
+next();
+});
+// Scroll reveal
+var rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window&&!still){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+rv.forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+}else{rv.forEach(function(el){el.classList.add('in')})}
+// Cursor spotlight on cards
+document.addEventListener('pointermove',function(e){
+var c=e.target.closest&&e.target.closest('.gl');if(!c)return;
+var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+// Printing or saving a PDF: show the real numbers, not the animation start
+addEventListener('beforeprint',function(){document.querySelectorAll('[data-n]').forEach(function(el){el.textContent=el.dataset.n+(el.dataset.s||'')})});
+// Scroll progress
+var bar=document.getElementById('progress'),tk=false;
+function prog(){var h=d.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(scrollY/h,1):0)+')';tk=false}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(prog)}},{passive:true});prog();
+// Count-up stats
+if(!still&&'IntersectionObserver' in window){
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;so.unobserve(e.target);
+var el=e.target,n=+el.dataset.n,s=el.dataset.s||'',t0=null;
+(function step(t){t0=t0||t;var p=Math.min((t-t0)/1100,1),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v+s;if(p<1)requestAnimationFrame(step)})(performance.now())})},{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(function(el){el.textContent='0'+(el.dataset.s||'');so.observe(el)});
+}
+})();
+</script>
 </body>
 </html>

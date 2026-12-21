@@ -1,140 +1,207 @@
 {
   "basics": {
-    "name": "RAJ SINDHAV",
+    "name": "Raj Sindhav",
     "title": "Senior QA Engineer | AI Engineer | Founder, ShivBit Infotech",
-    "summary": "I test healthcare software and build local AI tools. At ShivBit Infotech, I connect engineering work with quality checks, human approvals and delivery reviews.",
+    "summary": "Senior QA Engineer and AI Engineer with 6+ years in software testing. I use LLMs to speed up test design, build local AI tools, and check every model's answers against independent tests. Founder of ShivBit Infotech.",
     "location": "Ahmedabad, Gujarat, India",
     "email": "rajsindhav77@gmail.com",
-    "phone": "9825253982",
     "links": [
-      "www.linkedin.com/in/rajsindhav"
-    ]
+      "https://www.linkedin.com/in/rajsindhav",
+      "https://github.com/RajSindhav/RajSindhav",
+      "https://rajsindhav.github.io/RajSindhav/"
+    ],
+    "phone": "+91 9825253982"
   },
   "experience": [
     {
       "company": "eClinicalWorks",
       "role": "QA Software Tester",
       "dates": "April 2023 - Present",
-      "location": "Ahmedabad (WFH)",
-      "bullets": []
+      "location": "Ahmedabad, Gujarat, India (WFH)",
+      "bullets": [
+        "Manual testing, API validation and regression testing of Electronic Medical Record (EMR) software.",
+        "Quality checks on healthcare workflows where reliability and compliance matter."
+      ]
     },
     {
       "company": "SpryBit",
       "role": "Software QA Team Lead (Manual)",
-      "dates": "January 2022 - March 2023 (1 year 3 months)",
+      "dates": "January 2023 - March 2023",
       "location": "Ahmedabad, Gujarat, India",
-      "bullets": []
+      "bullets": [
+        "Led a QA team and mentored members on Jira, TestComplete basics and Agile testing practice."
+      ]
     },
     {
       "company": "SpryBit",
       "role": "Sr. Quality Analyst (Manual)",
-      "dates": "July 2022 - January 2023 (7 months)",
+      "dates": "July 2022 - December 2022",
       "location": "Ahmedabad, Gujarat, India",
       "bullets": []
     },
     {
       "company": "SpryBit",
       "role": "Software Test Engineer",
-      "dates": "January 2022 - June 2022 (6 months)",
+      "dates": "January 2022 - June 2022",
       "location": "Ahmedabad, Gujarat, India",
       "bullets": []
     },
     {
       "company": "StayinFront",
       "role": "Software Test Engineer",
-      "dates": "September 2020 - January 2022 (1 year 5 months)",
-      "location": "gandhinagar",
-      "bullets": []
+      "dates": "September 2020 - January 2022",
+      "location": "Gandhinagar, Gujarat, India",
+      "bullets": [
+        "Functional, blackbox and usability testing across Android, iOS and web."
+      ]
     },
     {
       "company": "StayinFront",
       "role": "Trainee - Software Test Engineer",
-      "dates": "February 2020 - September 2020 (8 months)",
+      "dates": "February 2020 - September 2020",
       "location": "Gandhinagar, Gujarat, India",
       "bullets": []
     },
     {
       "company": "CRB Tech Solutions Pvt. Ltd",
       "role": "Quality Assurance Engineer",
-      "dates": "November 2019 - February 2020 (4 months)",
-      "location": "Ahmedabad Area, India",
+      "dates": "November 2019 - February 2020",
+      "location": "Ahmedabad, Gujarat, India",
       "bullets": [
-        "Corporate Training"
+        "Corporate training."
       ]
     },
     {
-      "company": "RUCHI SOYA INDUSTRIES LTD",
+      "company": "Ruchi Soya Industries Ltd",
       "role": "Internship Trainee",
-      "dates": "October 2017 - November 2017 (2 months)",
-      "location": "kachchh",
+      "dates": "October 2017 - November 2017",
+      "location": "Kachchh, Gujarat, India",
       "bullets": [
-        "Industrial Training"
+        "Industrial training."
       ]
     }
   ],
   "achievements": [],
-  "projects": [],
+  "projects": [
+    {
+      "name": "VEDA - Local-First AI Agent",
+      "tags": [
+        "Python",
+        "Local LLMs (Llama-3)",
+        "Whisper",
+        "Automation"
+      ],
+      "description": "A local-first AI assistant that runs entirely offline, built with Python and locally deployed LLMs (e.g. Llama-3-8B). Features local speech-to-text (Whisper), task automation and locally indexed knowledge bases."
+    },
+    {
+      "name": "Testing local AI systems",
+      "tags": [
+        "AI engineering",
+        "QA"
+      ],
+      "description": "I compare models on the same tasks and check their answers against independent tests. I track failures alongside response time and memory use so a faster model has to prove its accuracy too."
+    },
+    {
+      "name": "ShivBit Infotech",
+      "tags": [
+        "Entrepreneurship",
+        "Product design"
+      ],
+      "description": "As founder, I design tools for managing software delivery. Our internal Command Center lets me review a proposed task, sign an approval and inspect the result before accepting it."
+    },
+    {
+      "name": "MANTRA Dashboard",
+      "tags": [
+        "Docker",
+        "Budibase",
+        "Self-hosted"
+      ],
+      "description": "A self-hosted productivity and task management dashboard, deployed with Docker and built on Budibase, with custom workflows, API integrations and self-hosted data storage."
+    },
+    {
+      "name": "Dragon Fruit Farm App",
+      "tags": [
+        "JavaScript",
+        "Agri-tech",
+        "Business operations"
+      ],
+      "description": "A JavaScript web app for running an 8-bigha, 1100-pole commercial dragon fruit farm: harvest yield per pole, operational logs, inventory and direct-to-consumer sales."
+    },
+    {
+      "name": "NanoVolt Technologies (Startup)",
+      "tags": [
+        "Verilog",
+        "PCB design (KiCad)",
+        "Hardware verification"
+      ],
+      "description": "Applying 6+ years of software QA practice to hardware verification: engineering logs, PCB prototyping and Verilog simulation."
+    }
+  ],
   "skills": [
     {
-      "group": "Top Skills",
+      "group": "AI & Prompt Engineering",
       "skills": [
-        "Visual Studio",
-        "Node.js",
-        "Copilot Agent Builder"
+        "AI-assisted testing",
+        "Prompt engineering",
+        "Generative AI for testing",
+        "Test case generation",
+        "Copilot Agent Builder",
+        "Python",
+        "Local LLMs"
       ]
     },
     {
       "group": "QA & Testing",
       "skills": [
-        "Functional Testing (Android, IOS and Web)",
-        "Blackbox Testing (Android, IOS and Web)"
+        "Functional testing (Android, iOS, Web)",
+        "Blackbox testing",
+        "API validation",
+        "Regression testing",
+        "Jira"
       ]
     },
     {
-      "group": "AI & Prompt Engineering",
+      "group": "Automation & Tools",
       "skills": [
-        "AI-assisted Testing",
-        "Prompt Engineering",
-        "Generative AI for testing",
-        "Testcase Generation"
-      ]
-    },
-    {
-      "group": "Tools & Domain",
-      "skills": [
-        "TestComplete basics",
-        "Playwright Codex basics",
-        "Jira",
-        "Electronic Medical Record (EMR)",
+        "TestComplete (basics)",
+        "Playwright with Codex (basics)",
+        "Node.js",
+        "Visual Studio",
         "Sourcetree",
         "Bitbucket"
+      ]
+    },
+    {
+      "group": "Domain",
+      "skills": [
+        "Electronic Medical Record (EMR)"
       ]
     }
   ],
   "education": [
     {
       "institution": "Birla Vishvakarma Mahavidyalaya",
-      "degree": "Bachelor's degree, Electronics and Communication",
+      "degree": "B.Tech, Electronics and Communication Engineering",
       "dates": "January 2015 - January 2020"
     },
     {
       "institution": "GNSE",
-      "degree": "11th and 12th, Science",
+      "degree": "Higher Secondary (11th and 12th), Science",
       "dates": "2013 - 2015"
     },
     {
       "institution": "Shree Swaminarayan Vidhyalaya",
-      "degree": "10th, Gujarat board",
+      "degree": "10th, Gujarat Board",
       "dates": "2011 - 2012"
     }
   ],
   "certifications": [
-    "ISTQB® Foundation Level"
+    "ISTQB Foundation Level (ISTQB-FL)"
   ],
   "awards": [],
   "extra": [
-    "Manual & Automation basics (TestComplete)",
+    "Manual and automation basics (TestComplete)",
     "Leveraging GenAI for Test Efficiency",
-    "Team Lead Experience"
+    "Team lead experience"
   ]
 }
