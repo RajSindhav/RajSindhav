@@ -16,6 +16,8 @@
 <meta name="twitter:title" content="Raj Sindhav | Senior QA Engineer & AI Engineer">
 <meta name="twitter:description" content="AI-assisted testing, local LLM tools and model evaluation. Founder of ShivBit Infotech.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-size='46' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3ERS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#05060b;--panel:#0b0d16;--line:rgba(255,255,255,.09);--txt:#eef0f8;--mut:#9aa3b8;--v:#8b5cf6;--b:#4f7cff;--c:#22d3ee;--ok:#34d399;
@@ -48,6 +50,8 @@ section{padding:clamp(60px,9vw,120px) 0;position:relative}
 .nav nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .nav .hire{flex:none;background:#fff;color:#05060b;text-decoration:none;font-weight:600;font-size:.9rem;padding:9px 18px;border-radius:999px}
 .nav .hire:hover{background:#e3e7ff}
+.menu{display:none;flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;align-items:center;justify-content:center}
+.menu svg{width:20px;height:20px}.menu .x,.nav.open .menu .bars{display:none}.nav.open .menu .x{display:block}
 
 /* Hero */
 .hero{padding-top:clamp(120px,16vw,190px);padding-bottom:clamp(50px,7vw,90px)}
@@ -238,7 +242,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);padding:26px 0 calc(26p
 @media(min-width:1000px){.hero .wrap{grid-template-columns:1.1fr .9fr}h1{font-size:clamp(3.6rem,7.4vw,6.6rem)}}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.bc:nth-child(n),.p,.p.w2{grid-column:span 6}}
 @media(min-width:640px) and (max-width:900px){.p,.p.w2{grid-column:span 3}}
-@media(max-width:560px){.cd{margin-left:0;text-align:left;justify-items:start;width:100%}.nav nav{display:none}.nav{padding-left:18px}.btn{flex:1 1 auto}}
+@media(max-width:560px){.cd{margin-left:0;text-align:left;justify-items:start;width:100%}.nav{padding-left:18px}.nav nav{min-width:0}.js .menu{display:inline-flex;margin-left:auto}.js .nav nav{display:none}.js .nav.open nav{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:8px;border-radius:22px;background:#0e101c;border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.5)}.js .nav.open nav a{padding:12px 16px;font-size:1rem}.btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.strip{white-space:normal}.strip div{flex-wrap:wrap}}
 @media print{
 .aurora,.grid,.progress,.nav,.strip,.cta,.steps::after{display:none}
@@ -257,7 +261,8 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 
 <div class="nav">
 <a class="brand" href="#top">Raj Sindhav</a>
-<nav aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<nav id="sections" aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sections"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <a class="hire" href="mailto:rajsindhav77@gmail.com">Hire me</a>
 </div>
 
@@ -323,27 +328,27 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 <div class="tl">
 
 <div class="cw cur rv"><article class="gl co">
-<header class="ch"><span class="logo"><b>eC</b><img data-l="ecw" data-d="eclinicalworks.com" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>eClinicalWorks</h3><p>Ahmedabad, India (WFH)</p><p class="cs">Healthcare IT · Electronic health record (EHR) software</p></div><div class="cd">Apr 2023 – Present<span class="tag">CURRENT</span></div></header>
+<header class="ch"><span class="logo"><b>eC</b><img data-d="eclinicalworks.com" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>eClinicalWorks</h3><p>Ahmedabad, India (WFH)</p><p class="cs">Healthcare IT · Electronic health record (EHR) software</p></div><div class="cd">Apr 2023 – Present<span class="tag">CURRENT</span></div></header>
 <div class="roles"><div class="role"><div class="rh"><h4>QA Software Tester</h4></div><p class="rd">Testing Electronic Medical Record (EMR) software that clinicians rely on every day, where a defect can affect real workflows and real people.</p><ul><li>Manual functional testing of EMR features: writing and executing test cases, logging defects and retesting fixes.</li><li>API validation to confirm that requests, responses and data behave correctly across the application.</li><li>Regression testing on each release, so existing features keep working as new changes ship.</li><li>Quality checks on workflows where reliability and compliance matter in a regulated healthcare setting.</li></ul><div class="rt"><span>Manual testing</span><span>API validation</span><span>Regression testing</span><span>EMR</span><span>Healthcare IT</span></div></div></div>
 </article></div>
 
 <div class="cw rv"><article class="gl co">
-<header class="ch"><span class="logo"><b>SB</b><img data-l="sprybit" data-d="sprybit.com" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>SpryBit</h3><p>Ahmedabad, India</p><p class="cs">Web and mobile software development company</p></div><div class="cd">Jan 2022 – Mar 2023<span class="up">PROMOTED TWICE</span></div></header>
+<header class="ch"><span class="logo"><b>SB</b><img data-d="sprybit.com" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>SpryBit</h3><p>Ahmedabad, India</p><p class="cs">Web and mobile software development company</p></div><div class="cd">Jan 2022 – Mar 2023<span class="up">PROMOTED TWICE</span></div></header>
 <div class="roles m"><div class="role"><div class="rh"><h4>Software QA Team Lead (Manual)</h4><time>Jan 2023 – Mar 2023</time></div><p class="rd">Moved from hands-on testing to leading the QA team, after two promotions in about a year.</p><ul><li>Led a QA team: planned and assigned testing work and reviewed results before release.</li><li>Mentored team members on Jira, TestComplete basics and Agile testing practice.</li><li>Promoted efficient defect management processes, so defects were caught, tracked and closed more cleanly.</li></ul><div class="rt"><span>Team leadership</span><span>Mentoring</span><span>Jira</span><span>TestComplete (basics)</span><span>Agile</span><span>Defect management</span></div></div><div class="role"><div class="rh"><h4>Sr. Quality Analyst (Manual)</h4><time>Jul 2022 – Dec 2022</time></div><p class="rd">Promoted from Software Test Engineer after six months, with more ownership of the testing process.</p><ul><li>Planned and ran manual test cycles, and tracked defects through to closure in Jira.</li><li>Took on greater responsibility for test quality and for supporting less experienced testers.</li></ul><div class="rt"><span>Manual testing</span><span>Test design</span><span>Jira</span><span>Defect tracking</span></div></div><div class="role"><div class="rh"><h4>Software Test Engineer</h4><time>Jan 2022 – Jun 2022</time></div><p class="rd">Joined SpryBit as a manual tester, building the habits that led to the first promotion.</p><ul><li>Wrote and executed manual test cases, reported defects clearly and retested fixes.</li></ul><div class="rt"><span>Manual testing</span><span>Test cases</span><span>Defect reporting</span></div></div></div>
 </article></div>
 
 <div class="cw rv"><article class="gl co">
-<header class="ch"><span class="logo"><b>SF</b><img data-l="stayinfront" data-d="stayinfront.com" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>StayinFront</h3><p>Gandhinagar, India</p><p class="cs">Retail execution and field sales software</p></div><div class="cd">Feb 2020 – Jan 2022<span class="up">PROMOTED</span></div></header>
+<header class="ch"><span class="logo"><b>SF</b><img data-d="stayinfront.com" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>StayinFront</h3><p>Gandhinagar, India</p><p class="cs">Retail execution and field sales software</p></div><div class="cd">Feb 2020 – Jan 2022<span class="up">PROMOTED</span></div></header>
 <div class="roles m"><div class="role"><div class="rh"><h4>Software Test Engineer</h4><time>Sep 2020 – Jan 2022</time></div><p class="rd">Promoted from trainee to full Test Engineer, testing software for sales and retail teams across mobile and web.</p><ul><li>Functional, blackbox and usability testing across Android, iOS and web platforms.</li><li>Checked that features behaved consistently across devices and platforms, to catch platform-specific issues early.</li><li>Reviewed usability from the end user’s point of view, not only against the written requirements.</li></ul><div class="rt"><span>Functional testing</span><span>Blackbox testing</span><span>Usability testing</span><span>Android</span><span>iOS</span><span>Web</span></div></div><div class="role"><div class="rh"><h4>Trainee, Software Test Engineer</h4><time>Feb 2020 – Sep 2020</time></div><p class="rd">The start of my testing career: learning the profession on the job.</p><ul><li>Learned the testing lifecycle, test case writing and defect reporting, then earned the move to a full engineer role.</li></ul><div class="rt"><span>Testing fundamentals</span><span>Test cases</span><span>Defect reporting</span></div></div></div>
 </article></div>
 
 <div class="cw rv"><article class="gl co">
-<header class="ch"><span class="logo"><b>CR</b><img data-l="crbtech" data-d="crbtech.in" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>CRBtech</h3><p>CRB Tech Solutions Pvt. Ltd · Ahmedabad, India</p><p class="cs">Training and career development company</p></div><div class="cd">Nov 2019 – Feb 2020</div></header>
+<header class="ch"><span class="logo"><b>CR</b><img data-d="crbtech.in" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>CRBtech</h3><p>CRB Tech Solutions Pvt. Ltd · Ahmedabad, India</p><p class="cs">Training and career development company</p></div><div class="cd">Nov 2019 – Feb 2020</div></header>
 <div class="roles"><div class="role"><div class="rh"><h4>Quality Assurance Engineer</h4></div><p class="rd">Corporate training in software quality assurance, taken straight after finishing my engineering degree.</p><ul><li>Built the QA foundation that led into my first testing role at StayinFront.</li></ul><div class="rt"><span>QA fundamentals</span><span>Corporate training</span></div></div></div>
 </article></div>
 
 <div class="cw rv"><article class="gl co">
-<header class="ch"><span class="logo"><b>RS</b><img data-l="ruchisoya" data-d="ruchisoya.com" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>Ruchi Soya</h3><p>Ruchi Soya Industries Ltd · Kachchh, India</p><p class="cs">Large food and agri-business company</p></div><div class="cd">Oct 2017 – Nov 2017</div></header>
+<header class="ch"><span class="logo"><b>RS</b><img data-d="ruchisoya.com" alt="" width="58" height="58" loading="lazy" decoding="async"></span><div class="cn"><h3>Ruchi Soya</h3><p>Ruchi Soya Industries Ltd · Kachchh, India</p><p class="cs">Large food and agri-business company</p></div><div class="cd">Oct 2017 – Nov 2017</div></header>
 <div class="roles"><div class="role"><div class="rh"><h4>Internship Trainee</h4></div><p class="rd">Industrial training during my B.Tech studies.</p><ul><li>Early exposure to how a large industrial organisation operates day to day.</li></ul><div class="rt"><span>Industrial training</span><span>Internship</span></div></div></div>
 </article></div>
 
@@ -356,7 +361,7 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 
 <article class="gl p w2 rv"><div class="viz" style="--h:265"><em>Offline AI agent</em><div class="vc"><span>Llama-3-8B</span><span>Whisper</span></div>
 <div class="vd"><div class="wave"><i style="--s:22px"></i><i style="--s:46px"></i><i style="--s:70px"></i><i style="--s:34px"></i><i style="--s:84px"></i><i style="--s:52px"></i><i style="--s:28px"></i><i style="--s:64px"></i><i style="--s:78px"></i><i style="--s:40px"></i><i style="--s:24px"></i><i style="--s:58px"></i><i style="--s:72px"></i><i style="--s:36px"></i><i style="--s:50px"></i><i style="--s:26px"></i></div><div class="chat"><div class="bub"><s style="width:92%"></s><s style="width:58%"></s></div><div class="bub r"><s style="width:95%"></s><s style="width:80%"></s><s style="width:46%"></s></div></div></div></div>
-<div class="pb"><h3>VEDA, a local-first AI agent</h3><p>A local-first AI assistant that runs entirely offline, built with Python and locally deployed LLMs (e.g. Llama-3-8B). Features local speech-to-text (Whisper), task automation and locally indexed knowledge bases.</p><div class="pt"><span>Python</span><span>Llama-3</span><span>Whisper</span><span>Automation</span></div></div></article>
+<div class="pb"><h3>VEDA, a local-first AI agent</h3><p>A local-first AI assistant that runs entirely offline, built with Python and locally deployed LLMs (e.g. Llama-3-8B). Features local speech-to-text (Whisper), task automation and locally indexed knowledge bases.</p><div class="pt"><span>Python</span><span>Local LLMs (Llama-3)</span><span>Whisper</span><span>Automation</span></div></div></article>
 
 <article class="gl p w2 rv"><div class="viz" style="--h:190"><em>Model evaluation</em><div class="vc"><span>Model A</span><span class="o">Model B</span></div>
 <div class="mt"><div class="mr"><span>accuracy</span><div><u style="--w:46%"></u><u class="o" style="--w:88%"></u></div><b>✓</b></div><div class="mr"><span>latency</span><div><u style="--w:34%"></u><u class="o" style="--w:72%"></u></div><b>✓</b></div><div class="mr"><span>memory</span><div><u style="--w:52%"></u><u class="o" style="--w:68%"></u></div><b>✓</b></div></div><span class="cap">illustrative</span></div>
@@ -371,11 +376,11 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 <div class="pb"><h3>MANTRA Dashboard</h3><p>A self-hosted productivity and task management dashboard, deployed with Docker and built on Budibase, with custom workflows, API integrations and self-hosted data storage.</p><div class="pt"><span>Docker</span><span>Budibase</span><span>Self-hosted</span></div></div></article>
 
 <article class="gl p rv"><div class="viz" style="--h:30"><em>Hardware verification</em><div class="vc"><span>KiCad</span></div><svg class="pcb" viewBox="0 0 260 110" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="96" y="24" width="68" height="62" rx="9" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-opacity=".6"/><text x="130" y="60" text-anchor="middle" font-size="11" fill="#fff" font-family="monospace">Verilog</text><path d="M96 40H62V18H20" stroke="#67e8f9" stroke-width="2"/><circle cx="20" cy="18" r="4" fill="#67e8f9"/><path d="M96 56H30" stroke="#fbbf24" stroke-width="2"/><circle cx="30" cy="56" r="4" fill="#fbbf24"/><path d="M96 72H70V94H24" stroke="#67e8f9" stroke-width="2"/><circle cx="24" cy="94" r="4" fill="#67e8f9"/><path d="M164 40H198V18H240" stroke="#fbbf24" stroke-width="2"/><circle cx="240" cy="18" r="4" fill="#fbbf24"/><path d="M164 56H230" stroke="#67e8f9" stroke-width="2"/><circle cx="230" cy="56" r="4" fill="#67e8f9"/><path d="M164 72H190V94H236" stroke="#fbbf24" stroke-width="2"/><circle cx="236" cy="94" r="4" fill="#fbbf24"/></svg></div>
-<div class="pb"><h3>NanoVolt Technologies</h3><p>A startup applying 6+ years of software QA practice to hardware verification: engineering logs, PCB prototyping and Verilog simulation.</p><div class="pt"><span>Verilog</span><span>KiCad</span><span>Hardware verification</span></div></div></article>
+<div class="pb"><h3>NanoVolt Technologies</h3><p>A startup applying 6+ years of software QA practice to hardware verification: engineering logs, PCB prototyping and Verilog simulation.</p><div class="pt"><span>Verilog</span><span>PCB design (KiCad)</span><span>Hardware verification</span></div></div></article>
 
 <article class="gl p row rv"><div class="viz" style="--h:140"><em>Farm operations</em><div class="vc"><span>1100 poles</span><span>8 bigha</span></div>
 <div class="fm"><div class="poles"></div><div class="yb"><i style="--s:30px"></i><i style="--s:52px"></i><i style="--s:40px"></i><i style="--s:70px"></i><i style="--s:58px"></i><i style="--s:80px"></i><i style="--s:46px"></i><i style="--s:64px"></i></div></div></div>
-<div class="pb"><h3>Dragon Fruit Farm App</h3><p>A JavaScript web app for running an 8-bigha, 1100-pole commercial dragon fruit farm: harvest yield per pole, operational logs, inventory and direct-to-consumer sales.</p><div class="pt"><span>JavaScript</span><span>Operations</span></div></div></article>
+<div class="pb"><h3>Dragon Fruit Farm App</h3><p>A JavaScript web app for running an 8-bigha, 1100-pole commercial dragon fruit farm: harvest yield per pole, operational logs, inventory and direct-to-consumer sales.</p><div class="pt"><span>JavaScript</span><span>Agri-tech</span><span>Business operations</span></div></div></article>
 
 </div>
 </div></section>
@@ -385,7 +390,7 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 <div class="two">
 <div class="gl panel rv">
 <h3>Skills</h3>
-<div class="grp"><small>AI</small><div class="chips"><span>AI-assisted testing</span><span>Prompt engineering</span><span>Generative AI for testing</span><span>Test case generation</span><span>Copilot Agent Builder</span><span>Python</span><span>Local LLMs</span></div></div>
+<div class="grp"><small>AI AND PROMPT ENGINEERING</small><div class="chips"><span>AI-assisted testing</span><span>Prompt engineering</span><span>Generative AI for testing</span><span>Test case generation</span><span>Copilot Agent Builder</span><span>Python</span><span>Local LLMs</span></div></div>
 <div class="grp"><small>QA AND TESTING</small><div class="chips"><span>Functional testing (Android, iOS, Web)</span><span>Blackbox testing</span><span>API validation</span><span>Regression testing</span><span>Jira</span></div></div>
 <div class="grp"><small>AUTOMATION AND TOOLS</small><div class="chips"><span>TestComplete (basics)</span><span>Playwright with Codex (basics)</span><span>Node.js</span><span>Visual Studio</span><span>Sourcetree</span><span>Bitbucket</span></div></div>
 <div class="grp"><small>DOMAIN</small><div class="chips"><span>Electronic Medical Record (EMR)</span></div></div>
@@ -421,15 +426,22 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 (function(){
 var d=document.documentElement;d.classList.add('js');
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Company logos: use /assets/logos/<name>.png if present, else the site icon, else the monogram
+// Company logos: the site icon if available, else the monogram
 document.querySelectorAll('.logo img').forEach(function(im){
-var t=0,l=im.dataset.l,d=im.dataset.d,src=['assets/logos/'+l+'.png','https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&url=https://'+d+'&size=128'];
+var t=0,d=im.dataset.d,src=['https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&url=https://'+d+'&size=128'];
 im.referrerPolicy='no-referrer';
 function next(){if(t<src.length){im.src=src[t++]}else{im.remove()}}
 im.onerror=next;
 im.onload=function(){if(im.naturalWidth>=40){im.parentNode.classList.add('has')}else{next()}};
 next();
 });
+// Mobile menu
+var nv=document.querySelector('.nav'),mb=nv.querySelector('.menu');
+function menu(o){nv.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)}
+mb.addEventListener('click',function(){menu(!nv.classList.contains('open'))});
+nv.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&nv.classList.contains('open')){menu(false);mb.focus()}});
+document.addEventListener('click',function(e){if(!nv.contains(e.target))menu(false)});
 // Scroll reveal
 var rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window&&!still){
