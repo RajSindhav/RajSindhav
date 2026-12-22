@@ -1,6 +1,6 @@
 # Raj Sindhav
 
-**Senior QA Engineer | AI Engineer | Founder, ShivBit Infotech**
+**QA Software Tester | AI Engineer | Founder, ShivBit Infotech**
 
 I test software with 6+ years of QA experience and build local AI tools, using LLMs to speed up test design and checking every model's answers against independent tests. At ShivBit Infotech, I connect engineering work with quality checks, human approvals and delivery reviews.
 
