@@ -9,8 +9,7 @@
       "https://www.linkedin.com/in/rajsindhav",
       "https://github.com/RajSindhav",
       "https://rajsindhav.github.io/RajSindhav/"
-    ],
-    "phone": "+91 9825253982"
+    ]
   },
   "experience": [
     {
@@ -21,7 +20,8 @@
       "bullets": [
         "Founded an IT services company that builds mobile-first websites and online stores, tests apps and adds AI helpers that ask before acting.",
         "Built its Command Centre, where any AI agent action beyond drafting waits for my signed approval before it runs."
-      ]
+      ],
+      "url": "https://shivbit-infotech.rajsindhav77.workers.dev"
     },
     {
       "company": "eClinicalWorks",
@@ -78,7 +78,7 @@
     },
     {
       "company": "StayinFront",
-      "role": "Trainee - Software Test Engineer",
+      "role": "Trainee, Software Test Engineer",
       "dates": "February 2020 - September 2020",
       "location": "Gandhinagar, Gujarat, India",
       "bullets": [
@@ -126,17 +126,6 @@
       "description": "I compare models on the same tasks and check their answers against independent tests. I track failures alongside response time and memory use so a faster model has to prove its accuracy too."
     },
     {
-      "name": "ShivBit Infotech",
-      "tags": [
-        "Cloudflare Workers",
-        "TypeScript",
-        "AI agents",
-        "QA testing"
-      ],
-      "description": "I founded ShivBit Infotech in Adipur to build mobile-first websites, test apps and add AI helpers that ask before acting. Its Command Centre makes any agent action beyond drafting (sending, deploying, spending) wait for my approval, signed with my founder key.",
-      "url": "https://shivbit-infotech.rajsindhav77.workers.dev"
-    },
-    {
       "name": "MantraOS",
       "tags": [
         "Next.js",
@@ -179,7 +168,6 @@
         "Generative AI for testing",
         "Test case generation",
         "Copilot Agent Builder",
-        "Python",
         "Local LLMs"
       ]
     },
@@ -189,8 +177,7 @@
         "Functional testing (Android, iOS, Web)",
         "Blackbox testing",
         "API validation",
-        "Regression testing",
-        "Jira"
+        "Regression testing"
       ]
     },
     {
@@ -201,7 +188,9 @@
         "Node.js",
         "Visual Studio",
         "Sourcetree",
-        "Bitbucket"
+        "Bitbucket",
+        "Python",
+        "Jira"
       ]
     },
     {
