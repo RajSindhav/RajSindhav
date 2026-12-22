@@ -1,6 +1,6 @@
 # Raj Sindhav | Interactive resume
 
-Open `index.html` in a browser to explore experience, projects and credentials. The "Preview resume (PDF)" button opens a preview window showing the two pages of `resume.pdf`, a designed A4 resume, with a Download PDF button; tapping a page opens the PDF full size. Without JavaScript the button opens `resume.pdf` directly. Printing the page itself (Ctrl/Cmd+P) still works and switches to a light theme.
+Open `index.html` in a browser to explore experience, projects and credentials. The "Resume (PDF)" button opens a preview window showing the two pages of `resume.pdf`, a designed A4 resume, with a Download PDF button; tapping a page opens the PDF full size. Without JavaScript the button opens `resume.pdf` directly. Printing the page itself (Ctrl/Cmd+P) still works and switches to a light theme.
 
 The site is plain HTML, CSS and JavaScript with an optional Google font. No build step is required. If JavaScript is disabled, all content is still visible.
 

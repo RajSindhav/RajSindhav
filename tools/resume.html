@@ -150,7 +150,7 @@ function render(R){
   var edu=R.education.map(function(e){return '<div class="card"><b>'+esc(e.degree)+'</b><span>'+esc(e.institution)+'</span><span>'+esc(short(e.dates))+'</span></div>'}).join('');
   var certs=R.certifications.map(function(c){return '<div class="card cert"><i>'+ic('check')+'</i><div><b>'+esc(c)+'</b></div></div>'}).join('');
   var projects=R.projects.map(function(p){return '<article class="p">'+(p.status?'<span class="st">'+esc(p.status)+'</span>':'')+'<h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p><div class="t">'+p.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'+(p.url?'<a href="'+esc(p.url)+'">'+esc(host(p.url))+ic('out')+'</a>':'')+'</article>'}).join('');
-  var foot=function(n){return '<div class="ft"><span>'+esc(b.name)+' · '+(site?'<a href="'+esc(site)+'">'+esc(host(site))+'</a>':'')+'</span><span>'+n+' / 2</span></div>'};
+  var foot=function(n){return '<div class="ft"><span>'+(site?'<a href="'+esc(site)+'">'+esc(host(site))+'</a>':'')+'</span><span>'+n+' / 2</span></div>'};
   var hstats='<div class="hstats"><div><b>6+</b><span>Years in QA</span></div><div><b>'+R.experience.length+'</b><span>Roles held</span></div><div><b>'+companies+'</b><span>Companies</span></div><div><b>ISTQB</b><span>Certified</span></div></div>';
   function build(mid){document.getElementById('out').innerHTML=
    '<div class="page"><header class="hd big"><div class="grid"></div><div class="who"><h1>'+esc(b.name).replace(/ (\S+)$/,' <em>$1</em>')+'</h1><p class="role">'+esc(b.title)+'</p><span class="pill"><i></i>Open to AI Engineer and QA roles</span></div>'+contact+hstats+'</header>'+
