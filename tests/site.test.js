@@ -155,3 +155,32 @@ test('content is visible without JavaScript', async () => {
   assert.ok(await p.isVisible('#sections a[href="#about"]'));
   await ctx.close();
 });
+
+test('printed copy keeps contact details', async () => {
+  const p = await browser.newPage();
+  await p.route(/^https?:/, (r) => r.abort());
+  await p.goto(pageUrl);
+  await p.emulateMedia({ media: 'print' });
+  assert.ok(await p.isVisible('#contact a[href^="tel:"]'), 'phone');
+  assert.ok(await p.isVisible('#contact a[href*="linkedin.com"]'), 'LinkedIn');
+  assert.ok(await p.isVisible('#contact a[href*="github.com"]'), 'GitHub');
+  assert.ok(!(await p.isVisible('.hero .cta')), 'hero buttons hidden');
+  const printed = await p.$$eval('#contact a[target]', (as) => as.map((a) => getComputedStyle(a, '::after').content));
+  for (const link of resume.basics.links.filter((l) => /linkedin\.com|github\.com/.test(l))) {
+    assert.ok(printed.some((c) => c.includes(link)), `printed address ${link}`);
+  }
+  await p.close();
+});
+
+test('phone menu: Tab moves into the section links, leaving closes it', async () => {
+  const p = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  await p.route(/^https?:/, (r) => r.abort());
+  await p.goto(pageUrl);
+  await p.focus('.menu');
+  await p.keyboard.press('Enter');
+  await p.keyboard.press('Tab');
+  assert.equal(await p.evaluate(() => document.activeElement.getAttribute('href')), '#about');
+  for (let i = 0; i < 6; i++) await p.keyboard.press('Tab'); // past the 5 links and "Hire me"
+  assert.ok(!(await p.evaluate(() => document.querySelector('.nav').classList.contains('open'))), 'menu closes when focus leaves');
+  await p.close();
+});

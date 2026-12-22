@@ -3,7 +3,7 @@
     "name": "Raj Sindhav",
     "title": "QA Software Tester | AI Engineer | Founder, ShivBit Infotech",
     "summary": "QA Software Tester and AI Engineer with 6+ years in software testing. I use LLMs to speed up test design, build local AI tools, and check every model's answers against independent tests. Founder of ShivBit Infotech.",
-    "location": "Ahmedabad, Gujarat, India",
+    "location": "Adipur, Kutch, Gujarat, India",
     "email": "rajsindhav77@gmail.com",
     "links": [
       "https://www.linkedin.com/in/rajsindhav",
@@ -13,6 +13,16 @@
     "phone": "+91 9825253982"
   },
   "experience": [
+    {
+      "company": "ShivBit Infotech",
+      "role": "Founder",
+      "dates": "December 2026 - Present",
+      "location": "Adipur, Kutch, Gujarat, India",
+      "bullets": [
+        "Founded an IT services company that builds mobile-first websites and online stores, tests apps and adds AI helpers that ask before acting.",
+        "Built its Command Centre, where any AI agent action beyond drafting waits for my signed approval before it runs."
+      ]
+    },
     {
       "company": "eClinicalWorks",
       "role": "QA Software Tester",
@@ -87,11 +97,11 @@
       "name": "VEDA - Local-First AI Agent",
       "tags": [
         "Python",
-        "Local LLMs (Llama-3)",
-        "Whisper",
-        "Automation"
+        "Ollama (Llama 3.1)",
+        "faster-whisper",
+        "React"
       ],
-      "description": "A local-first AI assistant that runs entirely offline, built with Python and locally deployed LLMs (e.g. Llama-3-8B). Features local speech-to-text (Whisper), task automation and locally indexed knowledge bases.",
+      "description": "A voice assistant I'm building to run offline on my Windows laptop. Llama 3.1 runs locally through Ollama, faster-whisper turns my speech into text, and it can open apps, set the volume, lock the screen and remember facts in a local file.",
       "status": "In progress"
     },
     {
@@ -105,40 +115,45 @@
     {
       "name": "ShivBit Infotech",
       "tags": [
-        "Entrepreneurship",
-        "Product design"
+        "Cloudflare Workers",
+        "TypeScript",
+        "AI agents",
+        "QA testing"
       ],
-      "description": "As founder, I design tools for managing software delivery. Our internal Command Center lets me review a proposed task, sign an approval and inspect the result before accepting it.",
+      "description": "I founded ShivBit Infotech in Adipur to build mobile-first websites, test apps and add AI helpers that ask before acting. Its Command Centre makes any agent action beyond drafting (sending, deploying, spending) wait for my approval, signed with my founder key.",
       "url": "https://shivbit-infotech.rajsindhav77.workers.dev"
     },
     {
-      "name": "MANTRA Dashboard",
+      "name": "MantraOS",
       "tags": [
-        "Docker",
-        "Budibase",
-        "Self-hosted"
+        "Next.js",
+        "TypeScript",
+        "Prisma",
+        "SQLite"
       ],
-      "description": "A self-hosted productivity and task management dashboard, being built on Budibase and deployed with Docker, with custom workflows, API integrations and self-hosted data storage.",
+      "description": "My personal dashboard, still being built: a Next.js app with a SQLite database behind a login. It has a drag-and-drop task board, plus sections for AI projects, family finances, content planning and Hinduism study.",
       "status": "In progress"
     },
     {
-      "name": "Dragon Fruit Farm App",
+      "name": "Dragon Fruit Farm Store",
       "tags": [
-        "JavaScript",
-        "Agri-tech",
-        "Business operations"
+        "React",
+        "FastAPI",
+        "MongoDB",
+        "E-commerce"
       ],
-      "description": "A JavaScript web app for running an 8-bigha, 1100-pole commercial dragon fruit farm: harvest yield per pole, operational logs, inventory and direct-to-consumer sales.",
+      "description": "I'm building the online shop for our dragon fruit farm near Gandhidham, Kutch. It's a React and FastAPI store with product sizes, cart, wishlist, Razorpay checkout and an admin panel for orders and low-stock alerts. It isn't deployed yet.",
       "status": "In progress"
     },
     {
       "name": "NanoVolt Technologies (Startup)",
       "tags": [
-        "Verilog",
-        "PCB design (KiCad)",
-        "Hardware verification"
+        "KiCad",
+        "PCB test fixtures",
+        "Cloudflare Workers",
+        "Hono + D1"
       ],
-      "description": "Applying 6+ years of software QA practice to hardware verification: engineering logs, PCB prototyping and Verilog simulation.",
+      "description": "My electronics startup for PCB test fixtures. I designed the NV-01 Lite, a 4-pin continuity test fixture, in KiCad (layout, Gerbers and a draft BOM done; design checks and fabrication still to come), and built the live website and RFQ portal on Cloudflare Workers with a D1 database.",
       "url": "https://nanovolt-tech.rajsindhav77.workers.dev"
     }
   ],
