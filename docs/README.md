@@ -1,6 +1,6 @@
 # Raj Sindhav | Interactive resume
 
-Open `index.html` in a browser to explore experience, projects and credentials. The "Download resume (PDF)" button serves `resume.pdf`, a designed two-page A4 resume. Printing the page itself (Ctrl/Cmd+P) still works and switches to a light theme.
+Open `index.html` in a browser to explore experience, projects and credentials. The "Preview resume (PDF)" button opens a preview window showing the two pages of `resume.pdf`, a designed A4 resume, with a Download PDF button; tapping a page opens the PDF full size. Without JavaScript the button opens `resume.pdf` directly. Printing the page itself (Ctrl/Cmd+P) still works and switches to a light theme.
 
 The site is plain HTML, CSS and JavaScript with an optional Google font. No build step is required. If JavaScript is disabled, all content is still visible.
 
@@ -28,4 +28,4 @@ Enable GitHub Pages (Settings → Pages) with the source set to the `main` branc
 
 ## Resume PDF
 
-`resume.pdf` is built from `src/data/resume.json` using the layout in `tools/resume.html`. After changing the JSON, rebuild it with `npm run resume` and commit both `docs/resume.pdf` and `tools/resume.stamp`. Companies flow onto page 2 automatically; the build refuses to write a PDF that does not fit on two pages, and the checks fail if the PDF is out of date.
+`resume.pdf` is built from `src/data/resume.json` using the layout in `tools/resume.html`. After changing the JSON, rebuild it with `npm run resume`. That also writes the preview images `resume-1.jpg` and `resume-2.jpg`; commit `docs/resume.pdf`, `docs/resume-1.jpg`, `docs/resume-2.jpg` and `tools/resume.stamp` together. Companies flow onto page 2 automatically; the build refuses to write a PDF that does not fit on two pages, and the checks fail if the PDF is out of date.
