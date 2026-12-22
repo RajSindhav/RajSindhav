@@ -4,9 +4,12 @@
   "description": "Checks for the static portfolio in docs/",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "og": "node tools/render-og.js"
+    "og": "node tools/render-og.js",
+    "resume": "node tools/render-resume.js"
   },
   "devDependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "playwright": "1.63.0"
   }
 }

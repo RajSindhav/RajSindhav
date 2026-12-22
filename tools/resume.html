@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Source for docs/resume.pdf. Filled from docs/src/data/resume.json by tools/render-resume.js (npm run resume). -->
+<title>Raj Sindhav - Resume</title>
+<style>
+@font-face{font-family:'Inter';font-weight:400;src:url(../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;src:url(../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;src:url(../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;src:url(../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:800;src:url(../node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:500;src:url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2) format('woff2')}
+@page{size:A4;margin:0}
+:root{--ink:#0b0e1d;--mut:#353d5c;--soft:#4f5878;--line:#d6dae8;--v:#7c3aed;--b:#4f7cff;--c:#06b6d4;--ok:#10b981;--bg:#f6f7fb;
+--f:'Inter',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{background:#fff}
+body{font-family:var(--f);color:var(--ink);font-size:8.3pt;line-height:1.42;-webkit-font-smoothing:antialiased}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 60mm;grid-template-rows:max-content 1fr;break-after:page;background:#eceff7}
+.page:last-child{break-after:auto}
+
+/* Header band */
+.hd{grid-column:1/-1;position:relative;padding:9mm 13mm 7mm;color:#fff;background:linear-gradient(115deg,#2e2a8f 0%,#5b3fd6 45%,#1f8fb8 100%);overflow:hidden}
+.hd::before{content:'';position:absolute;width:120mm;height:120mm;left:-30mm;top:-70mm;border-radius:50%;background:radial-gradient(circle,#a78bfa 0%,transparent 65%);opacity:.45}
+.hd::after{content:'';position:absolute;width:110mm;height:110mm;right:-30mm;top:-40mm;border-radius:50%;background:radial-gradient(circle,#67e8f9 0%,transparent 65%);opacity:.4}
+.hd .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:7mm 7mm;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 30% 0%,#000 30%,transparent 80%)}
+.hd>*{position:relative;z-index:1}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:8mm}
+.hd.big{display:grid;grid-template-columns:1fr auto;column-gap:8mm}
+.hd.big .who{grid-column:1;grid-row:1}
+.hd.big .contact{grid-column:1/-1;grid-row:2}
+.hd.big .hstats{grid-column:2;grid-row:1;align-self:start}
+.mark{flex:none;width:17mm;height:17mm;border-radius:4.5mm;display:grid;place-items:center;font-weight:800;font-size:17pt;letter-spacing:-.04em;background:linear-gradient(135deg,#8b5cf6,#22d3ee);box-shadow:0 3mm 7mm -2mm rgba(34,211,238,.55),inset 0 .6mm 0 rgba(255,255,255,.35)}
+h1{font-size:30pt;font-weight:800;letter-spacing:-.045em;line-height:1;color:#fff}
+h1 em{font-style:normal;color:#cffafe}
+.role{margin-top:2.2mm;font-size:10.5pt;font-weight:600;color:#fff}
+.pill{display:inline-flex;align-items:center;gap:1.6mm;margin-top:3mm;padding:1mm 3mm;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);font-size:7.6pt;color:#fff}
+.pill i{width:1.6mm;height:1.6mm;border-radius:50%;background:#34d399;box-shadow:0 0 2mm #34d399}
+.contact{display:flex;flex-wrap:wrap;gap:1.6mm 1.6mm;margin-top:3.5mm}
+.contact a{display:inline-flex;align-items:center;gap:1.2mm;padding:1.1mm 2.2mm;border-radius:2.2mm;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:7.2pt;box-shadow:0 1.5mm 3mm -1.5mm rgba(0,0,0,.6),inset 0 .3mm 0 rgba(255,255,255,.12)}
+.contact svg{width:3.2mm;height:3.2mm;flex:none;stroke:#cffafe}
+.hstats{flex:none;display:grid;grid-template-columns:repeat(2,23mm);gap:2mm}
+.hstats div{padding:1.4mm 2.4mm;border-radius:2.6mm;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);box-shadow:0 2mm 4mm -2mm rgba(0,0,0,.6),inset 0 .4mm 0 rgba(255,255,255,.18)}
+.hstats b{display:block;font-size:11pt;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.1}
+.hstats span{font-size:7pt;color:#e0e7ff}
+.hd.slim{padding:7mm 13mm}
+.hd.slim .top{align-items:center}
+.hd.slim h1{font-size:16pt}
+.hd.slim .pg{font:500 7.5pt var(--m);color:#e0e7ff}
+
+/* Columns */
+.main{padding:6mm 7mm 9mm 13mm}
+.side{padding:6mm 8mm 9mm 6mm;background:linear-gradient(180deg,#e4defe 0%,#d7f3f8 100%);border-left:1px solid #cfc8f3}
+h2{display:flex;align-items:center;gap:2mm;font-size:8.4pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5b21b6;margin:0 0 3mm}
+h2::after{content:'';flex:1;height:.5mm;border-radius:1mm;background:linear-gradient(90deg,var(--v),rgba(6,182,212,.15))}
+section+section{margin-top:4.5mm}
+.summary{font-size:9pt;color:#1a2038;line-height:1.55}
+
+/* Stat tiles */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin-top:3mm}
+.stat{padding:2.6mm 2.6mm 2.2mm;border-radius:2.6mm;background:#fff;border:1px solid var(--line);box-shadow:0 2mm 4mm -2.5mm rgba(43,36,99,.35),0 .3mm 0 rgba(255,255,255,.9) inset}
+.stat b{display:block;font-size:13pt;font-weight:800;letter-spacing:-.03em;color:var(--v);line-height:1.1}
+.stat span{font-size:6.8pt;color:var(--soft)}
+
+/* Experience timeline */
+.tl{position:relative;padding-left:5mm}
+.tl::before{content:'';position:absolute;left:1.1mm;top:2mm;bottom:2mm;width:.5mm;border-radius:1mm;background:linear-gradient(180deg,var(--v),var(--c))}
+.co{position:relative;margin-bottom:2.6mm;padding:2.6mm 3.4mm 2.2mm;border-radius:3mm;background:#fff;border:1px solid var(--line);box-shadow:0 3mm 6mm -3mm rgba(43,36,99,.45),0 .4mm 1mm rgba(43,36,99,.08);break-inside:avoid}
+.co::before{content:'';position:absolute;left:-5.15mm;top:3.6mm;width:2.6mm;height:2.6mm;border-radius:50%;background:#fff;border:.55mm solid var(--c)}
+.co.cur::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 .8mm rgba(16,185,129,.2)}
+.ch{display:flex;align-items:baseline;justify-content:space-between;gap:3mm}
+.ch h3{font-size:10pt;font-weight:700;letter-spacing:-.015em}
+.ch .d{flex:none;font:500 7pt var(--m);color:var(--soft)}
+.cl{font-size:7.4pt;color:var(--soft);margin-top:.3mm}
+.tag{display:inline-block;margin-left:1.5mm;padding:.2mm 1.8mm;border-radius:99px;font:600 7pt var(--m);vertical-align:1px}
+.tag.now{background:var(--ok);color:#fff}
+.tag.up{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.r{margin-top:1.8mm}
+.r+.r{padding-top:1.6mm;border-top:1px dashed var(--line)}
+.rh{display:flex;justify-content:space-between;gap:3mm;align-items:baseline}
+.rh h4{font-size:8.6pt;font-weight:700;color:#2e1a7a}
+.rh time{flex:none;font:500 7pt var(--m);color:var(--soft)}
+ul{margin-top:.8mm;padding-left:3.6mm}
+li{margin-top:.5mm;color:#1f2640}
+li::marker{color:var(--c)}
+
+/* Sidebar */
+.grp+.grp{margin-top:2.4mm}
+.grp small{display:block;font:600 7pt var(--m);letter-spacing:.06em;color:var(--soft);text-transform:uppercase;margin-bottom:1.4mm}
+.chips{display:flex;flex-wrap:wrap;gap:1mm}
+.chips span{text-wrap:balance;padding:.45mm 1.8mm;border-radius:1.6mm;background:#fff;border:1px solid #c9c0f2;font-size:7.1pt;color:#161a30;font-weight:500;box-shadow:0 1mm 2mm -1.2mm rgba(43,36,99,.35)}
+.card{padding:2.3mm 3mm;border-radius:2.6mm;background:#fff;border:1px solid var(--line);box-shadow:0 2mm 4mm -2.5mm rgba(43,36,99,.3)}
+.card+.card{margin-top:1.6mm}
+.card b{display:block;font-size:8pt;font-weight:600;line-height:1.3}
+.card span{display:block;font-size:7pt;color:var(--soft);margin-top:.5mm}
+.cert{display:flex;align-items:center;gap:2.4mm}
+.cert i{flex:none;width:7mm;height:7mm;border-radius:2mm;display:grid;place-items:center;font:700 6.5pt var(--f);font-style:normal;color:#fff;background:linear-gradient(135deg,var(--ok),var(--c));box-shadow:0 1.5mm 3mm -1.5mm rgba(16,185,129,.7)}
+.note{font-size:7pt;color:var(--mut);line-height:1.45}
+
+/* Projects */
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.p{position:relative;padding:3.2mm 3.4mm;border-radius:3mm;background:#fff;border:1px solid var(--line);box-shadow:0 3mm 6mm -3mm rgba(43,36,99,.45),0 .4mm 1mm rgba(43,36,99,.08);overflow:hidden;break-inside:avoid}
+.p::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1mm;background:linear-gradient(180deg,var(--v),var(--c))}
+.p h3{font-size:9.2pt;font-weight:700;letter-spacing:-.01em;padding-right:20mm}
+.p .st{position:absolute;right:3mm;top:3mm;font:600 7pt var(--m);text-transform:uppercase;letter-spacing:.04em;color:#b45309;background:#fffbeb;border:1px solid #fcd34d;border-radius:99px;padding:.2mm 1.6mm}
+.p p{margin-top:1.2mm;font-size:7.6pt;color:#1f2640}
+.p .t{display:flex;flex-wrap:wrap;gap:1mm;margin-top:1.8mm}
+.p .t span{font:500 7pt var(--m);color:#4338ca;background:#eef2ff;border-radius:1.2mm;padding:.3mm 1.5mm}
+.p a{display:inline-block;margin-top:1.6mm;font-size:7pt;font-weight:600;color:#0e7490;text-decoration:none;word-break:break-all}
+.ft{position:absolute;left:13mm;right:13mm;bottom:5mm;display:flex;justify-content:space-between;font:500 7pt var(--m);color:#4f5878}
+.ft a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+// render(data): builds the two pages from resume.json. Called by tools/render-resume.js.
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DASH=/\s*[-–—]\s*/;
+function short(d){MON.forEach(function(m){d=d.split(m).join(m.slice(0,3))});return d.split(DASH).join(' – ')}
+var ICON={
+  mail:'<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 6.8"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/>'};
+function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICON[n]+'</svg>'}
+function host(u){return u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')}
+
+function render(R){
+  var b=R.basics;
+  // Group consecutive roles by company
+  var cos=[];R.experience.forEach(function(j){var last=cos[cos.length-1];if(last&&last.company===j.company)last.roles.push(j);else cos.push({company:j.company,location:j.location,roles:[j]})});
+  function coDates(c){var a=c.roles[c.roles.length-1].dates.split(DASH)[0],z=c.roles[0].dates.split(DASH).pop();return esc(short(a+' - '+z))}
+  var companies=new Set(R.experience.map(function(j){return j.company})).size;
+  function coHtml(c){
+    var cur=/Present/.test(c.roles[0].dates),many=c.roles.length>1;
+    var h='<article class="co'+(cur?' cur':'')+'"><div class="ch"><h3>'+esc(c.company)+(cur?'<span class="tag now">CURRENT</span>':'')+(many?'<span class="tag up">PROMOTED'+(c.roles.length>2?' TWICE':'')+'</span>':'')+'</h3><span class="d">'+coDates(c)+'</span></div><div class="cl">'+esc(c.location)+'</div>';
+    c.roles.forEach(function(r){h+='<div class="r"><div class="rh"><h4>'+esc(r.role)+'</h4>'+(many?'<time>'+esc(short(r.dates))+'</time>':'')+'</div>'+(r.bullets.length?'<ul>'+r.bullets.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+'</div>'});
+    return h+'</article>';
+  }
+  var gh=b.links.filter(function(l){return /github\.com/.test(l)})[0],li=b.links.filter(function(l){return /linkedin/.test(l)})[0],site=b.links.filter(function(l){return /github\.io/.test(l)})[0];
+  var contact='<div class="contact"><a href="mailto:'+esc(b.email)+'">'+ic('mail')+esc(b.email)+'</a><a href="tel:'+esc(b.phone.replace(/\s/g,''))+'">'+ic('phone')+esc(b.phone)+'</a><a>'+ic('pin')+esc(b.location.split(', ').slice(0,2).join(', '))+'</a>'+
+    [li,gh].filter(Boolean).map(function(u){return '<a href="'+esc(u)+'">'+ic('link')+esc(host(u))+'</a>'}).join('')+'</div>';
+  var skills=R.skills.map(function(g){return '<div class="grp"><small>'+esc(g.group)+'</small><div class="chips">'+g.skills.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div></div>'}).join('');
+  var edu=R.education.map(function(e){return '<div class="card"><b>'+esc(e.degree)+'</b><span>'+esc(e.institution)+'</span><span>'+esc(short(e.dates))+'</span></div>'}).join('');
+  var certs=R.certifications.map(function(c){return '<div class="card cert"><i>✓</i><div><b>'+esc(c)+'</b></div></div>'}).join('');
+  var projects=R.projects.map(function(p){return '<article class="p">'+(p.status?'<span class="st">'+esc(p.status)+'</span>':'')+'<h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p><div class="t">'+p.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'+(p.url?'<a href="'+esc(p.url)+'">'+esc(host(p.url))+' ↗</a>':'')+'</article>'}).join('');
+  var foot=function(n){return '<div class="ft"><span>'+esc(b.name)+' · '+(site?'<a href="'+esc(site)+'">'+esc(host(site))+'</a>':'')+'</span><span>'+n+' / 2</span></div>'};
+  var hstats='<div class="hstats"><div><b>6+</b><span>Years in QA</span></div><div><b>'+R.experience.length+'</b><span>Roles held</span></div><div><b>'+companies+'</b><span>Companies</span></div><div><b>ISTQB</b><span>Certified</span></div></div>';
+  function build(mid){document.getElementById('out').innerHTML=
+   '<div class="page"><header class="hd big"><div class="grid"></div><div class="who"><h1>'+esc(b.name).replace(/ (\S+)$/,' <em>$1</em>')+'</h1><p class="role">'+esc(b.title)+'</p><span class="pill"><i></i>Open to AI Engineer and QA roles</span></div>'+contact+hstats+'</header>'+
+   '<div class="main"><section><h2>Profile</h2><p class="summary">'+esc(b.summary)+'</p></section><section><h2>Experience</h2><div class="tl">'+cos.slice(0,mid).map(coHtml).join('')+'</div></section></div>'+
+   '<aside class="side"><section><h2>Skills</h2>'+skills+'</section><section><h2>Certification</h2>'+certs+'</section><section><h2>Education</h2>'+edu+'</section></aside>'+foot(1)+'</div>'+
+   '<div class="page"><header class="hd slim"><div class="grid"></div><div class="top"><h1>'+esc(b.name)+'</h1><span class="pg">'+esc(b.title)+'</span></div></header>'+
+   '<div class="main" style="grid-column:1/-1;padding-right:13mm">'+(mid<cos.length?'<section><h2>Experience (continued)</h2><div class="tl">'+cos.slice(mid).map(coHtml).join('')+'</div></section>':'')+'<section><h2>Projects</h2><div class="pj">'+projects+'</div></section></div>'+foot(2)+'</div>';}
+  // Put as many companies on page 1 as fit; the rest continue on page 2.
+  var p1=function(){var p=document.querySelector('.page');return p.scrollHeight<=p.clientHeight+1};
+  for(var mid=cos.length;mid>1;mid--){build(mid);if(p1())break}
+  if(mid===1)build(1);
+
+}
+</script>
+</body>
+</html>

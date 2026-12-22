@@ -29,8 +29,10 @@
       "dates": "April 2023 - Present",
       "location": "Ahmedabad, Gujarat, India (WFH)",
       "bullets": [
-        "Manual testing, API validation and regression testing of Electronic Medical Record (EMR) software.",
-        "Quality checks on healthcare workflows where reliability and compliance matter."
+        "Manual functional testing of EMR features: writing and executing test cases, logging defects and retesting fixes.",
+        "API validation to confirm that requests, responses and data behave correctly across the application.",
+        "Regression testing on each release, so existing features keep working as new changes ship.",
+        "Quality checks on workflows where reliability and compliance matter in a regulated healthcare setting."
       ]
     },
     {
@@ -39,7 +41,9 @@
       "dates": "January 2023 - March 2023",
       "location": "Ahmedabad, Gujarat, India",
       "bullets": [
-        "Led a QA team and mentored members on Jira, TestComplete basics and Agile testing practice."
+        "Led a QA team: planned and assigned testing work and reviewed results before release.",
+        "Mentored team members on Jira, TestComplete basics and Agile testing practice.",
+        "Promoted efficient defect management processes, so defects were caught, tracked and closed more cleanly."
       ]
     },
     {
@@ -47,14 +51,19 @@
       "role": "Sr. Quality Analyst (Manual)",
       "dates": "July 2022 - December 2022",
       "location": "Ahmedabad, Gujarat, India",
-      "bullets": []
+      "bullets": [
+        "Planned and ran manual test cycles, and tracked defects through to closure in Jira.",
+        "Took on greater responsibility for test quality and for supporting less experienced testers."
+      ]
     },
     {
       "company": "SpryBit",
       "role": "Software Test Engineer",
       "dates": "January 2022 - June 2022",
       "location": "Ahmedabad, Gujarat, India",
-      "bullets": []
+      "bullets": [
+        "Wrote and executed manual test cases, reported defects clearly and retested fixes."
+      ]
     },
     {
       "company": "StayinFront",
@@ -62,7 +71,9 @@
       "dates": "September 2020 - January 2022",
       "location": "Gandhinagar, Gujarat, India",
       "bullets": [
-        "Functional, blackbox and usability testing across Android, iOS and web."
+        "Functional, blackbox and usability testing across Android, iOS and web platforms.",
+        "Checked that features behaved consistently across devices and platforms, to catch platform-specific issues early.",
+        "Reviewed usability from the end user’s point of view, not only against the written requirements."
       ]
     },
     {
@@ -70,7 +81,9 @@
       "role": "Trainee - Software Test Engineer",
       "dates": "February 2020 - September 2020",
       "location": "Gandhinagar, Gujarat, India",
-      "bullets": []
+      "bullets": [
+        "Learned the testing lifecycle, test case writing and defect reporting, then earned the move to a full engineer role."
+      ]
     },
     {
       "company": "CRB Tech Solutions Pvt. Ltd",
@@ -78,7 +91,7 @@
       "dates": "November 2019 - February 2020",
       "location": "Ahmedabad, Gujarat, India",
       "bullets": [
-        "Corporate training."
+        "Built the QA foundation that led into my first testing role at StayinFront."
       ]
     },
     {
@@ -87,7 +100,7 @@
       "dates": "October 2017 - November 2017",
       "location": "Kachchh, Gujarat, India",
       "bullets": [
-        "Industrial training."
+        "Early exposure to how a large industrial organisation operates day to day."
       ]
     }
   ],

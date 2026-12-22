@@ -1,6 +1,6 @@
 # Raj Sindhav | Interactive resume
 
-Open `index.html` in a browser to explore experience, projects and credentials. Use the browser print dialog (Ctrl/Cmd+P) to save a PDF; print styles switch the page to a light theme.
+Open `index.html` in a browser to explore experience, projects and credentials. The "Download resume (PDF)" button serves `resume.pdf`, a designed two-page A4 resume. Printing the page itself (Ctrl/Cmd+P) still works and switches to a light theme.
 
 The site is plain HTML, CSS and JavaScript with an optional Google font. No build step is required. If JavaScript is disabled, all content is still visible.
 
@@ -25,3 +25,7 @@ They fail if the page or README disagrees with the JSON, a link is broken, the p
 ## Publishing
 
 Enable GitHub Pages (Settings → Pages) with the source set to the `main` branch and the `/docs` folder. The site will be served at https://rajsindhav.github.io/RajSindhav/
+
+## Resume PDF
+
+`resume.pdf` is built from `src/data/resume.json` using the layout in `tools/resume.html`. After changing the JSON, rebuild it with `npm run resume` and commit both `docs/resume.pdf` and `tools/resume.stamp`. Companies flow onto page 2 automatically; the build refuses to write a PDF that does not fit on two pages, and the checks fail if the PDF is out of date.
