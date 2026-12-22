@@ -1,13 +1,13 @@
 {
   "basics": {
     "name": "Raj Sindhav",
-    "title": "Senior QA Engineer | AI Engineer | Founder, ShivBit Infotech",
-    "summary": "Senior QA Engineer and AI Engineer with 6+ years in software testing. I use LLMs to speed up test design, build local AI tools, and check every model's answers against independent tests. Founder of ShivBit Infotech.",
+    "title": "QA Software Tester | AI Engineer | Founder, ShivBit Infotech",
+    "summary": "QA Software Tester and AI Engineer with 6+ years in software testing. I use LLMs to speed up test design, build local AI tools, and check every model's answers against independent tests. Founder of ShivBit Infotech.",
     "location": "Ahmedabad, Gujarat, India",
     "email": "rajsindhav77@gmail.com",
     "links": [
       "https://www.linkedin.com/in/rajsindhav",
-      "https://github.com/RajSindhav/RajSindhav",
+      "https://github.com/RajSindhav",
       "https://rajsindhav.github.io/RajSindhav/"
     ],
     "phone": "+91 9825253982"
@@ -192,7 +192,7 @@
     {
       "institution": "Shree Swaminarayan Vidhyalaya",
       "degree": "10th, Gujarat Board",
-      "dates": "2011 - 2012"
+      "dates": "2012 - 2013"
     }
   ],
   "certifications": [
