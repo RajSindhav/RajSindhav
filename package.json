@@ -1,0 +1,12 @@
+{
+  "name": "rajsindhav-portfolio",
+  "private": true,
+  "description": "Checks for the static portfolio in docs/",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "og": "node tools/render-og.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
