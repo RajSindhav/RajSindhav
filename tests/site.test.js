@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
+const { renderResume, inputsHash, sha, pdfPath, stampPath } = require('../tools/render-resume.js');
 
 const root = path.join(__dirname, '..');
 const docs = path.join(root, 'docs');
@@ -183,4 +184,43 @@ test('phone menu: Tab moves into the section links, leaving closes it', async ()
   for (let i = 0; i < 6; i++) await p.keyboard.press('Tab'); // past the 5 links and "Hire me"
   assert.ok(!(await p.evaluate(() => document.querySelector('.nav').classList.contains('open'))), 'menu closes when focus leaves');
   await p.close();
+});
+
+test('resume PDF is up to date with resume.json and its template', () => {
+  const stamp = Object.fromEntries(fs.readFileSync(stampPath, 'utf8').trim().split('\n').map((l) => l.split(' ')));
+  assert.equal(stamp.pdf, sha(fs.readFileSync(pdfPath)), 'docs/resume.pdf was changed without npm run resume');
+  assert.equal(stamp.inputs, inputsHash(), 'docs/resume.pdf is out of date: run npm run resume');
+});
+
+test('resume PDF layout fits two pages and includes everything', async () => {
+  const { page: pdfPage, overflow, overflowPx, layout, fontsOk } = await renderResume(browser);
+  assert.ok(fontsOk, 'resume fonts did not load');
+  // Every character must come from the bundled Latin fonts: anything else falls back to the
+  // machine's own fonts, so the layout (and whether it fits) would differ between machines.
+  const latin = (c) => { const n = c.codePointAt(0); return n <= 0xff || (n >= 0x2000 && n <= 0x206f) || [0x20ac, 0x2122, 0x2191, 0x2193, 0x2212].includes(n); };
+  const shown = await pdfPage.evaluate(() => document.body.innerText + [...document.querySelectorAll('*')]
+    .map((e) => getComputedStyle(e, '::before').content + getComputedStyle(e, '::after').content).join(''));
+  assert.deepEqual([...new Set(shown)].filter((c) => !latin(c)), [], 'characters missing from the bundled fonts');
+  assert.deepEqual(overflow, [false, false], `a page overflows by ${overflowPx.join(' / ')}px (${layout}): shorten text in resume.json`);
+  const text = norm(await pdfPage.innerText('body'));
+  const has = (s, what) => assert.ok(text.includes(norm(s)), `${what}: ${s}`);
+  const b = resume.basics;
+  [b.name, b.title, b.email, b.phone, b.summary].forEach((s) => has(s, 'basics'));
+  for (const j of resume.experience) {
+    has(j.company, 'company'); has(j.role, 'role'); has(j.location, 'location');
+    j.bullets.forEach((x) => has(x, 'bullet'));
+  }
+  for (const p of resume.projects) { has(p.name, 'project'); has(p.description, 'project text'); p.tags.forEach((t) => has(t, 'tag')); }
+  for (const g of resume.skills) g.skills.forEach((x) => has(x, 'skill'));
+  for (const e of resume.education) { has(e.degree, 'degree'); has(e.institution, 'school'); }
+  resume.certifications.forEach((c) => has(c, 'certification'));
+  assert.ok(!/undefined|NaN/.test(text), 'template printed undefined');
+  const cur = resume.experience.filter((j) => /present/i.test(j.dates)).map((j) => j.company);
+  assert.equal(await pdfPage.locator('.tag.now').count(), new Set(cur).size, 'CURRENT tags');
+  await pdfPage.close();
+});
+
+test('download button points at the resume PDF', async () => {
+  const href = await page.getAttribute('a[download]', 'href');
+  assert.ok(fs.existsSync(path.join(docs, href)), `missing ${href}`);
 });
