@@ -91,7 +91,8 @@
         "Whisper",
         "Automation"
       ],
-      "description": "A local-first AI assistant that runs entirely offline, built with Python and locally deployed LLMs (e.g. Llama-3-8B). Features local speech-to-text (Whisper), task automation and locally indexed knowledge bases."
+      "description": "A local-first AI assistant that runs entirely offline, built with Python and locally deployed LLMs (e.g. Llama-3-8B). Features local speech-to-text (Whisper), task automation and locally indexed knowledge bases.",
+      "status": "In progress"
     },
     {
       "name": "Testing local AI systems",
