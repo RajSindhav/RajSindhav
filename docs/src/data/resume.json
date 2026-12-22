@@ -91,7 +91,8 @@
         "Whisper",
         "Automation"
       ],
-      "description": "A local-first AI assistant that runs entirely offline, built with Python and locally deployed LLMs (e.g. Llama-3-8B). Features local speech-to-text (Whisper), task automation and locally indexed knowledge bases."
+      "description": "A local-first AI assistant that runs entirely offline, built with Python and locally deployed LLMs (e.g. Llama-3-8B). Features local speech-to-text (Whisper), task automation and locally indexed knowledge bases.",
+      "status": "In progress"
     },
     {
       "name": "Testing local AI systems",
@@ -107,7 +108,8 @@
         "Entrepreneurship",
         "Product design"
       ],
-      "description": "As founder, I design tools for managing software delivery. Our internal Command Center lets me review a proposed task, sign an approval and inspect the result before accepting it."
+      "description": "As founder, I design tools for managing software delivery. Our internal Command Center lets me review a proposed task, sign an approval and inspect the result before accepting it.",
+      "url": "https://shivbit-infotech.rajsindhav77.workers.dev"
     },
     {
       "name": "MANTRA Dashboard",
@@ -116,7 +118,8 @@
         "Budibase",
         "Self-hosted"
       ],
-      "description": "A self-hosted productivity and task management dashboard, deployed with Docker and built on Budibase, with custom workflows, API integrations and self-hosted data storage."
+      "description": "A self-hosted productivity and task management dashboard, being built on Budibase and deployed with Docker, with custom workflows, API integrations and self-hosted data storage.",
+      "status": "In progress"
     },
     {
       "name": "Dragon Fruit Farm App",
@@ -125,7 +128,8 @@
         "Agri-tech",
         "Business operations"
       ],
-      "description": "A JavaScript web app for running an 8-bigha, 1100-pole commercial dragon fruit farm: harvest yield per pole, operational logs, inventory and direct-to-consumer sales."
+      "description": "A JavaScript web app for running an 8-bigha, 1100-pole commercial dragon fruit farm: harvest yield per pole, operational logs, inventory and direct-to-consumer sales.",
+      "status": "In progress"
     },
     {
       "name": "NanoVolt Technologies (Startup)",
@@ -134,7 +138,8 @@
         "PCB design (KiCad)",
         "Hardware verification"
       ],
-      "description": "Applying 6+ years of software QA practice to hardware verification: engineering logs, PCB prototyping and Verilog simulation."
+      "description": "Applying 6+ years of software QA practice to hardware verification: engineering logs, PCB prototyping and Verilog simulation.",
+      "url": "https://nanovolt-tech.rajsindhav77.workers.dev"
     }
   ],
   "skills": [
@@ -198,10 +203,5 @@
   "certifications": [
     "ISTQB Foundation Level (ISTQB-FL)"
   ],
-  "awards": [],
-  "extra": [
-    "Manual and automation basics (TestComplete)",
-    "Leveraging GenAI for Test Efficiency",
-    "Team lead experience"
-  ]
+  "awards": []
 }

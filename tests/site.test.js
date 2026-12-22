@@ -1,0 +1,157 @@
+// Checks that docs/index.html, docs/src/data/resume.json and README.md agree,
+// that links resolve, and that the page renders cleanly on phone and desktop.
+// Run: npm test
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const root = path.join(__dirname, '..');
+const docs = path.join(root, 'docs');
+const resume = JSON.parse(fs.readFileSync(path.join(docs, 'src/data/resume.json'), 'utf8'));
+const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+const pageUrl = 'file://' + path.join(docs, 'index.html');
+const SITE = 'https://rajsindhav.github.io/RajSindhav/';
+
+// "April 2023 - Present" -> "Apr 2023 – Present", as the page writes dates.
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const pageDate = (s) => MONTHS.reduce((t, m) => t.replace(new RegExp(m, 'g'), m.slice(0, 3)), s).replace(' - ', ' – ');
+// Compare text ignoring case, whitespace, and "-" vs "," separators.
+const norm = (s) => s.toLowerCase().replace(/[\s,\-–]+/g, ' ').trim();
+
+let browser, page, text;
+const errors = [];
+const failed = [];
+
+before(async () => {
+  browser = await chromium.launch();
+  page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('requestfailed', (r) => { if (r.url().startsWith('file:')) failed.push(r.url()); });
+  // Keep the run offline and deterministic: the only remote requests are fonts.
+  await page.route(/^https?:/, (r) => r.abort());
+  await page.goto(pageUrl);
+  text = norm(await page.innerText('body'));
+});
+after(() => browser && browser.close());
+
+const has = (s) => text.includes(norm(s));
+
+test('basics match resume.json', async () => {
+  assert.equal(await page.innerText('.title'), resume.basics.title);
+  assert.match(await page.title(), new RegExp(resume.basics.title.replace(/[|]/g, '\\|')));
+  const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')));
+  assert.ok(hrefs.includes('mailto:' + resume.basics.email), 'email link');
+  assert.ok(hrefs.includes('tel:' + resume.basics.phone.replace(/\s/g, '')), 'phone link');
+  for (const link of resume.basics.links) {
+    if (link === SITE) assert.equal(await page.getAttribute('link[rel=canonical]', 'href'), SITE);
+    else assert.ok(hrefs.includes(link), `missing link ${link}`);
+  }
+});
+
+test('every role, company and date in resume.json is on the page', () => {
+  for (const job of resume.experience) {
+    assert.ok(has(job.company), `company ${job.company}`);
+    assert.ok(has(job.role), `role ${job.role}`);
+    assert.ok(has(pageDate(job.dates)), `dates ${job.dates} (${job.role})`);
+  }
+});
+
+test('stat counters match resume.json', async () => {
+  const n = await page.$$eval('[data-n]', (els) => els.map((e) => [e.nextElementSibling.textContent, +e.dataset.n]));
+  const stat = Object.fromEntries(n);
+  assert.equal(stat['Roles held'], resume.experience.length);
+  assert.equal(stat['Projects'], resume.projects.length);
+  assert.equal(new Set(resume.experience.map((j) => j.company)).size,
+    (await page.$$('#experience article')).length, 'one card per company');
+});
+
+test('every project and its tags are on the page', async () => {
+  const cards = await page.$$eval('#projects article', (as) => as.map((a) => ({
+    desc: a.querySelector('.pb p').textContent,
+    tags: [...a.querySelectorAll('.pt span')].map((s) => s.textContent),
+    url: a.querySelector('a.pl')?.getAttribute('href'),
+    status: a.querySelector('.ps')?.textContent,
+  })));
+  assert.equal(cards.length, resume.projects.length);
+  for (const p of resume.projects) {
+    const card = cards.find((c) => norm(c.desc).includes(norm(p.description)));
+    assert.ok(card, `project ${p.name}`);
+    assert.deepEqual(card.tags, p.tags, `tags for ${p.name}`);
+    assert.equal(card.url, p.url, `link for ${p.name}`);
+    assert.equal(card.status, p.status, `status for ${p.name}`);
+  }
+});
+
+test('every skill group and skill is on the page', async () => {
+  const groups = await page.$$eval('#skills .grp', (gs) => gs.map((g) => ({
+    label: g.querySelector('small').textContent,
+    chips: [...g.querySelectorAll('.chips span')].map((s) => s.textContent),
+  })));
+  assert.deepEqual(groups, resume.skills.map((g) => ({
+    label: g.group.toUpperCase().replace(' & ', ' AND '),
+    chips: g.skills,
+  })));
+});
+
+test('education and certifications are on the page', () => {
+  for (const e of resume.education) {
+    assert.ok(has(e.degree), `degree ${e.degree}`);
+    assert.ok(has(`${e.institution}, ${pageDate(e.dates)}`), `school ${e.institution} ${e.dates}`);
+  }
+  for (const c of resume.certifications) assert.ok(has(c.replace(/\s*\(.*\)$/, '')), `cert ${c}`);
+});
+
+test('README matches resume.json', () => {
+  assert.ok(readme.includes(`**${resume.basics.title}**`), 'title');
+  assert.ok(readme.includes(resume.basics.email), 'email');
+  assert.ok(readme.includes(resume.basics.phone), 'phone');
+  assert.ok(readme.includes(SITE), 'site link');
+  for (const [, target] of readme.matchAll(/\]\((?!https?:|mailto:)([^)]+)\)/g)) {
+    assert.ok(fs.existsSync(path.join(root, target)), `README link ${target}`);
+  }
+});
+
+test('in-page links and local files resolve', async () => {
+  const anchors = await page.$$eval('a[href^="#"]', (as) => as.map((a) => a.getAttribute('href')));
+  for (const a of anchors) assert.ok(await page.$(a), `anchor ${a}`);
+  const og = await page.getAttribute('meta[property="og:image"]', 'content');
+  assert.ok(og.startsWith(SITE), 'og:image is on the site');
+  const ogFile = path.join(docs, og.slice(SITE.length));
+  assert.ok(fs.existsSync(ogFile), `og:image file ${og}`);
+  assert.ok(fs.statSync(ogFile).size < 300 * 1024, 'og:image under 300 KB (WhatsApp limit)');
+  for (const h of await page.$$eval('a[target=_blank]', (as) => as.map((a) => [a.href, a.rel]))) {
+    assert.match(h[0], /^https:\/\//, `external link ${h[0]}`);
+    assert.match(h[1], /noopener/, `rel on ${h[0]}`);
+  }
+});
+
+test('no script errors or failed local requests', () => {
+  assert.deepEqual(errors, []);
+  assert.deepEqual(failed, []);
+});
+
+test('phone layout: no sideways scroll, menu opens and closes', async () => {
+  const p = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  await p.route(/^https?:/, (r) => r.abort());
+  await p.goto(pageUrl);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 375);
+  assert.ok(!(await p.isVisible('#sections')), 'links hidden until menu opens');
+  await p.click('.menu');
+  assert.ok(await p.isVisible('#sections'));
+  assert.equal(await p.getAttribute('.menu', 'aria-expanded'), 'true');
+  await p.keyboard.press('Escape');
+  assert.ok(!(await p.isVisible('#sections')));
+  await p.close();
+});
+
+test('content is visible without JavaScript', async () => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const p = await ctx.newPage();
+  await p.route(/^https?:/, (r) => r.abort());
+  await p.goto(pageUrl);
+  assert.ok(await p.isVisible('#contact h2'));
+  assert.ok(await p.isVisible('#sections a[href="#about"]'));
+  await ctx.close();
+});
