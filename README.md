@@ -16,4 +16,4 @@ I test software with 6+ years of QA experience and build local AI tools, using L
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/rajsindhav) | [rajsindhav77@gmail.com](mailto:rajsindhav77@gmail.com) | +91 9825253982
+[LinkedIn](https://www.linkedin.com/in/rajsindhav) | [rajsindhav77@gmail.com](mailto:rajsindhav77@gmail.com)

@@ -71,6 +71,7 @@ section+section{margin-top:4.5mm}
 .ch h3{font-size:10pt;font-weight:700;letter-spacing:-.015em}
 .ch .d{flex:none;font:500 7pt var(--m);color:var(--soft)}
 .cl{font-size:7.4pt;color:var(--soft);margin-top:.3mm}
+.cl a{color:#0e7490;font-weight:600;text-decoration:none}.cl a svg{width:2.4mm;height:2.4mm;stroke:currentColor;vertical-align:-.3mm;margin-left:.5mm}
 .tag{display:inline-block;margin-left:1.5mm;padding:.2mm 1.8mm;border-radius:99px;font:600 7pt var(--m);vertical-align:1px}
 .tag.now{background:var(--ok);color:#fff}
 .tag.up{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
@@ -133,17 +134,17 @@ function host(u){return u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')}
 function render(R){
   var b=R.basics;
   // Group consecutive roles by company
-  var cos=[];R.experience.forEach(function(j){var last=cos[cos.length-1];if(last&&last.company===j.company)last.roles.push(j);else cos.push({company:j.company,location:j.location,roles:[j]})});
+  var cos=[];R.experience.forEach(function(j){var last=cos[cos.length-1];if(last&&last.company===j.company)last.roles.push(j);else cos.push({company:j.company,location:j.location,url:j.url,roles:[j]})});
   function coDates(c){var a=c.roles[c.roles.length-1].dates.split(DASH)[0],z=c.roles[0].dates.split(DASH).pop();return esc(short(a+' - '+z))}
   var companies=new Set(R.experience.map(function(j){return j.company})).size;
   function coHtml(c){
     var cur=/Present/.test(c.roles[0].dates),many=c.roles.length>1;
-    var h='<article class="co'+(cur?' cur':'')+'"><div class="ch"><h3>'+esc(c.company)+(cur?'<span class="tag now">CURRENT</span>':'')+(many?'<span class="tag up">PROMOTED'+(c.roles.length>2?' TWICE':'')+'</span>':'')+'</h3><span class="d">'+coDates(c)+'</span></div><div class="cl">'+esc(c.location)+'</div>';
+    var h='<article class="co'+(cur?' cur':'')+'"><div class="ch"><h3>'+esc(c.company)+(cur?'<span class="tag now">CURRENT</span>':'')+(many?'<span class="tag up">PROMOTED'+(c.roles.length>2?' TWICE':'')+'</span>':'')+'</h3><span class="d">'+coDates(c)+'</span></div><div class="cl">'+esc(c.location)+(c.url?' · <a href="'+esc(c.url)+'">'+esc(host(c.url))+ic('out')+'</a>':'')+'</div>';
     c.roles.forEach(function(r){h+='<div class="r"><div class="rh"><h4>'+esc(r.role)+'</h4>'+(many?'<time>'+esc(short(r.dates))+'</time>':'')+'</div>'+(r.bullets.length?'<ul>'+r.bullets.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+'</div>'});
     return h+'</article>';
   }
   var gh=b.links.filter(function(l){return /github\.com/.test(l)})[0],li=b.links.filter(function(l){return /linkedin/.test(l)})[0],site=b.links.filter(function(l){return /github\.io/.test(l)})[0];
-  var contact='<div class="contact"><a href="mailto:'+esc(b.email)+'">'+ic('mail')+esc(b.email)+'</a><a href="tel:'+esc(b.phone.replace(/\s/g,''))+'">'+ic('phone')+esc(b.phone)+'</a><a>'+ic('pin')+esc(b.location.split(', ').slice(0,2).join(', '))+'</a>'+
+  var contact='<div class="contact"><a href="mailto:'+esc(b.email)+'">'+ic('mail')+esc(b.email)+'</a>'+(b.phone?'<a href="tel:'+esc(b.phone.replace(/\s/g,''))+'">'+ic('phone')+esc(b.phone)+'</a>':'')+'<a>'+ic('pin')+esc(b.location.split(', ').slice(0,2).join(', '))+'</a>'+
     [li,gh].filter(Boolean).map(function(u){return '<a href="'+esc(u)+'">'+ic('link')+esc(host(u))+'</a>'}).join('')+'</div>';
   var skills=R.skills.map(function(g){return '<div class="grp"><small>'+esc(g.group)+'</small><div class="chips">'+g.skills.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div></div>'}).join('');
   var edu=R.education.map(function(e){return '<div class="card"><b>'+esc(e.degree)+'</b><span>'+esc(e.institution)+'</span><span>'+esc(short(e.dates))+'</span></div>'}).join('');

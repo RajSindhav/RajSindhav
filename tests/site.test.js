@@ -44,7 +44,6 @@ test('basics match resume.json', async () => {
   assert.match(await page.title(), new RegExp(resume.basics.title.replace(/[|]/g, '\\|')));
   const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')));
   assert.ok(hrefs.includes('mailto:' + resume.basics.email), 'email link');
-  assert.ok(hrefs.includes('tel:' + resume.basics.phone.replace(/\s/g, '')), 'phone link');
   for (const link of resume.basics.links) {
     if (link === SITE) assert.equal(await page.getAttribute('link[rel=canonical]', 'href'), SITE);
     else assert.ok(hrefs.includes(link), `missing link ${link}`);
@@ -66,6 +65,27 @@ test('stat counters match resume.json', async () => {
   assert.equal(stat['Projects'], resume.projects.length);
   assert.equal(new Set(resume.experience.map((j) => j.company)).size,
     (await page.$$('#experience article')).length, 'one card per company');
+});
+
+test('company links in resume.json are on the page', async () => {
+  for (const j of resume.experience.filter((x) => x.url)) {
+    const card = page.locator('#experience article', { has: page.locator('h3', { hasText: j.company }) });
+    assert.equal(await card.locator(`a.pl[href="${j.url}"]`).count(), 1, `${j.company} link`);
+  }
+});
+
+test('the phone number is not published anywhere', async () => {
+  // Removed on purpose: only email, LinkedIn and GitHub are public contact routes.
+  // The PDF is checked through its layout; the up-to-date test ties the committed PDF to it.
+  const { page: pdfPage } = await renderResume(browser);
+  const pdfText = await pdfPage.evaluate(() => [...document.querySelectorAll('.page')].map((p) => p.outerHTML).join(''));
+  await pdfPage.close();
+  const files = { 'index.html': fs.readFileSync(path.join(docs, 'index.html'), 'utf8'), 'README.md': readme,
+    'resume.json': JSON.stringify(resume), 'resume.pdf': pdfText };
+  for (const [name, body] of Object.entries(files)) {
+    assert.ok(!/tel:|9825253982|\+91[\s-]?\d{5}/.test(body), `phone number in ${name}`);
+  }
+  assert.equal(resume.basics.phone, undefined, 'phone in resume.json');
 });
 
 test('every project and its tags are on the page', async () => {
@@ -107,7 +127,6 @@ test('education and certifications are on the page', () => {
 test('README matches resume.json', () => {
   assert.ok(readme.includes(`**${resume.basics.title}**`), 'title');
   assert.ok(readme.includes(resume.basics.email), 'email');
-  assert.ok(readme.includes(resume.basics.phone), 'phone');
   assert.ok(readme.includes(SITE), 'site link');
   for (const [, target] of readme.matchAll(/\]\((?!https?:|mailto:)([^)]+)\)/g)) {
     assert.ok(fs.existsSync(path.join(root, target)), `README link ${target}`);
@@ -163,7 +182,7 @@ test('printed copy keeps contact details', async () => {
   await p.route(/^https?:/, (r) => r.abort());
   await p.goto(pageUrl);
   await p.emulateMedia({ media: 'print' });
-  assert.ok(await p.isVisible('#contact a[href^="tel:"]'), 'phone');
+  assert.ok(await p.isVisible('#contact a[href^="mailto:"]'), 'email');
   assert.ok(await p.isVisible('#contact a[href*="linkedin.com"]'), 'LinkedIn');
   assert.ok(await p.isVisible('#contact a[href*="github.com"]'), 'GitHub');
   assert.ok(!(await p.isVisible('.hero .cta')), 'hero buttons hidden');
@@ -208,7 +227,7 @@ test('resume PDF layout fits two pages and includes everything', async () => {
   const text = norm(await pdfPage.innerText('body'));
   const has = (s, what) => assert.ok(text.includes(norm(s)), `${what}: ${s}`);
   const b = resume.basics;
-  [b.name, b.title, b.email, b.phone, b.summary].forEach((s) => has(s, 'basics'));
+  [b.name, b.title, b.email, b.summary].forEach((s) => has(s, 'basics'));
   for (const j of resume.experience) {
     has(j.company, 'company'); has(j.role, 'role'); has(j.location, 'location');
     j.bullets.forEach((x) => has(x, 'bullet'));
