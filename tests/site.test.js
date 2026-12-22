@@ -193,9 +193,9 @@ test('resume PDF is up to date with resume.json and its template', () => {
 });
 
 test('resume PDF layout fits two pages and includes everything', async () => {
-  const { page: pdfPage, overflow, fontsOk } = await renderResume(browser);
+  const { page: pdfPage, overflow, overflowPx, fontsOk } = await renderResume(browser);
   assert.ok(fontsOk, 'resume fonts did not load');
-  assert.deepEqual(overflow, [false, false], 'a page overflows: shorten text in resume.json');
+  assert.deepEqual(overflow, [false, false], `a page overflows by ${overflowPx.join(' / ')}px: shorten text in resume.json`);
   const text = norm(await pdfPage.innerText('body'));
   const has = (s, what) => assert.ok(text.includes(norm(s)), `${what}: ${s}`);
   const b = resume.basics;

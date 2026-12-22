@@ -28,8 +28,9 @@ async function renderResume(browser) {
   const fontsOk = await page.evaluate(() =>
     ['400 10pt Inter', '700 10pt Inter', '800 10pt Inter', '500 10pt "JetBrains Mono"'].every((f) => document.fonts.check(f))
     && [...document.fonts].every((f) => f.status !== 'error'));
-  const overflow = await page.$$eval('.page', (ps) => ps.map((p) => p.scrollHeight > p.clientHeight + 1));
-  return { page, overflow, fontsOk };
+  const overflowPx = await page.$$eval('.page', (ps) => ps.map((p) => Math.max(0, p.scrollHeight - p.clientHeight)));
+  const overflow = overflowPx.map((px) => px > 1);
+  return { page, overflow, overflowPx, fontsOk };
 }
 
 module.exports = { renderResume, inputsHash, sha, pdfPath, stampPath };
