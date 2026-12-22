@@ -252,27 +252,15 @@ footer{border-top:1px solid var(--line);color:var(--mut);padding:26px 0 calc(26p
 @media(max-width:400px){.vc{display:none!important}}
 @media(max-width:560px){.cd{margin-left:0;text-align:left;justify-items:start;width:100%}.nav{padding-left:18px}.nav nav{min-width:0}.js .menu{display:inline-flex;margin-left:auto}.js .nav nav{display:none}.js .nav.open nav{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:8px;border-radius:22px;background:#0e101c;border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.5)}.js .nav.open nav a{padding:12px 16px;font-size:1rem}.btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.strip{white-space:normal}.strip div{flex-wrap:wrap}}
-/* ===== Wide layout (>=1200px): one continuous surface ===== */
-@media screen and (min-width:1200px){
-:root{--gut:clamp(48px,4.5vw,128px);--gl:max(var(--gut),env(safe-area-inset-left));--gr:max(var(--gut),env(safe-area-inset-right));--rail:clamp(320px,26vw,600px);--gap:clamp(48px,4vw,112px);--max:2880px;--sp:clamp(72px,5.5vw,140px);--spine:calc(var(--gl) / 2)}
+/* ===== Continuity layer (all screens): one spine through every section ===== */
+@media screen{
+:root{--gut:clamp(28px,4.5vw,128px);--gl:max(var(--gut),env(safe-area-inset-left));--gr:max(var(--gut),env(safe-area-inset-right));--rail:clamp(320px,26vw,600px);--gap:clamp(48px,4vw,112px);--max:2880px;--sp:clamp(40px,3.6vw,96px);--spine:calc(var(--gl) / 2)}
 .wrap{max-width:var(--max);padding-left:var(--gl);padding-right:var(--gr)}
 section{padding:var(--sp) 0}
-main>section+section{border-top:1px solid var(--line)}
-/* nav spans the same edges as the content */
-.nav{left:max(var(--gl),calc(50% - var(--max) / 2 + var(--gl)));right:max(var(--gr),calc(50% - var(--max) / 2 + var(--gr)));width:auto;transform:none}
 /* background grid reaches every corner, one line sits on the spine */
 .grid{-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.28) 55%,rgba(0,0,0,.14));mask-image:linear-gradient(#000,rgba(0,0,0,.28) 55%,rgba(0,0,0,.14));background-position:calc(max(0px,(100vw - var(--max)) / 2) + var(--spine) - 1px) 0}
-/* hero fills the first screen, edge to edge */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(120px,9vw,170px);padding-bottom:clamp(40px,3.2vw,72px)}
-.hero .wrap{grid-template-columns:minmax(0,1.3fr) minmax(400px,.7fr);column-gap:var(--gap)}
-.hero h1{font-size:clamp(5.5rem,6.4vw,10rem)}
-#loop{justify-self:end;width:100%;max-width:640px}
-/* one column: heading above full-width content; the spine runs down the left gutter */
-html{font-size:clamp(100%,.55vw + 6px,125%)}
 main>section>.wrap{position:relative}
 main>section>.wrap>.head{position:relative;margin-bottom:clamp(36px,3vw,64px);z-index:3}
-.wrap>.head h2{font-size:clamp(2.4rem,3.2vw,5rem);max-width:24ch}
-.wrap>.head .sub{max-width:62ch;color:#b4bccf}
 main{counter-reset:sec}main>section{counter-increment:sec}
 .kick::before{content:"0" counter(sec) " / ";color:#b4bccf}
 /* the spine: one line through every section */
@@ -288,6 +276,20 @@ main>section>.wrap::before{content:'';position:absolute;top:calc(-1 * var(--sp))
 .cw::before{left:calc(var(--gl) / -2 - 6px)}
 .tl::before{display:none}
 .cw::before,.wrap>.head::after,#contact>.wrap::after{box-sizing:border-box}
+}
+/* ===== Wide layout (>=1200px): one continuous surface ===== */
+@media screen and (min-width:1200px){
+/* nav spans the same edges as the content */
+.nav{left:max(var(--gl),calc(50% - var(--max) / 2 + var(--gl)));right:max(var(--gr),calc(50% - var(--max) / 2 + var(--gr)));width:auto;transform:none}
+/* hero fills the first screen, edge to edge */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(120px,9vw,170px);padding-bottom:clamp(40px,3.2vw,72px)}
+.hero .wrap{grid-template-columns:minmax(0,1.3fr) minmax(400px,.7fr);column-gap:var(--gap)}
+.hero h1{font-size:clamp(5.5rem,6.4vw,10rem)}
+#loop{justify-self:end;width:100%;max-width:640px}
+/* larger headings and type on wide screens */
+.wrap>.head h2{font-size:clamp(2.4rem,3.2vw,5rem);max-width:24ch}
+.wrap>.head .sub{max-width:62ch;color:#b4bccf}
+html{font-size:clamp(100%,.55vw + 6px,125%)}
 /* contact: one full-width band, centred */
 #contact>.wrap{display:block}
 .cb{padding:clamp(56px,5vw,112px) clamp(32px,3vw,64px);background:radial-gradient(70% 120% at 50% 0%,rgba(99,102,241,.35),transparent 70%),var(--panel)}
@@ -295,12 +297,10 @@ main>section>.wrap::before{content:'';position:absolute;top:calc(-1 * var(--sp))
 .cb .sub{max-width:60ch;margin-left:auto;margin-right:auto}
 .cb .mail{font-size:clamp(2.2rem,3.6vw,5rem)}
 }
-}
 @media screen and (min-width:1800px){
 .bento{grid-template-columns:repeat(4,minmax(0,1fr))}.bc:nth-child(n){grid-column:auto}
 .pj{grid-template-columns:repeat(3,minmax(0,1fr))}.pj .p,.pj .p.w2{grid-column:auto}.pj .p.row{grid-column:span 2}
 .two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
-}
 }
 /* review fixes: text measure, card balance, hero centre */
 @media screen and (min-width:1200px){.note{max-width:70ch}}
@@ -311,7 +311,7 @@ main>section>.wrap::before{content:'';position:absolute;top:calc(-1 * var(--sp))
 .pj .p.row .pt{margin-top:0}.pj .p.row .pb p{max-width:68ch}
 }
 /* the single 3D moment: hero folds back as the page rises over it */
-@media screen and (min-width:1200px) and (prefers-reduced-motion:no-preference){
+@media screen and (prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
 .hero{view-timeline:--hero block}
 .hero .wrap>div:first-child,#loop,.hero .stats{animation:fold linear both;animation-timeline:--hero;animation-range:exit 0% exit 85%;transform-origin:50% 100%;will-change:transform,opacity}
@@ -319,11 +319,26 @@ main>section>.wrap::before{content:'';position:absolute;top:calc(-1 * var(--sp))
 .hero .stats{animation-name:fold-stats;animation-range:exit 0% exit 60%}
 @keyframes fold{to{transform:perspective(1600px) translate3d(0,-4vh,-180px) rotateX(12deg);opacity:.3}}
 @keyframes fold-card{to{transform:perspective(1600px) translate3d(3vw,-8vh,-320px) rotateX(16deg) rotateY(-12deg);opacity:.2}}
+#loop,.hero .wrap.st>.stats{animation-timeline:view();animation-range:exit calc(100% - 30vh) exit 100%}
 @keyframes fold-stats{to{transform:perspective(1600px) translate3d(0,0,-140px) rotateX(28deg);opacity:.25}}
 }}
 
-/* ===== Grafts (judge merge) ===== */
-@media screen and (min-width:1200px){
+/* ===== One flowing deck (all screens, motion allowed, scroll-driven support) =====
+   Every block rises out of depth as it enters and tilts back into the distance as it
+   leaves, so each section slides over the one before; the sky shifts colour with scroll. */
+@media screen and (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+main .rv{animation:deck-in linear both,deck-out linear both;animation-timeline:view(),view();animation-range:entry 0% entry 45%,exit 55% exit 100%;transform-origin:50% 50%;transition:none;will-change:transform,opacity}
+@keyframes deck-in{from{opacity:0;transform:perspective(1400px) translate3d(0,110px,-260px) rotateX(-18deg)}to{opacity:1;transform:none}}
+@keyframes deck-out{to{opacity:.1;transform:perspective(1400px) translate3d(0,-40px,-300px) rotateX(22deg)}}
+.aurora{animation:sky linear both;animation-timeline:scroll(root)}
+@keyframes sky{to{filter:hue-rotate(-45deg) saturate(1.1)}}
+/* settle within 20vh of entering; leave only once the bottom edge is in the top 18vh, whatever the block height */
+main .rv{animation-range:entry 0% entry 20vh,exit calc(100% - 18vh) exit 100%}
+main .cw.rv{transform-origin:0 50%}
+}}
+/* ===== Grafts: section glows + contact line (all screens) ===== */
+@media screen{
 /* G1 edge glows: colour changes section by section, reaching the screen edges (from "spine") */
 main>section::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:-20%;bottom:-20%;pointer-events:none}
 #about::before{background:radial-gradient(38% 45% at 0% 40%,rgba(91,61,245,.16),transparent 70%),radial-gradient(30% 40% at 100% 80%,rgba(8,145,178,.10),transparent 70%)}
@@ -335,7 +350,7 @@ main>section::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:
 .cb::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--v) 20%,var(--c) 50%,var(--ok) 80%,transparent);pointer-events:none}
 }
 /* G3 spine draws to the reading line (CSS only; static fully-lit line when unsupported / reduced motion) */
-@media screen and (min-width:1200px) and (prefers-reduced-motion:no-preference){
+@media screen and (prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()) and (view-timeline-inset:50% 50%){
 main>section:not(#contact){view-timeline:--sec block;view-timeline-inset:50% 50%}
 main>section:not(#contact)>.wrap::before{opacity:.22}
