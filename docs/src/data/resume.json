@@ -117,7 +117,8 @@
         "Budibase",
         "Self-hosted"
       ],
-      "description": "A self-hosted productivity and task management dashboard, deployed with Docker and built on Budibase, with custom workflows, API integrations and self-hosted data storage."
+      "description": "A self-hosted productivity and task management dashboard, being built on Budibase and deployed with Docker, with custom workflows, API integrations and self-hosted data storage.",
+      "status": "In progress"
     },
     {
       "name": "Dragon Fruit Farm App",
@@ -126,7 +127,8 @@
         "Agri-tech",
         "Business operations"
       ],
-      "description": "A JavaScript web app for running an 8-bigha, 1100-pole commercial dragon fruit farm: harvest yield per pole, operational logs, inventory and direct-to-consumer sales."
+      "description": "A JavaScript web app for running an 8-bigha, 1100-pole commercial dragon fruit farm: harvest yield per pole, operational logs, inventory and direct-to-consumer sales.",
+      "status": "In progress"
     },
     {
       "name": "NanoVolt Technologies (Startup)",

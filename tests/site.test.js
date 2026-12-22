@@ -62,7 +62,7 @@ test('stat counters match resume.json', async () => {
   const n = await page.$$eval('[data-n]', (els) => els.map((e) => [e.nextElementSibling.textContent, +e.dataset.n]));
   const stat = Object.fromEntries(n);
   assert.equal(stat['Roles held'], resume.experience.length);
-  assert.equal(stat['Projects built'], resume.projects.length);
+  assert.equal(stat['Projects'], resume.projects.length);
   assert.equal(new Set(resume.experience.map((j) => j.company)).size,
     (await page.$$('#experience article')).length, 'one card per company');
 });
@@ -72,6 +72,7 @@ test('every project and its tags are on the page', async () => {
     desc: a.querySelector('.pb p').textContent,
     tags: [...a.querySelectorAll('.pt span')].map((s) => s.textContent),
     url: a.querySelector('a.pl')?.getAttribute('href'),
+    status: a.querySelector('.ps')?.textContent,
   })));
   assert.equal(cards.length, resume.projects.length);
   for (const p of resume.projects) {
@@ -79,6 +80,7 @@ test('every project and its tags are on the page', async () => {
     assert.ok(card, `project ${p.name}`);
     assert.deepEqual(card.tags, p.tags, `tags for ${p.name}`);
     assert.equal(card.url, p.url, `link for ${p.name}`);
+    assert.equal(card.status, p.status, `status for ${p.name}`);
   }
 });
 
