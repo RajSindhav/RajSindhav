@@ -38,7 +38,7 @@ Visits are counted with Cloudflare Web Analytics, through the script tag at the 
 
 `index.html` carries a schema.org `Person` block (`<script type="application/ld+json">`) with name, title, location, employer, education, ISTQB certification and LinkedIn/GitHub links, so search engines can show a proper profile result. The checks fail if its name, email, links, current employers, location, college or ISTQB credential drift from `src/data/resume.json`. `sitemap.xml` lists the page and the résumé PDF; update its `lastmod` dates after a big change.
 
-Because the site lives under `/RajSindhav/`, a `robots.txt` here would be ignored (crawlers only read one at the domain root), so there isn't one. To get indexed faster, add the site in Google Search Console as a URL-prefix property for `https://rajsindhav.github.io/RajSindhav/`, then submit `https://rajsindhav.github.io/RajSindhav/sitemap.xml`.
+Because the site lives under `/RajSindhav/`, a `robots.txt` here would be ignored (crawlers only read one at the domain root), so there isn't one. The site is verified in Google Search Console as a URL-prefix property for `https://rajsindhav.github.io/RajSindhav/`, through the `google-site-verification` meta tag in `index.html`. Keep that tag, or Search Console loses access. Submit `sitemap.xml` under Sitemaps there.
 
 ## Not-found page
 
