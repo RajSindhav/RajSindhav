@@ -29,3 +29,7 @@ Enable GitHub Pages (Settings → Pages) with the source set to the `main` branc
 ## Resume PDF
 
 `resume.pdf` is built from `src/data/resume.json` using the layout in `tools/resume.html`. After changing the JSON, rebuild it with `npm run resume`. That also writes the preview images `resume-1.jpg` and `resume-2.jpg`; commit `docs/resume.pdf`, `docs/resume-1.jpg`, `docs/resume-2.jpg` and `tools/resume.stamp` together. Companies flow onto page 2 automatically; the build refuses to write a PDF that does not fit on two pages, and the checks fail if the PDF is out of date.
+
+## Visitor counts
+
+Visits are counted with Cloudflare Web Analytics, through the script tag at the end of `<head>` in `index.html`. It sets no cookies and stores no personal data, so the site needs no consent banner. To see the numbers, open the Cloudflare dashboard, go to Analytics & Logs, then Web Analytics, and select `rajsindhav.github.io`. It counts page visits, referrers, countries and devices. It can't count clicks, so résumé previews and downloads aren't counted. The token in the tag is public by design.
