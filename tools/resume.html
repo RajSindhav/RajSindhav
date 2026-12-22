@@ -45,10 +45,7 @@ h1 em{font-style:normal;color:#cffafe}
 .hstats div{padding:1.4mm 2.4mm;border-radius:2.6mm;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);box-shadow:0 2mm 4mm -2mm rgba(0,0,0,.6),inset 0 .4mm 0 rgba(255,255,255,.18)}
 .hstats b{display:block;font-size:11pt;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.1}
 .hstats span{font-size:7pt;color:#e0e7ff}
-.hd.slim{padding:5.5mm 13mm}
-.hd.slim .top{align-items:center}
-.hd.slim h1{font-size:16pt}
-.hd.slim .pg{font:500 7.5pt var(--m);color:#e0e7ff}
+.strip{grid-column:1/-1;height:3.5mm;background:linear-gradient(90deg,#2e2a8f,#5b3fd6 45%,#1f8fb8)}
 
 /* Columns */
 .main{padding:6mm 7mm 13mm 13mm} /* bottom padding = footer + 4mm safety margin for the fit check */
@@ -158,8 +155,8 @@ function render(R){
    '<div class="page"><header class="hd big"><div class="grid"></div><div class="who"><h1>'+esc(b.name).replace(/ (\S+)$/,' <em>$1</em>')+'</h1><p class="role">'+esc(b.title)+'</p><span class="pill"><i></i>Open to AI Engineer and QA roles</span></div>'+contact+hstats+'</header>'+
    '<div class="main"><section><h2>Profile</h2><p class="summary">'+esc(b.summary)+'</p></section><section><h2>Experience</h2><div class="tl">'+cos.slice(0,mid).map(coHtml).join('')+'</div></section></div>'+
    '<aside class="side"><section><h2>Skills</h2>'+skills+'</section><section><h2>Certification</h2>'+certs+'</section><section><h2>Education</h2>'+edu+'</section></aside>'+foot(1)+'</div>'+
-   '<div class="page"><header class="hd slim"><div class="grid"></div><div class="top"><h1>'+esc(b.name)+'</h1><span class="pg">'+esc(b.title)+'</span></div></header>'+
-   '<div class="main" style="grid-column:1/-1;padding-right:13mm">'+(mid<cos.length?'<section><h2>Experience (continued)</h2><div class="tl">'+cos.slice(mid).map(coHtml).join('')+'</div></section>':'')+'<section><h2>Projects</h2><div class="pj">'+projects+'</div></section></div>'+foot(2)+'</div>';}
+   '<div class="page"><div class="strip" aria-hidden="true"></div>'+
+   '<div class="main" style="grid-column:1/-1;padding-top:9mm;padding-right:13mm">'+(mid<cos.length?'<section><h2>Experience (continued)</h2><div class="tl">'+cos.slice(mid).map(coHtml).join('')+'</div></section>':'')+'<section><h2>Projects</h2><div class="pj">'+projects+'</div></section></div>'+foot(2)+'</div>';}
   // Put as many companies on page 1 as fit; the rest continue on page 2.
   var p1=function(){var p=document.querySelector('.page');return p.scrollHeight<=p.clientHeight+1};
   for(var mid=cos.length;mid>1;mid--){build(mid);if(p1())break}

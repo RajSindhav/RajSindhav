@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
-const { renderResume, inputsHash, sha, pdfPath, stampPath } = require('../tools/render-resume.js');
+const { renderResume, inputsHash, sha, pdfPath, previewPaths, stampPath } = require('../tools/render-resume.js');
 
 const root = path.join(__dirname, '..');
 const docs = path.join(root, 'docs');
@@ -123,7 +123,8 @@ test('in-page links and local files resolve', async () => {
   assert.ok(fs.existsSync(ogFile), `og:image file ${og}`);
   assert.ok(fs.statSync(ogFile).size < 300 * 1024, 'og:image under 300 KB (WhatsApp limit)');
   for (const h of await page.$$eval('a[target=_blank]', (as) => as.map((a) => [a.href, a.rel]))) {
-    assert.match(h[0], /^https:\/\//, `external link ${h[0]}`);
+    if (h[0].startsWith('file:')) assert.ok(fs.existsSync(new URL(h[0])), `new-tab link to a missing file ${h[0]}`);
+    else assert.match(h[0], /^https:\/\//, `external link ${h[0]}`);
     assert.match(h[1], /noopener/, `rel on ${h[0]}`);
   }
 });
@@ -188,7 +189,9 @@ test('phone menu: Tab moves into the section links, leaving closes it', async ()
 
 test('resume PDF is up to date with resume.json and its template', () => {
   const stamp = Object.fromEntries(fs.readFileSync(stampPath, 'utf8').trim().split('\n').map((l) => l.split(' ')));
-  assert.equal(stamp.pdf, sha(fs.readFileSync(pdfPath)), 'docs/resume.pdf was changed without npm run resume');
+  for (const f of [pdfPath, ...previewPaths]) {
+    assert.equal(stamp[path.basename(f)], sha(fs.readFileSync(f)), `docs/${path.basename(f)} was changed without npm run resume`);
+  }
   assert.equal(stamp.inputs, inputsHash(), 'docs/resume.pdf is out of date: run npm run resume');
 });
 
@@ -220,7 +223,61 @@ test('resume PDF layout fits two pages and includes everything', async () => {
   await pdfPage.close();
 });
 
-test('download button points at the resume PDF', async () => {
-  const href = await page.getAttribute('a[download]', 'href');
-  assert.ok(fs.existsSync(path.join(docs, href)), `missing ${href}`);
+async function checkPreview(p, label, requested) {
+  const btn = p.locator('#cv');
+  assert.equal(await btn.getAttribute('href'), 'resume.pdf', `${label}: without JavaScript the button opens the PDF`);
+  // The page images are only fetched once the preview opens
+  assert.deepEqual(requested.filter((u) => /resume-\d\.jpg/.test(u)), [], `${label}: images load before opening`);
+  await btn.click();
+  const d = p.locator('#cvd');
+  assert.ok(await d.evaluate((el) => el.open), `${label}: preview opens`);
+  // Both page images load and fit inside the window, with no sideways scroll
+  await p.waitForFunction(() => [...document.querySelectorAll('#cvd img')].every((i) => i.complete && i.naturalWidth > 0));
+  const box = await d.evaluate((el) => {
+    const r = el.getBoundingClientRect(), b = el.querySelector('.cvb');
+    const h = el.querySelector('.cvh'), on = (q) => { const x = el.querySelector(q).getBoundingClientRect(); return x.left >= 0 && x.right <= innerWidth + 1; };
+    return { fits: r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 && Math.abs(r.left - (innerWidth - r.right)) < 2,
+      sideways: b.scrollWidth > b.clientWidth + 1 || h.scrollWidth > h.clientWidth + 1 || !on('a[download]') || !on('[data-close]'),
+      imgs: [...el.querySelectorAll('img')].map((i) => i.getBoundingClientRect().width) };
+  });
+  assert.ok(box.fits && !box.sideways, `${label}: preview fits the screen ${JSON.stringify(box)}`);
+  assert.ok(box.imgs.every((w) => w > 250), `${label}: pages are readable sizes ${box.imgs}`);
+  // Each page opens the PDF itself (full size, zoomable) in a new tab
+  const pages = d.locator('.cvb a');
+  assert.equal(await pages.count(), 2, `${label}: two page links`);
+  for (const a of await pages.all()) assert.equal(await a.getAttribute('href'), 'resume.pdf', `${label}: page opens the PDF`);
+  assert.equal(await d.locator('.cvb').getAttribute('role'), 'region', `${label}: scroll area is a named region`);
+  const dl = d.locator('a[download]');
+  assert.ok(await dl.isVisible(), `${label}: download button visible`);
+  assert.ok(fs.existsSync(path.join(docs, await dl.getAttribute('href'))), `${label}: download target exists`);
+  // Clicking starts a download (browsers apply the file name only over http(s), not file://)
+  assert.equal(await dl.getAttribute('download'), 'Raj-Sindhav-Resume.pdf', `${label}: file name`);
+  await Promise.all([p.waitForEvent('download'), dl.click()]);
+  // Escape closes and focus returns to the button; the close button and backdrop also close it
+  await p.keyboard.press('Escape');
+  assert.ok(!(await d.evaluate((el) => el.open)), `${label}: Escape closes`);
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'cv', `${label}: focus returns to the button`);
+  await btn.click(); await d.locator('[data-close]').click();
+  assert.ok(!(await d.evaluate((el) => el.open)), `${label}: close button closes`);
+  await btn.click(); await p.mouse.click(3, 3);
+  assert.ok(!(await d.evaluate((el) => el.open)) || label !== 'desktop', `${label}: clicking outside closes`);
+  if (await d.evaluate((el) => el.open)) await p.keyboard.press('Escape');
+  // Ctrl/Cmd-click keeps normal link behaviour: the PDF opens in a new tab, no preview
+  const [tab] = await Promise.all([p.context().waitForEvent('page'), btn.click({ modifiers: [process.platform === 'darwin' ? 'Meta' : 'Control'] })]);
+  assert.ok(!(await d.evaluate((el) => el.open)), `${label}: modifier click does not open the preview`);
+  await tab.close();
+}
+
+test('resume preview opens, shows both pages and downloads the PDF', async () => {
+  for (const [label, viewport] of [['desktop', { width: 1280, height: 800 }], ['phone', { width: 375, height: 700 }], ['small phone', { width: 320, height: 640 }]]) {
+    const p = await browser.newPage({ viewport, acceptDownloads: true });
+    await p.route(/^https?:/, (r) => r.abort());
+    const requested = [];
+    p.on('request', (q) => requested.push(q.url()));
+    await p.goto(pageUrl);
+    await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await p.waitForTimeout(200);
+    await checkPreview(p, label, requested);
+    await p.close();
+  }
 });

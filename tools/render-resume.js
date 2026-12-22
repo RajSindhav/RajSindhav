@@ -1,4 +1,5 @@
-// Renders tools/resume.html, filled from docs/src/data/resume.json, to docs/resume.pdf (A4, 2 pages).
+// Renders tools/resume.html, filled from docs/src/data/resume.json, to docs/resume.pdf (A4, 2 pages)
+// and to docs/resume-1.jpg and resume-2.jpg, the page images in the site's preview window.
 // Run after editing resume.json or the template: npm run resume
 const { chromium } = require('playwright');
 const path = require('path');
@@ -8,7 +9,9 @@ const fs = require('fs');
 const root = path.join(__dirname, '..');
 const jsonPath = path.join(root, 'docs', 'src', 'data', 'resume.json');
 const pdfPath = path.join(root, 'docs', 'resume.pdf');
-// Records which inputs the committed PDF was built from, and the PDF's own checksum.
+// Page images for the site's preview window (browsers on phones cannot show a PDF inside a page).
+const previewPaths = [1, 2].map((n) => path.join(root, 'docs', `resume-${n}.jpg`));
+// Records which inputs the committed files were built from, and each output file's checksum.
 const stampPath = path.join(__dirname, 'resume.stamp');
 const resume = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
 
@@ -20,7 +23,7 @@ function inputsHash() {
 }
 
 async function renderResume(browser) {
-  const page = await browser.newPage();
+  const page = await browser.newPage({ deviceScaleFactor: 2 });
   await page.goto('file://' + path.join(__dirname, 'resume.html'));
   // Load every font before laying out: the page split is measured during render(), and measuring
   // while fonts are still loading uses the machine's fallback font, which differs between machines.
@@ -39,7 +42,7 @@ async function renderResume(browser) {
   return { page, overflow, overflowPx, layout, fontsOk };
 }
 
-module.exports = { renderResume, inputsHash, sha, pdfPath, stampPath };
+module.exports = { renderResume, inputsHash, sha, pdfPath, previewPaths, stampPath };
 
 if (require.main === module) {
   (async () => {
@@ -54,8 +57,13 @@ if (require.main === module) {
       process.exitCode = 1;
     } else {
       await page.pdf({ path: pdfPath, preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
-      fs.writeFileSync(stampPath, `inputs ${inputsHash()}\npdf ${sha(fs.readFileSync(pdfPath))}\n`);
-      console.log('docs/resume.pdf written');
+      const pages = page.locator('.page');
+      for (let i = 0; i < previewPaths.length; i++) {
+        await pages.nth(i).screenshot({ path: previewPaths[i], type: 'jpeg', quality: 72 });
+      }
+      const outputs = [pdfPath, ...previewPaths].map((f) => `${path.basename(f)} ${sha(fs.readFileSync(f))}`);
+      fs.writeFileSync(stampPath, [`inputs ${inputsHash()}`, ...outputs].join('\n') + '\n');
+      console.log('docs/resume.pdf and its preview images written');
     }
     await browser.close();
   })();
