@@ -248,16 +248,26 @@ footer{border-top:1px solid var(--line);color:var(--mut);padding:26px 0 calc(26p
 @media(min-width:1000px){.hero .wrap{grid-template-columns:1.1fr .9fr}h1{font-size:clamp(3.6rem,7.4vw,6.6rem)}}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.bc:nth-child(n),.p,.p.w2{grid-column:span 6}}
 @media(min-width:640px) and (max-width:900px){.p,.p.w2{grid-column:span 3}}
+@media(max-width:400px){.vc{display:none!important}}
 @media(max-width:560px){.cd{margin-left:0;text-align:left;justify-items:start;width:100%}.nav{padding-left:18px}.nav nav{min-width:0}.js .menu{display:inline-flex;margin-left:auto}.js .nav nav{display:none}.js .nav.open nav{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:8px;border-radius:22px;background:#0e101c;border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.5)}.js .nav.open nav a{padding:12px 16px;font-size:1rem}.btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.strip{white-space:normal}.strip div{flex-wrap:wrap}}
 @media print{
-.aurora,.grid,.progress,.nav,.strip,.cta,.steps::after{display:none}
-.pl{color:#000;border:0}.pl::after{content:" (" attr(href) ")";font-weight:400}
+.aurora,.grid,.progress,.nav,.strip,.hero .cta,.steps::after{display:none}
 body{background:#fff;color:#000;font-size:10.5pt}.grad{background:none;-webkit-text-fill-color:#000;color:#000}
 .gl,.cb{background:#fff!important;border:1px solid #bbb;box-shadow:none}.gl::after{display:none}
-.lede,.sub,.pb p,.bc p,.job ul,.job time,.job .at,.stat span,.e .s,.note,.chips span,.steps p,.quote,.pt span{color:#222}
+.title,.lede,.sub,.kick,.pb p,.bc p,.ico,.logo b,.cn p,.cs,.cd,.rd,.role ul,.rh time,.rt span,.stat span,.fact small,.e .s,.note,.grp small,.chips span,.loop h3,.steps p,.quote,.pt span,.ps,.up,.tag,footer{color:#222}
+.rt span,.pt span,.chips span,.ps,.up,.tag,.logo,.ico{background:#fff;border:1px solid #bbb;box-shadow:none}
+.pl{color:#000;border:0}.pl::after{content:" (" attr(href) ")";font-weight:400}
+#contact .cta{display:block;margin-top:8px}#contact .cta .btn{display:block;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;color:#000;font-weight:400;text-align:left}
+#contact .cta a[target]::after{content:": " attr(href)}
 section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:none}.pj,.bento{display:block}.gl{margin-bottom:8px;break-inside:avoid}
-.chips span{background:#fff;border-color:#bbb}.pill{border-color:#bbb;color:#000}.js .rv{opacity:1;transform:none}
+.pill{border-color:#bbb;color:#000}.js .rv{opacity:1;transform:none}
+.steps b,.bc .ico,.note b{color:#222;background:#fff!important;border:1px solid #bbb}
+.loop,.quote,.bc .ico,.facts,.strip{display:none}
+body{font-size:9.5pt;line-height:1.45}h1{font-size:24pt}h1 span{display:inline}h1 span+span::before{content:" "}h2{font-size:15pt;max-width:none}h3{font-size:11.5pt}.head{margin-bottom:8px}section{padding:10px 0}
+.hero{padding:8px 0}.hero .wrap{display:block}.stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.stat{padding:8px}
+.bento,.pj{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bento .bc:nth-child(n),.pj .p,.pj .p.w2,.pj .p.row{grid-column:auto;display:block}.pb{padding:10px 12px}.co{padding:12px 14px 4px}.gl{margin-bottom:6px}
+.gl.co{break-inside:auto}.ch,.role{break-inside:avoid}.head,.ch{break-after:avoid}.head{break-inside:avoid}#experience{break-before:page}
 }
 </style>
 </head>
@@ -268,8 +278,8 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 
 <div class="nav">
 <a class="brand" href="#top">Raj Sindhav</a>
-<nav id="sections" aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sections"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav id="sections" aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <a class="hire" href="mailto:rajsindhav77@gmail.com">Hire me</a>
 </div>
 
@@ -282,6 +292,7 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 <div class="cta">
 <a class="btn main" href="mailto:rajsindhav77@gmail.com">Email me →</a>
 <a class="btn" href="https://www.linkedin.com/in/rajsindhav" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a class="btn" href="https://github.com/RajSindhav" target="_blank" rel="noopener noreferrer">GitHub</a>
 <a class="btn" href="tel:+919825253982">Call</a>
 <button class="btn" type="button" onclick="window.print()">Save resume as PDF</button>
 </div>
@@ -300,7 +311,7 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 <div class="wrap st">
 <div class="stats">
 <div class="gl stat rv"><b class="grad" data-n="6" data-s="+">6+</b><span>Years in QA</span></div>
-<div class="gl stat rv"><b class="grad" data-n="8">8</b><span>Roles held</span></div>
+<div class="gl stat rv"><b class="grad" data-n="9">9</b><span>Roles held</span></div>
 <div class="gl stat rv"><b class="grad" data-n="6">6</b><span>Projects</span></div>
 <div class="gl stat rv"><b class="grad">ISTQB</b><span>Foundation Level certified</span></div>
 </div>
@@ -325,14 +336,19 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 <div class="facts">
 <div class="gl fact rv"><small>DOMAIN</small>Healthcare IT (EMR software), agri-tech and hardware startups</div>
 <div class="gl fact rv"><small>EDUCATION</small>B.Tech, Electronics and Communication Engineering</div>
-<div class="gl fact rv"><small>BASE</small>Ahmedabad, Gujarat, India (currently remote)</div>
+<div class="gl fact rv"><small>BASE</small>Adipur, Kutch, Gujarat, India (working remotely)</div>
 </div>
 <p class="quote rv">“AI isn’t replacing testers; it’s empowering those who use it to deliver higher quality software, faster.”</p>
 </div></section>
 
 <section id="experience"><div class="wrap">
-<div class="head rv"><div class="kick">EXPERIENCE</div><h2>Five companies, one habit: find it before users do.</h2></div>
+<div class="head rv"><div class="kick">EXPERIENCE</div><h2>Six companies, one habit: find it before users do.</h2></div>
 <div class="tl">
+
+<div class="cw cur rv"><article class="gl co">
+<header class="ch"><span class="logo"><b>SI</b></span><div class="cn"><h3>ShivBit Infotech</h3><p>Adipur, Kutch, India</p><p class="cs">IT services · Websites, app testing and approval-gated AI</p></div><div class="cd">Dec 2026 – Present<span class="tag">CURRENT</span></div></header>
+<div class="roles"><div class="role"><div class="rh"><h4>Founder</h4></div><p class="rd">Started alongside my full-time QA role at eClinicalWorks.</p><ul><li>Founded an IT services company that builds mobile-first websites and online stores, tests apps and adds AI helpers that ask before acting.</li><li>Built its Command Centre, where any AI agent action beyond drafting waits for my signed approval before it runs.</li></ul><div class="rt"><span>Founder</span><span>Cloudflare Workers</span><span>AI agents</span><span>QA</span></div></div></div>
+</article></div>
 
 <div class="cw cur rv"><article class="gl co">
 <header class="ch"><span class="logo"><b>eC</b></span><div class="cn"><h3>eClinicalWorks</h3><p>Ahmedabad, India (WFH)</p><p class="cs">Healthcare IT · Electronic health record (EHR) software</p></div><div class="cd">Apr 2023 – Present<span class="tag">CURRENT</span></div></header>
@@ -351,7 +367,7 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 
 <div class="cw rv"><article class="gl co">
 <header class="ch"><span class="logo"><b>CR</b></span><div class="cn"><h3>CRBtech</h3><p>CRB Tech Solutions Pvt. Ltd · Ahmedabad, India</p><p class="cs">Training and career development company</p></div><div class="cd">Nov 2019 – Feb 2020</div></header>
-<div class="roles"><div class="role"><div class="rh"><h4>Quality Assurance Engineer</h4></div><p class="rd">Corporate training in software quality assurance, taken straight after finishing my engineering degree.</p><ul><li>Built the QA foundation that led into my first testing role at StayinFront.</li></ul><div class="rt"><span>QA fundamentals</span><span>Corporate training</span></div></div></div>
+<div class="roles"><div class="role"><div class="rh"><h4>Quality Assurance Engineer</h4></div><p class="rd">Corporate training in software quality assurance, taken during the final months of my engineering degree.</p><ul><li>Built the QA foundation that led into my first testing role at StayinFront.</li></ul><div class="rt"><span>QA fundamentals</span><span>Corporate training</span></div></div></div>
 </article></div>
 
 <div class="cw rv"><article class="gl co">
@@ -366,28 +382,28 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 <div class="head rv"><div class="kick">PROJECTS</div><h2>Things I’ve built and evaluated.</h2></div>
 <div class="pj">
 
-<article class="gl p w2 rv"><div class="viz" style="--h:265"><em>Offline AI agent</em><div class="vc"><span>Llama-3-8B</span><span>Whisper</span></div>
+<article class="gl p w2 rv"><div class="viz" style="--h:265"><em>Voice agent</em><div class="vc"><span>Llama 3.1</span><span>faster-whisper</span></div>
 <div class="vd"><div class="wave"><i style="--s:22px"></i><i style="--s:46px"></i><i style="--s:70px"></i><i style="--s:34px"></i><i style="--s:84px"></i><i style="--s:52px"></i><i style="--s:28px"></i><i style="--s:64px"></i><i style="--s:78px"></i><i style="--s:40px"></i><i style="--s:24px"></i><i style="--s:58px"></i><i style="--s:72px"></i><i style="--s:36px"></i><i style="--s:50px"></i><i style="--s:26px"></i></div><div class="chat"><div class="bub"><s style="width:92%"></s><s style="width:58%"></s></div><div class="bub r"><s style="width:95%"></s><s style="width:80%"></s><s style="width:46%"></s></div></div></div></div>
-<div class="pb"><span class="ps">In progress</span><h3>VEDA, a local-first AI agent</h3><p>A local-first AI assistant that runs entirely offline, built with Python and locally deployed LLMs (e.g. Llama-3-8B). Features local speech-to-text (Whisper), task automation and locally indexed knowledge bases.</p><div class="pt"><span>Python</span><span>Local LLMs (Llama-3)</span><span>Whisper</span><span>Automation</span></div></div></article>
+<div class="pb"><span class="ps">In progress</span><h3>VEDA, a local-first AI agent</h3><p>A voice assistant I'm building to run offline on my Windows laptop. Llama 3.1 runs locally through Ollama, faster-whisper turns my speech into text, and it can open apps, set the volume, lock the screen and remember facts in a local file.</p><div class="pt"><span>Python</span><span>Ollama (Llama 3.1)</span><span>faster-whisper</span><span>React</span></div></div></article>
 
 <article class="gl p w2 rv"><div class="viz" style="--h:190"><em>Model evaluation</em><div class="vc"><span>Model A</span><span class="o">Model B</span></div>
 <div class="mt"><div class="mr"><span>accuracy</span><div><u style="--w:46%"></u><u class="o" style="--w:88%"></u></div><b>✓</b></div><div class="mr"><span>latency</span><div><u style="--w:34%"></u><u class="o" style="--w:72%"></u></div><b>✓</b></div><div class="mr"><span>memory</span><div><u style="--w:52%"></u><u class="o" style="--w:68%"></u></div><b>✓</b></div></div><span class="cap">illustrative</span></div>
 <div class="pb"><h3>Testing local AI systems</h3><p>I compare models on the same tasks and check their answers against independent tests. I track failures alongside response time and memory use so a faster model has to prove its accuracy too.</p><div class="pt"><span>AI engineering</span><span>QA</span></div></div></article>
 
-<article class="gl p rv"><div class="viz" style="--h:320"><em>Delivery tooling</em>
-<div class="fl"><div class="nd"><i>1</i>Task proposed</div><span class="ar">→</span><div class="nd"><i>2</i>Approval signed</div><span class="ar">→</span><div class="nd"><i>✓</i>Result inspected</div></div></div>
-<div class="pb"><h3>ShivBit Infotech</h3><p>As founder, I design tools for managing software delivery. Our internal Command Center lets me review a proposed task, sign an approval and inspect the result before accepting it.</p><div class="pt"><span>Entrepreneurship</span><span>Product design</span></div><a class="pl" href="https://shivbit-infotech.rajsindhav77.workers.dev" target="_blank" rel="noopener noreferrer">Visit ShivBit Infotech ↗</a></div></article>
+<article class="gl p rv"><div class="viz" style="--h:320"><em>Approval-gated agents</em>
+<div class="fl"><div class="nd"><i>1</i>Task proposed</div><span class="ar">→</span><div class="nd"><i>2</i>Approval signed</div><span class="ar">→</span><div class="nd"><i>✓</i>Action runs</div></div></div>
+<div class="pb"><h3>ShivBit Infotech</h3><p>I founded ShivBit Infotech in Adipur to build mobile-first websites, test apps and add AI helpers that ask before acting. Its Command Centre makes any agent action beyond drafting (sending, deploying, spending) wait for my approval, signed with my founder key.</p><div class="pt"><span>Cloudflare Workers</span><span>TypeScript</span><span>AI agents</span><span>QA testing</span></div><a class="pl" href="https://shivbit-infotech.rajsindhav77.workers.dev" target="_blank" rel="noopener noreferrer">Visit ShivBit Infotech ↗</a></div></article>
 
-<article class="gl p rv"><div class="viz" style="--h:160"><em>Self-hosted</em><div class="vc"><span>Docker</span><span>Budibase</span></div>
-<div class="kb"><div class="kc"><small>To do</small><s style="--k:#f472b6"></s><s class="t" style="--k:#f472b6"></s></div><div class="kc"><small>In progress</small><s class="t" style="--k:#fbbf24"></s></div><div class="kc"><small>Done</small><s style="--k:#34d399"></s><s style="--k:#34d399"></s><s style="--k:#34d399"></s></div></div></div>
-<div class="pb"><span class="ps">In progress</span><h3>MANTRA Dashboard</h3><p>A self-hosted productivity and task management dashboard, being built on Budibase and deployed with Docker, with custom workflows, API integrations and self-hosted data storage.</p><div class="pt"><span>Docker</span><span>Budibase</span><span>Self-hosted</span></div></div></article>
+<article class="gl p rv"><div class="viz" style="--h:160"><em>Dashboard</em><div class="vc"><span>Next.js</span><span>Prisma</span></div>
+<div class="kb"><div class="kc"><small>Ready</small><s style="--k:#f472b6"></s><s class="t" style="--k:#f472b6"></s></div><div class="kc"><small>Execution</small><s class="t" style="--k:#fbbf24"></s></div><div class="kc"><small>Completed</small><s style="--k:#34d399"></s><s style="--k:#34d399"></s><s style="--k:#34d399"></s></div></div></div>
+<div class="pb"><span class="ps">In progress</span><h3>MantraOS</h3><p>My personal dashboard, still being built: a Next.js app with a SQLite database behind a login. It has a drag-and-drop task board, plus sections for AI projects, family finances, content planning and Hinduism study.</p><div class="pt"><span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>SQLite</span></div></div></article>
 
-<article class="gl p rv"><div class="viz" style="--h:30"><em>Hardware verification</em><div class="vc"><span>KiCad</span></div><svg class="pcb" viewBox="0 0 260 110" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="96" y="24" width="68" height="62" rx="9" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-opacity=".6"/><text x="130" y="60" text-anchor="middle" font-size="11" fill="#fff" font-family="monospace">Verilog</text><path d="M96 40H62V18H20" stroke="#67e8f9" stroke-width="2"/><circle cx="20" cy="18" r="4" fill="#67e8f9"/><path d="M96 56H30" stroke="#fbbf24" stroke-width="2"/><circle cx="30" cy="56" r="4" fill="#fbbf24"/><path d="M96 72H70V94H24" stroke="#67e8f9" stroke-width="2"/><circle cx="24" cy="94" r="4" fill="#67e8f9"/><path d="M164 40H198V18H240" stroke="#fbbf24" stroke-width="2"/><circle cx="240" cy="18" r="4" fill="#fbbf24"/><path d="M164 56H230" stroke="#67e8f9" stroke-width="2"/><circle cx="230" cy="56" r="4" fill="#67e8f9"/><path d="M164 72H190V94H236" stroke="#fbbf24" stroke-width="2"/><circle cx="236" cy="94" r="4" fill="#fbbf24"/></svg></div>
-<div class="pb"><h3>NanoVolt Technologies</h3><p>A startup applying 6+ years of software QA practice to hardware verification: engineering logs, PCB prototyping and Verilog simulation.</p><div class="pt"><span>Verilog</span><span>PCB design (KiCad)</span><span>Hardware verification</span></div><a class="pl" href="https://nanovolt-tech.rajsindhav77.workers.dev" target="_blank" rel="noopener noreferrer">Visit NanoVolt ↗</a></div></article>
+<article class="gl p rv"><div class="viz" style="--h:30"><em>PCB test fixture</em><div class="vc"><span>KiCad</span></div><svg class="pcb" viewBox="0 0 260 110" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="96" y="24" width="68" height="62" rx="9" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-opacity=".6"/><text x="130" y="60" text-anchor="middle" font-size="9.5" fill="#fff" font-family="monospace">NV-01 Lite</text><path d="M96 40H62V18H20" stroke="#67e8f9" stroke-width="2"/><circle cx="20" cy="18" r="4" fill="#67e8f9"/><path d="M96 56H30" stroke="#fbbf24" stroke-width="2"/><circle cx="30" cy="56" r="4" fill="#fbbf24"/><path d="M96 72H70V94H24" stroke="#67e8f9" stroke-width="2"/><circle cx="24" cy="94" r="4" fill="#67e8f9"/><path d="M164 40H198V18H240" stroke="#fbbf24" stroke-width="2"/><circle cx="240" cy="18" r="4" fill="#fbbf24"/><path d="M164 56H230" stroke="#67e8f9" stroke-width="2"/><circle cx="230" cy="56" r="4" fill="#67e8f9"/><path d="M164 72H190V94H236" stroke="#fbbf24" stroke-width="2"/><circle cx="236" cy="94" r="4" fill="#fbbf24"/></svg></div>
+<div class="pb"><h3>NanoVolt Technologies</h3><p>My electronics startup for PCB test fixtures. I designed the NV-01 Lite, a 4-pin continuity test fixture, in KiCad (layout, Gerbers and a draft BOM done; design checks and fabrication still to come), and built the live website and RFQ portal on Cloudflare Workers with a D1 database.</p><div class="pt"><span>KiCad</span><span>PCB test fixtures</span><span>Cloudflare Workers</span><span>Hono + D1</span></div><a class="pl" href="https://nanovolt-tech.rajsindhav77.workers.dev" target="_blank" rel="noopener noreferrer">Visit NanoVolt ↗</a></div></article>
 
-<article class="gl p row rv"><div class="viz" style="--h:140"><em>Farm operations</em><div class="vc"><span>1100 poles</span><span>8 bigha</span></div>
-<div class="fm"><div class="poles"></div><div class="yb"><i style="--s:30px"></i><i style="--s:52px"></i><i style="--s:40px"></i><i style="--s:70px"></i><i style="--s:58px"></i><i style="--s:80px"></i><i style="--s:46px"></i><i style="--s:64px"></i></div></div></div>
-<div class="pb"><span class="ps">In progress</span><h3>Dragon Fruit Farm App</h3><p>A JavaScript web app for running an 8-bigha, 1100-pole commercial dragon fruit farm: harvest yield per pole, operational logs, inventory and direct-to-consumer sales.</p><div class="pt"><span>JavaScript</span><span>Agri-tech</span><span>Business operations</span></div></div></article>
+<article class="gl p row rv"><div class="viz" style="--h:140"><em>Farm online store</em><div class="vc"><span>Razorpay</span><span>FastAPI</span></div>
+<div class="fl"><div class="nd"><i>1</i>Cart</div><span class="ar">→</span><div class="nd"><i>2</i>Razorpay checkout</div><span class="ar">→</span><div class="nd"><i>✓</i>Order placed</div></div></div>
+<div class="pb"><span class="ps">In progress</span><h3>Dragon Fruit Farm Store</h3><p>I'm building the online shop for our dragon fruit farm near Gandhidham, Kutch. It's a React and FastAPI store with product sizes, cart, wishlist, Razorpay checkout and an admin panel for orders and low-stock alerts. It isn't deployed yet.</p><div class="pt"><span>React</span><span>FastAPI</span><span>MongoDB</span><span>E-commerce</span></div></div></article>
 
 </div>
 </div></section>
@@ -427,7 +443,7 @@ section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:non
 </div>
 </div></section>
 </main>
-<footer><div class="wrap">© Raj Sindhav · Ahmedabad, Gujarat, India</div></footer>
+<footer><div class="wrap">© Raj Sindhav · Adipur, Kutch, Gujarat, India</div></footer>
 
 <script>
 (function(){
@@ -440,6 +456,7 @@ mb.addEventListener('click',function(){menu(!nv.classList.contains('open'))});
 nv.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&nv.classList.contains('open')){menu(false);mb.focus()}});
 document.addEventListener('click',function(e){if(!nv.contains(e.target))menu(false)});
+nv.addEventListener('focusout',function(e){if(e.relatedTarget&&!nv.contains(e.relatedTarget))menu(false)});
 // Scroll reveal
 var rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window&&!still){
