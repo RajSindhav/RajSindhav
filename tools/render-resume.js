@@ -22,15 +22,21 @@ function inputsHash() {
 async function renderResume(browser) {
   const page = await browser.newPage();
   await page.goto('file://' + path.join(__dirname, 'resume.html'));
-  await page.evaluate(() => document.fonts.ready);
+  // Load every font before laying out: the page split is measured during render(), and measuring
+  // while fonts are still loading uses the machine's fallback font, which differs between machines.
+  await page.evaluate(() => Promise.all([...document.fonts].map((f) => f.load())));
+  const fontsLoadedFirst = await page.evaluate(() => [...document.fonts].every((f) => f.status === 'loaded'));
   await page.evaluate((r) => window.render(r), resume);
   await page.evaluate(() => document.fonts.ready);
   const fontsOk = await page.evaluate(() =>
     ['400 10pt Inter', '700 10pt Inter', '800 10pt Inter', '500 10pt "JetBrains Mono"'].every((f) => document.fonts.check(f))
-    && [...document.fonts].every((f) => f.status !== 'error'));
+    && [...document.fonts].every((f) => f.status !== 'error')) && fontsLoadedFirst;
   const overflowPx = await page.$$eval('.page', (ps) => ps.map((p) => Math.max(0, p.scrollHeight - p.clientHeight)));
   const overflow = overflowPx.map((px) => px > 1);
-  return { page, overflow, overflowPx, fontsOk };
+  // For failure messages: how tall each column's content is against the space it has.
+  const layout = await page.$$eval('.page', (ps) => ps.map((p, i) => `page ${i + 1}: ` + [...p.querySelectorAll('.main,.side')]
+    .map((c) => `${c.className} ${c.scrollHeight}/${c.clientHeight}px, ${c.querySelectorAll('.co').length} companies`).join('; ')).join(' | '));
+  return { page, overflow, overflowPx, layout, fontsOk };
 }
 
 module.exports = { renderResume, inputsHash, sha, pdfPath, stampPath };

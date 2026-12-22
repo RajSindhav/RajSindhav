@@ -193,9 +193,15 @@ test('resume PDF is up to date with resume.json and its template', () => {
 });
 
 test('resume PDF layout fits two pages and includes everything', async () => {
-  const { page: pdfPage, overflow, overflowPx, fontsOk } = await renderResume(browser);
+  const { page: pdfPage, overflow, overflowPx, layout, fontsOk } = await renderResume(browser);
   assert.ok(fontsOk, 'resume fonts did not load');
-  assert.deepEqual(overflow, [false, false], `a page overflows by ${overflowPx.join(' / ')}px: shorten text in resume.json`);
+  // Every character must come from the bundled Latin fonts: anything else falls back to the
+  // machine's own fonts, so the layout (and whether it fits) would differ between machines.
+  const latin = (c) => { const n = c.codePointAt(0); return n <= 0xff || (n >= 0x2000 && n <= 0x206f) || [0x20ac, 0x2122, 0x2191, 0x2193, 0x2212].includes(n); };
+  const shown = await pdfPage.evaluate(() => document.body.innerText + [...document.querySelectorAll('*')]
+    .map((e) => getComputedStyle(e, '::before').content + getComputedStyle(e, '::after').content).join(''));
+  assert.deepEqual([...new Set(shown)].filter((c) => !latin(c)), [], 'characters missing from the bundled fonts');
+  assert.deepEqual(overflow, [false, false], `a page overflows by ${overflowPx.join(' / ')}px (${layout}): shorten text in resume.json`);
   const text = norm(await pdfPage.innerText('body'));
   const has = (s, what) => assert.ok(text.includes(norm(s)), `${what}: ${s}`);
   const b = resume.basics;
