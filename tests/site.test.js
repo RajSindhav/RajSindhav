@@ -133,12 +133,52 @@ test('README matches resume.json', () => {
   }
 });
 
+test('search data: structured profile and sitemap match resume.json', async () => {
+  const blocks = await page.$$eval('script[type="application/ld+json"]', (els) => els.map((e) => e.textContent));
+  assert.equal(blocks.length, 1, 'one JSON-LD block');
+  const ld = JSON.parse(blocks[0]);
+  assert.equal(ld['@type'], 'Person');
+  assert.equal(ld.name, resume.basics.name);
+  assert.equal(ld.url, SITE);
+  assert.equal(ld.email, 'mailto:' + resume.basics.email);
+  for (const l of resume.basics.links.filter((l) => l !== SITE)) assert.ok(ld.sameAs.includes(l), 'sameAs has ' + l);
+  const works = [].concat(ld.worksFor);
+  const current = [...new Set(resume.experience.filter((e) => /Present$/.test(e.dates)).map((e) => e.company))];
+  assert.deepEqual(works.map((o) => o.name).sort(), current.sort(), 'worksFor lists every current employer');
+  assert.equal(works.find((o) => o.url).url, resume.experience.find((e) => e.url).url);
+  assert.ok(resume.basics.location.startsWith(ld.address.addressLocality), 'address matches location');
+  assert.equal(ld.alumniOf.name, resume.education[0].institution);
+  assert.ok(resume.certifications.some((c) => c.startsWith('ISTQB Foundation Level')) && /ISTQB.*Foundation Level/.test(ld.hasCredential.name));
+  const sitemap = fs.readFileSync(path.join(docs, 'sitemap.xml'), 'utf8');
+  for (const loc of sitemap.match(/<loc>[^<]+<\/loc>/g).map((m) => m.slice(5, -6))) {
+    assert.ok(loc.startsWith(SITE), loc + ' is under the site');
+    assert.ok(fs.existsSync(path.join(docs, loc.slice(SITE.length) || 'index.html')), loc + ' exists in docs/');
+  }
+});
+
+test('404 page links back to the site and is not indexed', async () => {
+  const html = fs.readFileSync(path.join(docs, '404.html'), 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  const base = new URL(SITE).pathname;
+  const hrefs = [...html.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
+  assert.ok(hrefs.includes(base), 'links to ' + base);
+  for (const h of hrefs) assert.ok(fs.existsSync(path.join(docs, h.slice(base.length) || 'index.html')), h + ' exists in docs/');
+  const p = await browser.newPage({ viewport: { width: 375, height: 700 } });
+  const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  await p.route(/^https?:/, (r) => r.abort());
+  await p.goto('file://' + path.join(docs, '404.html'));
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 375, 'no sideways scroll on a phone');
+  assert.deepEqual(errs, []);
+  await p.close();
+});
+
 test('in-page links and local files resolve', async () => {
   const anchors = await page.$$eval('a[href^="#"]', (as) => as.map((a) => a.getAttribute('href')));
   for (const a of anchors) assert.ok(await page.$(a), `anchor ${a}`);
   const og = await page.getAttribute('meta[property="og:image"]', 'content');
   assert.ok(og.startsWith(SITE), 'og:image is on the site');
-  const ogFile = path.join(docs, og.slice(SITE.length));
+  const ogFile = path.join(docs, og.slice(SITE.length).split('?')[0]);
   assert.ok(fs.existsSync(ogFile), `og:image file ${og}`);
   assert.ok(fs.statSync(ogFile).size < 300 * 1024, 'og:image under 300 KB (WhatsApp limit)');
   for (const h of await page.$$eval('a[target=_blank]', (as) => as.map((a) => [a.href, a.rel]))) {

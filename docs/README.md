@@ -20,7 +20,7 @@ They fail if the page or README disagrees with the JSON, a link is broken, the p
 
 ## Link preview image
 
-`og.jpg` is the image shown when the site is shared on LinkedIn, WhatsApp and similar apps. Its layout is `tools/og.html` and its title line comes from `src/data/resume.json`. After changing your title or that file, re-render it with `npm run og`.
+`og.jpg` is the image shown when the site is shared on LinkedIn, WhatsApp and similar apps. Its tags use `og.jpg?v=N`; bump N after re-rendering so apps that cached the old picture fetch the new one. Its layout is `tools/og.html` and its title line comes from `src/data/resume.json`. After changing your title or that file, re-render it with `npm run og`.
 
 ## Publishing
 
@@ -33,3 +33,13 @@ Enable GitHub Pages (Settings → Pages) with the source set to the `main` branc
 ## Visitor counts
 
 Visits are counted with Cloudflare Web Analytics, through the script tag at the end of `<head>` in `index.html`. It sets no cookies and stores no personal data, so the site needs no consent banner. To see the numbers, open the Cloudflare dashboard, go to Analytics & Logs, then Web Analytics, and select `rajsindhav.github.io`. It counts page visits, referrers, countries and devices. It can't count clicks, so résumé previews and downloads aren't counted. The token in the tag is public by design.
+
+## Search engines
+
+`index.html` carries a schema.org `Person` block (`<script type="application/ld+json">`) with name, title, location, employer, education, ISTQB certification and LinkedIn/GitHub links, so search engines can show a proper profile result. The checks fail if its name, email, links, current employers, location, college or ISTQB credential drift from `src/data/resume.json`. `sitemap.xml` lists the page and the résumé PDF; update its `lastmod` dates after a big change.
+
+Because the site lives under `/RajSindhav/`, a `robots.txt` here would be ignored (crawlers only read one at the domain root), so there isn't one. To get indexed faster, add the site in Google Search Console as a URL-prefix property for `https://rajsindhav.github.io/RajSindhav/`, then submit `https://rajsindhav.github.io/RajSindhav/sitemap.xml`.
+
+## Not-found page
+
+`404.html` is shown for any mistyped link under the site, in the same blue-to-aurora style, with buttons back to the portfolio and the résumé. Its links use absolute `/RajSindhav/...` paths because GitHub Pages serves it at whatever URL was requested.
