@@ -71,12 +71,14 @@ test('every project and its tags are on the page', async () => {
   const cards = await page.$$eval('#projects article', (as) => as.map((a) => ({
     desc: a.querySelector('.pb p').textContent,
     tags: [...a.querySelectorAll('.pt span')].map((s) => s.textContent),
+    url: a.querySelector('a.pl')?.getAttribute('href'),
   })));
   assert.equal(cards.length, resume.projects.length);
   for (const p of resume.projects) {
     const card = cards.find((c) => norm(c.desc).includes(norm(p.description)));
     assert.ok(card, `project ${p.name}`);
     assert.deepEqual(card.tags, p.tags, `tags for ${p.name}`);
+    assert.equal(card.url, p.url, `link for ${p.name}`);
   }
 });
 

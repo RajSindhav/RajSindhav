@@ -107,7 +107,8 @@
         "Entrepreneurship",
         "Product design"
       ],
-      "description": "As founder, I design tools for managing software delivery. Our internal Command Center lets me review a proposed task, sign an approval and inspect the result before accepting it."
+      "description": "As founder, I design tools for managing software delivery. Our internal Command Center lets me review a proposed task, sign an approval and inspect the result before accepting it.",
+      "url": "https://shivbit-infotech.rajsindhav77.workers.dev"
     },
     {
       "name": "MANTRA Dashboard",
@@ -134,7 +135,8 @@
         "PCB design (KiCad)",
         "Hardware verification"
       ],
-      "description": "Applying 6+ years of software QA practice to hardware verification: engineering logs, PCB prototyping and Verilog simulation."
+      "description": "Applying 6+ years of software QA practice to hardware verification: engineering logs, PCB prototyping and Verilog simulation.",
+      "url": "https://nanovolt-tech.rajsindhav77.workers.dev"
     }
   ],
   "skills": [
