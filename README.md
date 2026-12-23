@@ -15,7 +15,7 @@ I test software with 6+ years of QA experience and build local AI tools. I use L
 ## Projects
 
 - **VEDA** (in progress): offline voice assistant. Llama 3.1 through Ollama, faster-whisper for speech, and local memory. It opens apps, sets the volume and locks the screen.
-- **Testing local AI systems**: I run models on the same tasks and check their answers against independent tests, tracking failures alongside speed and memory use.
+- **Testing local AI systems**: I run models on the same tasks and check their answers against independent tests, tracking failures alongside speed and memory use. [Read the case study](https://rajsindhav.github.io/RajSindhav/local-ai-testing.html)
 - **MantraOS** (in progress): my personal dashboard in Next.js, TypeScript, Prisma and SQLite, with a drag-and-drop task board.
 - **Dragon Fruit Farm Store** (in progress): online shop for our farm near Gandhidham, Kutch. React, FastAPI and MongoDB, with Razorpay checkout and an admin panel.
 - **NanoVolt Technologies**: my electronics startup for PCB test fixtures. The NV-01 Lite is designed in KiCad, with fabrication still to come, and the [website and RFQ portal](https://nanovolt-tech.rajsindhav77.workers.dev) run on Cloudflare Workers and D1.
