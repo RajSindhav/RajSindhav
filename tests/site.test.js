@@ -100,7 +100,8 @@ test('every project and its tags are on the page', async () => {
     const card = cards.find((c) => norm(c.desc).includes(norm(p.description)));
     assert.ok(card, `project ${p.name}`);
     assert.deepEqual(card.tags, p.tags, `tags for ${p.name}`);
-    assert.equal(card.url, p.url, `link for ${p.name}`);
+    // resume.json lists outside links; a link to a page on this site (a case study) is checked separately.
+    assert.equal(/^https?:/.test(card.url || '') ? card.url : undefined, p.url, `link for ${p.name}`);
     assert.equal(card.status, p.status, `status for ${p.name}`);
   }
 });
@@ -154,6 +155,27 @@ test('search data: structured profile and sitemap match resume.json', async () =
     assert.ok(loc.startsWith(SITE), loc + ' is under the site');
     assert.ok(fs.existsSync(path.join(docs, loc.slice(SITE.length) || 'index.html')), loc + ' exists in docs/');
   }
+});
+
+test('case study page: linked, readable on a phone, nothing private', async () => {
+  const file = 'local-ai-testing.html';
+  assert.ok(await page.$(`a[href="${file}"]`), 'linked from the projects section');
+  const html = fs.readFileSync(path.join(docs, file), 'utf8');
+  assert.ok(html.includes(`<link rel="canonical" href="${SITE}${file}">`), 'canonical URL');
+  assert.ok(fs.readFileSync(path.join(docs, 'sitemap.xml'), 'utf8').includes(SITE + file), 'in the sitemap');
+  for (const bad of [/jansetu/i, /LAPTOP-/i, /\\Users\\/i, /127\.0\.0\.1/, /\+91/, /sindhav-group/i]) assert.doesNotMatch(html, bad);
+  const p = await browser.newPage({ viewport: { width: 375, height: 740 } });
+  const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  await p.route(/^https?:/, (r) => r.abort());
+  await p.goto('file://' + path.join(docs, file));
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 375, 'no sideways scroll on a phone');
+  for (const href of await p.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')))) {
+    if (/^(https?:|mailto:)/.test(href)) continue;
+    assert.ok(fs.existsSync(path.join(docs, href.replace(/^\.\//, '').split('#')[0] || 'index.html')), `link ${href}`);
+  }
+  assert.deepEqual(errs, []);
+  await p.close();
 });
 
 test('404 page links back to the site and is not indexed', async () => {

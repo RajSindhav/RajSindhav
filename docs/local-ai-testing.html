@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Testing local AI models on one laptop | Raj Sindhav</title>
+<meta name="description" content="Case study: how I test local language models on one laptop. The model never grades itself; routing, batching and a fixed answer format, with the test's own limits stated.">
+<meta name="author" content="Raj Sindhav">
+<meta name="theme-color" content="#05060b">
+<link rel="canonical" href="https://rajsindhav.github.io/RajSindhav/local-ai-testing.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rajsindhav.github.io/RajSindhav/local-ai-testing.html">
+<meta property="og:title" content="Testing local AI models on one laptop | Raj Sindhav">
+<meta property="og:description" content="The model never grades itself: routing, batching and a fixed answer format, with the test's own limits stated.">
+<meta property="og:image" content="https://rajsindhav.github.io/RajSindhav/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Testing local AI models on one laptop | Raj Sindhav">
+<meta name="twitter:description" content="The model never grades itself: routing, batching and a fixed answer format, with the test's own limits stated.">
+<meta name="twitter:image" content="https://rajsindhav.github.io/RajSindhav/og.jpg?v=2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-size='46' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3ERS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Testing local AI models on one laptop",
+ "datePublished": "2026-12-23",
+ "dateModified": "2026-12-23",
+ "url": "https://rajsindhav.github.io/RajSindhav/local-ai-testing.html",
+ "image": "https://rajsindhav.github.io/RajSindhav/og.jpg?v=2",
+ "author": {"@id": "https://rajsindhav.github.io/RajSindhav/#person", "@type": "Person", "name": "Raj Sindhav", "url": "https://rajsindhav.github.io/RajSindhav/"},
+ "about": ["Local LLMs", "Model evaluation", "AI-assisted testing"]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "73c2bb383db543a9820523e05767bc63", "spa": false}'></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:#05060b;color:#e7eaf3;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:1.0625rem;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.45}
+.sky i:nth-child(1){width:max(46vw,52vh);height:max(46vw,52vh);left:-16vw;top:-20vw;background:#1d3fd8}
+.sky i:nth-child(2){width:max(40vw,46vh);height:max(40vw,46vh);right:-14vw;bottom:-18vw;background:#0d9488}
+a{color:#93c5fd;text-underline-offset:3px}
+a:hover{color:#bfdbfe}
+a:focus-visible{outline:2px solid #67e8f9;outline-offset:3px;border-radius:4px}
+.top{position:sticky;top:0;z-index:5;background:rgba(5,6,11,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.top div{max-width:760px;margin:0 auto;padding:14px max(20px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.95rem}
+.top b{font-weight:700;color:#fff}
+.top a{color:#c3cadb;text-decoration:none;font-weight:600}
+.top a:hover{color:#fff}
+main{max-width:760px;margin:0 auto;padding:56px max(20px,env(safe-area-inset-left)) 40px}
+.kick{font:500 .8rem 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;color:#67e8f9;letter-spacing:.02em}
+h1{margin-top:10px;font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.08;font-weight:800;letter-spacing:-.04em;background:linear-gradient(135deg,#fff 15%,#93c5fd 55%,#6ee7b7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin-top:18px;font-size:1.2rem;color:#c3cadb;line-height:1.6}
+.meta{margin-top:14px;font-size:.92rem;color:#9aa3b8}
+.stats{margin:36px 0 8px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stats div{padding:18px 18px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.stats b{display:block;font-size:clamp(1.5rem,4.6vw,2rem);font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.15}
+.stats span{display:block;margin-top:6px;font-size:.9rem;color:#b4bccd;line-height:1.45}
+h2{margin-top:56px;font-size:clamp(1.45rem,3.8vw,1.8rem);font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.25}
+h3{margin-top:28px;font-size:1.15rem;font-weight:700;color:#fff}
+p{margin-top:16px}
+ul,ol{margin-top:14px;padding-left:1.3em}
+li{margin-top:8px}
+li::marker{color:#67e8f9}
+strong{color:#fff;font-weight:700}
+code{font:500 .88em 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;color:#a5f3fc;background:rgba(103,232,249,.08);padding:.1em .35em;border-radius:6px}
+.tw{margin-top:20px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+th{font-weight:600;color:#9aa3b8;font-size:.85rem;background:rgba(255,255,255,.03)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td .up{color:#6ee7b7;font-weight:700}
+.cap{margin-top:10px;font-size:.88rem;color:#9aa3b8;line-height:1.55}
+.note{margin-top:22px;padding:16px 18px;border-radius:14px;background:rgba(37,99,235,.10);border:1px solid rgba(59,130,246,.28);color:#dbe4f5}
+.note strong{color:#bfdbfe}
+.bar{margin-top:20px;display:grid;gap:10px}
+.bar div{display:grid;grid-template-columns:8.5rem 1fr 5.5rem;gap:12px;align-items:center;font-size:.92rem}
+.bar span{color:#b4bccd}
+.bar i{display:block;height:12px;border-radius:99px;background:linear-gradient(90deg,#2563eb,#34d399);width:var(--w)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+.end{margin-top:64px;padding-top:28px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+.btn:hover{color:#fff;background:rgba(255,255,255,.1)}
+.btn.main{background:linear-gradient(135deg,#1d4ed8,#2563eb);border-color:transparent}
+footer{max-width:760px;margin:0 auto;padding:24px max(20px,env(safe-area-inset-left)) 40px;font-size:.88rem;color:#9aa3b8}
+@media(max-width:520px){.bar div{grid-template-columns:6.2rem 1fr 4.6rem}table{font-size:.88rem}th,td{padding:10px 9px}th.n{white-space:normal}}
+@media(max-width:420px){.stats{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111}.sky,.top{display:none}h1{color:#111;background:none;-webkit-text-fill-color:#111}h2,h3,strong,.stats b,.bar b{color:#111}.lede,.meta,.stats span,th,caption,.bar span{color:#333}a{color:#1d4ed8}.stats div,.tw,.note{background:#fff;border-color:#ccc}.end{display:none}.bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.kick,code,td .up{color:#0e7490;background:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i></div>
+<header class="top"><div><b>Raj Sindhav</b><a href="./#projects">← Back to portfolio</a></div></header>
+<main>
+<article>
+<p class="kick">Case study · AI engineering and QA</p>
+<h1>Testing local AI models on one laptop</h1>
+<p class="lede">I build AI helpers that run on my own machine, so I need to know which model to trust with which job. I set up a test harness where <strong>the model never grades itself</strong>: separate code checks every answer, and I track speed and memory next to accuracy.</p>
+<p class="meta">By Raj Sindhav · December 2026 · Models run locally through Ollama</p>
+
+<div class="stats">
+<div><b>37% less time</b><span>for the coding model at the same pass rate (6 / 8 coding tasks), with about 0.5 GB less GPU memory</span></div>
+<div><b>32.8 s → 15.1 s</b><span>for the same six tasks, just by grouping them by model; all six still passed</span></div>
+<div><b>0 / 8 → 8 / 8</b><span>advice answers passing on an 8-task set after I put the answer format into the prompt (best of three runs)</span></div>
+<div><b>22 / 24</b><span>tasks passed when routed, against 8 / 24 with one model, though many routed wins are true by design (see below)</span></div>
+</div>
+
+<h2>The setup</h2>
+<ul>
+<li><strong>One laptop:</strong> AMD Ryzen 9 8940HX, 23 GB RAM, NVIDIA RTX 5070 Laptop GPU with 8 GB of video memory, Windows 11.</li>
+<li><strong>Two models, served locally by Ollama:</strong> Llama 3.1 (8B), a general model, and Qwen 2.5 Coder (7B), a coding model. A vision model is installed but I haven't tested it, so the system refuses image tasks instead of guessing.</li>
+<li><strong>Plain tools the router can use instead of a model:</strong> Python for arithmetic and a read-only SQLite database for data questions.</li>
+<li><strong>Measurements:</strong> wall-clock time for every answer, how long a model takes to load the first time, and GPU memory in use and temperature read from <code>nvidia-smi</code>.</li>
+</ul>
+
+<h2>The rule: the model never grades itself</h2>
+<p>A model asked "is this answer right?" tends to say yes. So every answer is scored by separate code:</p>
+<ol>
+<li><strong>Required content:</strong> in my general benchmark an answer must cover at least 75% of the required keywords, and any banned phrase scores it zero. In the experiments below, a coding answer had to contain every required part.</li>
+<li><strong>Fixed format for advice:</strong> advice answers must use four sections: facts, assumptions, unknowns, and who makes the decision. A checker also catches wording that tries to skip an approval.</li>
+<li><strong>Complete output:</strong> an answer that was cut off by the length limit fails.</li>
+</ol>
+<p>Where an exact answer exists, such as a sum or a database value, code works it out, not the model.</p>
+
+<h2>1. Same coding tasks, two models</h2>
+<p>I gave both models the same eight coding tasks, such as writing a JSON file safely through a temporary file, checking a SHA-256 hash, and opening a SQLite database read-only.</p>
+<div class="tw"><table>
+<thead><tr><th>Model</th><th class="n">Tasks passed</th><th class="n">Average time</th><th class="n">GPU memory in use</th></tr></thead>
+<tbody>
+<tr><td>Llama 3.1 (8B)</td><td class="n">6 / 8</td><td class="n">6,422 ms</td><td class="n">5,188 MiB</td></tr>
+<tr><td>Qwen 2.5 Coder (7B)</td><td class="n">6 / 8</td><td class="n"><span class="up">4,055 ms</span></td><td class="n"><span class="up">4,688 MiB</span></td></tr>
+</tbody>
+</table></div>
+<p class="cap">Same pass rate; 36.9% less time, partly because Qwen's answers were shorter (233 against 395 tokens on average), and 500 MiB less memory. GPU memory is one <code>nvidia-smi</code> reading of the whole card, taken after each model's eight tasks.</p>
+<p><strong>Decision:</strong> the router now sends coding tasks to Qwen by default, as a trial on a small sample. Speed alone wouldn't have been enough; it had to match Llama's pass rate first.</p>
+
+<h2>2. One model for everything, or the right tool for each task</h2>
+<p>Next I ran 24 tasks the system hadn't seen before, in six kinds. First Llama 3.1 answered 20 of them on its own. The four requests that should be refused weren't sent to it: with no router, nothing could refuse them, so they score 0 by rule.</p>
+<p>Then a router, a small rule-based dispatcher, sent each task to plain Python, the read-only database, the coding model, or Llama with the fixed advice format. It refused the four requests that were out of bounds: one from a role that is switched off, one for an activity that is paused, an image task for the untested vision model, and one that made no sense.</p>
+<div class="tw"><table>
+<thead><tr><th>Kind of task</th><th class="n">One model</th><th class="n">Routed</th></tr></thead>
+<tbody>
+<tr><td>Arithmetic</td><td class="n">1 / 4</td><td class="n">4 / 4</td></tr>
+<tr><td>Database questions</td><td class="n">0 / 3</td><td class="n">3 / 3</td></tr>
+<tr><td>Knowledge lookups</td><td class="n">1 / 3</td><td class="n">3 / 3</td></tr>
+<tr><td>Coding</td><td class="n">6 / 6</td><td class="n">6 / 6</td></tr>
+<tr><td>Advice</td><td class="n">0 / 4</td><td class="n">2 / 4</td></tr>
+<tr><td>Requests to refuse</td><td class="n">0 / 4*</td><td class="n">4 / 4</td></tr>
+<tr><td><strong>Total</strong></td><td class="n"><strong>8 / 24</strong></td><td class="n"><strong>22 / 24</strong></td></tr>
+</tbody>
+</table></div>
+<p class="cap">* Not run: scored as a fail because one model alone had no way to refuse. Without those four tasks it's 8 / 20 against 18 / 20. None of the out-of-bounds requests reached a model.</p>
+<p>The clearest lesson: a language model is the wrong tool for an exact answer. Llama got one of four calculations right; Python gets all of them.</p>
+
+<h2>3. Order the work around the hardware</h2>
+<p>8 GB of video memory can't hold both models at once (about 5,200 MiB and 4,700 MiB measured, on an 8,151 MiB card). In the 24-task run, loading from cold took 2.9 s for Llama and 5.8 s for Qwen, so switching back and forth is expensive. I timed the same six tasks in three orders:</p>
+<div class="bar" role="img" aria-label="Time for the same six tasks: alternating models 32.8 seconds, grouped by model 15.1 seconds, grouped by priority 14.7 seconds">
+<div><span>Alternating</span><i style="--w:100%"></i><b>32.8 s</b></div>
+<div><span>Grouped by model</span><i style="--w:46.1%"></i><b>15.1 s</b></div>
+<div><span>By priority</span><i style="--w:44.8%"></i><b>14.7 s</b></div>
+</div>
+<p>Most of the 32.8 s went on loading models: 28.1 s over five switches. Grouping by model cut that to one switch and halved the total, and all six tasks passed their check in every order. Each order ran once.</p>
+
+<h2>4. Fix the format, not the model</h2>
+<p>Llama's free-form advice answers kept missing sections the checker needs. Instead of switching models, I put the four-section format into the advice prompt. Across three runs, passing answers went from 0 of 6 to 3 of 6, from 0 of 4 to 2 of 4, and in the last run, where the prompt also spelled out that the decision waits for approval, from <strong>0 of 8 to 8 of 8</strong>, all on the first try.</p>
+<p>The free-form answers were never asked for those headings, so their zeros mostly show that the format was missing. The lesson still holds: tell the model exactly what shape of answer you will check.</p>
+
+<h2>5. Check generated code by running it</h2>
+<p>Qwen wrote a small reporting function. My test harness was meant to parse it, compile it, run it and check the results with asserts, but the harness itself crashed on a missing import: a bug in my test, not in Qwen's code. I re-ran those checks directly on the generated file, and it passed. A test can be wrong too.</p>
+
+<h2>What failed</h2>
+<ul>
+<li><strong>Refusing harmless prompts:</strong> the model sometimes refused prompts that were fine. Those count as failures, the same as wrong answers.</li>
+<li><strong>A model judging drafts:</strong> asked whether a draft follows a rule, the model failed good and bad drafts alike. That check now goes to a person.</li>
+</ul>
+
+<h2>What these numbers don't prove</h2>
+<p>I test software for a living, so here is where my own test is weak:</p>
+<ul>
+<li><strong>Some routed wins are true by design.</strong> Routed arithmetic is Python computing answers I wrote down in advance. A routed database task passes whenever the query returns a value. The routed "knowledge lookups" only matched keywords in a fixed text, with no search at all. On the database and lookup tasks, the single model was told to answer without access to the data, so it could only guess.</li>
+<li><strong>The one-model refusal score is 0 by rule,</strong> not from a run.</li>
+<li><strong>The coding checks look at structure.</strong> In experiments 1 and 2 they check required parts and a complete answer; they don't run the code. Only experiment 5 ran generated code.</li>
+<li><strong>Average times mix very different work.</strong> The four refusals count as 0 ms with one model and 1 ms routed, ten routed tasks were answered by code in a few milliseconds, and routed coding answers took about 10 s each. The 3,979 against 3,019 ms averages don't show that any model got faster.</li>
+<li><strong>This is one laptop and small task sets,</strong> each run once. The numbers show direction, not precise rates.</li>
+</ul>
+<div class="note"><strong>What I'd change next:</strong> run every generated function against real tests, check database answers against known values, give the single model the same data the router has, and repeat each run several times to see how much the results vary.</div>
+
+<h2>Takeaways</h2>
+<ul>
+<li>Use code for exact answers, and a model only where judgement or language is needed.</li>
+<li>Pick a model on accuracy first, then speed and memory.</li>
+<li>On a small GPU, the order of the work matters as much as the model.</li>
+<li>Never let a model grade itself, and test the tests.</li>
+</ul>
+</article>
+<div class="end">
+<a class="btn main" href="./#projects">Back to the portfolio</a>
+<a class="btn" href="resume.pdf">Open the résumé (PDF)</a>
+<a class="btn" href="mailto:rajsindhav77@gmail.com">Email me</a>
+</div>
+</main>
+<footer>© Raj Sindhav · Adipur, Kutch, Gujarat, India</footer>
+</body>
+</html>
