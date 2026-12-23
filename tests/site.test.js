@@ -178,6 +178,42 @@ test('case study page: linked, readable on a phone, nothing private', async () =
   await p.close();
 });
 
+test('résumé counter: counts preview, download and open on the live site only', async () => {
+  const COUNTER = 'https://resume-counter.rajsindhav77.workers.dev/hit?k=';
+  const ctx = await browser.newContext({ acceptDownloads: true });
+  const hits = [];
+  // Serve the live site's address from docs/, record counter calls, block everything else.
+  await ctx.route(/^https?:/, (r) => {
+    const u = new URL(r.request().url());
+    if (r.request().url().startsWith(COUNTER)) { hits.push(u.searchParams.get('k')); return r.fulfill({ status: 204 }); }
+    if (u.hostname === 'rajsindhav.github.io' && u.pathname.startsWith('/RajSindhav/')) {
+      const f = path.join(docs, decodeURIComponent(u.pathname.slice('/RajSindhav/'.length)) || 'index.html');
+      if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ path: f });
+    }
+    return r.abort();
+  });
+  const p = await ctx.newPage();
+  await p.goto(SITE);
+  await p.click('#cv');
+  await p.click('#cvd a[download]');
+  const [tab] = await Promise.all([ctx.waitForEvent('page'), p.click('#cvd .cvb a[href="resume.pdf"] >> nth=0')]);
+  await tab.close();
+  await p.keyboard.press('Escape');
+  await p.click('#cv', { modifiers: ['Control'] }).catch(() => {});
+  await p.click('#cv', { button: 'middle' });
+  await p.waitForTimeout(300);
+  assert.deepEqual(hits, ['preview', 'download', 'open', 'open', 'open']);
+
+  // Opened from a file (as in every other test), nothing is sent.
+  hits.length = 0;
+  const local = await ctx.newPage();
+  await local.goto(pageUrl);
+  await local.click('#cv');
+  await local.waitForTimeout(300);
+  assert.deepEqual(hits, []);
+  await ctx.close();
+});
+
 test('the test count on the page matches this file', async () => {
   const count = (fs.readFileSync(__filename, 'utf8').match(/^test\(/gm) || []).length;
   assert.equal(Number(await page.textContent('#test-count')), count);
