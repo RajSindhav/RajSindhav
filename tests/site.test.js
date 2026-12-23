@@ -178,6 +178,12 @@ test('case study page: linked, readable on a phone, nothing private', async () =
   await p.close();
 });
 
+test('the test count on the page matches this file', async () => {
+  const count = (fs.readFileSync(__filename, 'utf8').match(/^test\(/gm) || []).length;
+  assert.equal(Number(await page.textContent('#test-count')), count);
+  assert.ok(readme.includes(`[${count} automated checks]`), 'README states the same count');
+});
+
 test('404 page links back to the site and is not indexed', async () => {
   const html = fs.readFileSync(path.join(docs, '404.html'), 'utf8');
   assert.match(html, /<meta name="robots" content="noindex">/);
