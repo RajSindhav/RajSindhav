@@ -316,7 +316,7 @@ main>section>.wrap{position:relative}
 main>section>.wrap>.head{position:relative;margin-bottom:clamp(36px,3vw,64px);z-index:3}
 main{counter-reset:sec}main>section{counter-increment:sec}
 .kick::before{content:"0" counter(sec) " / ";color:#b4bccf}
-#about{--s1:var(--v);--s2:var(--b)}#experience{--s1:var(--b);--s2:var(--c)}#projects{--s1:var(--c);--s2:var(--c)}#skills{--s1:var(--c);--s2:var(--ok)}#contact{--s1:var(--ok);--s2:var(--ok)}
+#about{--s1:var(--v);--s2:var(--b)}#experience{--s1:var(--b);--s2:var(--c)}#projects{--s1:var(--c);--s2:var(--c)}#skills{--s1:var(--c);--s2:var(--ok)}#testing{--s1:var(--ok);--s2:var(--c)}#contact{--s1:var(--ok);--s2:var(--ok)}
 .tl{max-width:none;padding-left:0}
 .tl::before,.cw::before{display:none}
 }
@@ -392,6 +392,9 @@ main>section::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:
 #experience::before{background:radial-gradient(34% 30% at 100% 20%,rgba(59,130,246,.18),transparent 70%),radial-gradient(34% 30% at 0% 75%,rgba(14,165,233,.14),transparent 70%)}
 #projects::before{background:radial-gradient(40% 50% at 100% 50%,rgba(6,182,212,.17),transparent 70%),radial-gradient(28% 40% at 0% 20%,rgba(34,211,238,.12),transparent 70%)}
 #skills::before{background:radial-gradient(36% 50% at 0% 50%,rgba(20,184,166,.16),transparent 70%),radial-gradient(30% 45% at 100% 30%,rgba(52,211,153,.14),transparent 70%)}
+#testing::before{background:radial-gradient(34% 48% at 100% 40%,rgba(45,212,191,.15),transparent 70%),radial-gradient(30% 45% at 0% 70%,rgba(52,211,153,.14),transparent 70%)}
+.checks{list-style:none;margin-top:6px;display:grid;gap:12px}.checks li{position:relative;padding-left:28px;color:#c3cadb;line-height:1.55}.checks li::before{content:"";position:absolute;left:2px;top:.42em;width:14px;height:8px;border-left:2px solid #34d399;border-bottom:2px solid #34d399;transform:rotate(-45deg)}.checks b{color:#fff;font-weight:600}
+.runs p{margin-top:12px;color:#c3cadb;line-height:1.6}.runs p:first-of-type{margin-top:4px}.runs .num{display:block;font-size:clamp(2.4rem,5vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}.runs .links{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
 #contact::before{bottom:0;background:radial-gradient(60% 70% at 50% 60%,rgba(52,211,153,.22),transparent 70%),radial-gradient(40% 50% at 20% 30%,rgba(34,211,238,.14),transparent 70%)}
 /* blue-to-aurora palette everywhere: sky blobs big enough on phones, text and accents tuned to it */
 .aurora i:nth-child(1){width:max(46vw,52vh);height:max(46vw,52vh)}.aurora i:nth-child(2){width:max(40vw,46vh);height:max(40vw,46vh)}.aurora i:nth-child(3){width:max(36vw,40vh);height:max(36vw,40vh)}
@@ -411,8 +414,8 @@ body{background:#fff;color:#000;font-size:10.5pt}.grad{background:none;-webkit-t
 .title,.lede,.sub,.kick,.pb p,.bc p,.ico,.logo b,.cn p,.cs,.cd,.rd,.role ul,.rh time,.rt span,.stat span,.fact small,.e .s,.note,.grp small,.chips span,.loop h3,.steps p,.quote,.pt span,.ps,.up,.tag,footer{color:#222}
 .rt span,.pt span,.chips span,.ps,.up,.tag,.logo,.ico{background:#fff;border:1px solid #bbb;box-shadow:none}
 .pl{color:#000;border:0}.pl::after{content:" (" attr(href) ")";font-weight:400}
-#contact .cta{display:block;margin-top:8px}#contact .cta .btn{display:block;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;color:#000;font-weight:400;text-align:left}
-#contact .cta a[target]::after{content:": " attr(href)}
+#contact .cta{display:block;margin-top:8px}#contact .cta .btn,#testing .links .btn{display:block;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;color:#000;font-weight:400;text-align:left}
+#contact .cta a[target]::after,#testing .links a[target]::after{content:": " attr(href)}#testing .links{display:block;margin-top:6px}.runs .num{display:block;font-size:20pt;font-weight:800;line-height:1.1;color:#000}
 section{padding:16px 0}.hero{padding-top:20px}h1{font-size:30pt}.viz{display:none}.pj,.bento{display:block}.gl{margin-bottom:8px;break-inside:avoid}
 .pill{border-color:#bbb;color:#000}.js .rv{opacity:1;transform:none}
 .steps b,.bc .ico,.note b{color:#222;background:#fff!important;border:1px solid #bbb}
@@ -581,6 +584,33 @@ body{font-size:9.5pt;line-height:1.45}h1{font-size:24pt}h1 span{display:inline}h
 <div class="e"><p><strong>B.Tech, Electronics and Communication Engineering</strong></p><p class="s">Birla Vishvakarma Mahavidyalaya, Jan 2015 – Jan 2020</p></div>
 <div class="e"><p><strong>Higher Secondary (11th and 12th), Science</strong></p><p class="s">GNSE, 2013 – 2015</p></div>
 <div class="e"><p><strong>10th, Gujarat Board</strong></p><p class="s">Shree Swaminarayan Vidhyalaya, 2012 – 2013</p></div>
+</div>
+</div>
+</div></section>
+
+<section id="testing"><div class="wrap">
+<div class="head rv"><div class="kick">HOW THIS SITE IS TESTED</div><h2>I test my portfolio the way I test anything else.</h2>
+<p class="sub">Every pull request and every push to main runs a suite of automated checks, most of them in a real browser with Playwright. If a change breaks any of them, the run fails and the change is flagged before I merge it.</p></div>
+<div class="two">
+<div class="gl panel rv">
+<h3>What the checks catch</h3>
+<ul class="checks">
+<li><b>Content drift.</b> Every role, date, project, skill, education entry and certification on this page must match the résumé data file, and the GitHub profile and search-engine data must agree with it on my title, contact links and current employers.</li>
+<li><b>Broken links and files.</b> Every in-page link and local file must exist, and the share image must stay under WhatsApp's size limit.</li>
+<li><b>Phone layout.</b> No sideways scrolling at phone width, and the menu must open, close and work with the keyboard.</li>
+<li><b>Résumé PDF.</b> It must be rebuilt whenever its data changes, fit on exactly two pages, and open and download from the preview.</li>
+<li><b>Without JavaScript, and in print.</b> The contact section and menu links still show with JavaScript turned off, and the printed copy keeps the contact details.</li>
+<li><b>Privacy.</b> No phone number on the page, the résumé or the GitHub profile, and the case study page is scanned for machine names, local paths and internal names that shouldn't be public.</li>
+</ul>
+</div>
+<div class="gl panel runs rv">
+<h3>How it runs</h3>
+<p><span class="num" id="test-count">22</span> automated checks, run by GitHub Actions on every pull request and every push to main, usually in under a minute.</p>
+<p>The suite also checks itself: the number above must equal the number of tests in the file, so it can't go stale.</p>
+<div class="links">
+<a class="btn" href="https://github.com/RajSindhav/RajSindhav/blob/main/tests/site.test.js" target="_blank" rel="noopener noreferrer">Read the tests</a>
+<a class="btn" href="https://github.com/RajSindhav/RajSindhav/actions/workflows/site-checks.yml" target="_blank" rel="noopener noreferrer">See the latest runs</a>
+</div>
 </div>
 </div>
 </div></section>

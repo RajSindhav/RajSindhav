@@ -42,7 +42,7 @@ B.Tech in Electronics and Communication Engineering, Birla Vishvakarma Mahavidya
 
 [![Site checks](https://github.com/RajSindhav/RajSindhav/actions/workflows/site-checks.yml/badge.svg)](https://github.com/RajSindhav/RajSindhav/actions/workflows/site-checks.yml)
 
-This repository is my portfolio site, and I test it the way I test anything else. Every change runs [20 automated checks](tests/site.test.js), most of them in a real browser with Playwright. They fail if:
+This repository is my portfolio site, and I test it the way I test anything else. Every pull request and push to main runs [22 automated checks](tests/site.test.js), most of them in a real browser with Playwright. They fail if:
 
 - the page disagrees with the [résumé data](docs/src/data/resume.json)
 - an in-page link or local file is missing, or the page throws an error
