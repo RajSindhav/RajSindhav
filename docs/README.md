@@ -43,3 +43,19 @@ Because the site lives under `/RajSindhav/`, a `robots.txt` here would be ignore
 ## Not-found page
 
 `404.html` is shown for any mistyped link under the site, in the same blue-to-aurora style, with buttons back to the portfolio and the résumé. Its links use absolute `/RajSindhav/...` paths because GitHub Pages serves it at whatever URL was requested.
+
+## Résumé counter
+
+`index.html` and `local-ai-testing.html` tell a small Cloudflare Worker (`resume-counter`, source in `tools/resume-counter/worker.js`) each time a résumé link is used: `preview` (the preview opened), `download` (the Download PDF button) or `open` (the PDF opened directly). It only runs on the live site, never from a local file. It keeps one total per day and kind in the D1 database `resume-counter-db`, and nothing about the visitor.
+
+To see the totals: Cloudflare dashboard → Storage & databases → D1 → `resume-counter-db` → Console, then run
+
+```sql
+SELECT kind, SUM(n) AS total FROM hits GROUP BY kind;
+```
+
+Days are UTC. Direct links to `resume.pdf` from outside the site (the GitHub profile, a shared link), the 404 page's résumé button and "Open in new tab" from the right-click menu aren't counted.
+
+The totals are a rough guide, not proof: each click counts, so one visitor can add several, and anyone who sends a request with the site's Origin header can add more. A sudden jump on one day is more likely a script than recruiters.
+
+Workers Logs and Logpush are off for this Worker. Turning either on would record request details such as IP address and browser, so keep them off.

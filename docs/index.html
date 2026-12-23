@@ -605,7 +605,7 @@ body{font-size:9.5pt;line-height:1.45}h1{font-size:24pt}h1 span{display:inline}h
 </div>
 <div class="gl panel runs rv">
 <h3>How it runs</h3>
-<p><span class="num" id="test-count">22</span> automated checks, run by GitHub Actions on every pull request and every push to main, usually in under a minute.</p>
+<p><span class="num" id="test-count">23</span> automated checks, run by GitHub Actions on every pull request and every push to main, usually in under a minute.</p>
 <p>The suite also checks itself: the number above must equal the number of tests in the file, so it can't go stale.</p>
 <div class="links">
 <a class="btn" href="https://github.com/RajSindhav/RajSindhav/blob/main/tests/site.test.js" target="_blank" rel="noopener noreferrer">Read the tests</a>
@@ -667,6 +667,11 @@ var el=e.target,n=+el.dataset.n,s=el.dataset.s||'',t0=null;
 document.querySelectorAll('[data-n]').forEach(function(el){el.textContent='0'+(el.dataset.s||'');so.observe(el)});
 }
 })();
+</script>
+<script>
+// Résumé counter: on the live site only, tell the counter which résumé link was used.
+// Only "preview", "download" or "open" and the date are kept; nothing about the visitor is stored.
+(function(){if(location.hostname!=='rajsindhav.github.io'||!navigator.sendBeacon)return;var u='https://resume-counter.rajsindhav77.workers.dev/hit?k=';function f(e){var a=e.target.closest&&e.target.closest('a[href$="resume.pdf"]');if(!a)return;var k=a.id==='cv'&&e.defaultPrevented?'preview':a.hasAttribute('download')?'download':'open';try{navigator.sendBeacon(u+k)}catch(_){}}document.addEventListener('click',f);document.addEventListener('auxclick',function(e){if(e.button===1)f(e)})})();
 </script>
 </body>
 </html>
